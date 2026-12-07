@@ -1,0 +1,36 @@
+# macOS
+.DS_Store
+
+# Xcode — regenerate with `xcodegen generate`. Do not commit the project.
+*.xcodeproj
+*.xcworkspace
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+
+# Build
+build/
+DerivedData/
+.derivedData/
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM
+*.dSYM.zip
+
+# Swift Package Manager
+.build/
+.swiftpm/
+Packages/
+
+# Secrets. The RevenueCat public SDK key is not a secret and lives in AppConfig.
+Secrets.xcconfig
+*.pem
+*.p12
+.env
+.env.*
+
+# Misc
+timeline.xctimeline
+playground.xcworkspace
+.netrc
