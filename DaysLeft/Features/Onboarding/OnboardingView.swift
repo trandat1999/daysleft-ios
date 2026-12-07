@@ -1,0 +1,133 @@
+import SwiftUI
+import UserNotifications
+
+struct OnboardingView: View {
+    var onFinish: () -> Void
+    @State private var page = 0
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        VStack(spacing: 0) {
+            TabView(selection: $page) {
+                pageOne.tag(0)
+                pageTwo.tag(1)
+                pageThree.tag(2)
+            }
+            .tabViewStyle(.page(indexDisplayMode: .always))
+
+            controls
+                .padding(.horizontal, 24)
+                .padding(.bottom, 28)
+        }
+        .background(AppColors.canvas.ignoresSafeArea())
+    }
+
+    private var pageOne: some View {
+        VStack(spacing: 18) {
+            Spacer()
+            CountdownView(
+                snapshot: EventSnapshot.gallerySamples()[0],
+                theme: .sunset,
+                layout: .small
+            )
+            .frame(width: 180, height: 180)
+            .background(ThemeBackdrop(theme: .sunset, imageData: nil))
+            .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+            .accessibilityHidden(true)
+            Text("The days that matter")
+                .font(.largeTitle.weight(.semibold))
+                .multilineTextAlignment(.center)
+            Text("Anniversaries, the day you met, and the day you'll see them again. A countdown that stays on your screen.")
+                .font(.body)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+            Spacer()
+        }
+        .padding(28)
+    }
+
+    private var pageTwo: some View {
+        VStack(spacing: 18) {
+            Spacer()
+            Image(systemName: "apps.iphone")
+                .font(.system(size: 64))
+                .foregroundStyle(Color(hex: "C73E66"))
+                .accessibilityHidden(true)
+            Text("On your Home Screen and Lock Screen")
+                .font(.largeTitle.weight(.semibold))
+                .multilineTextAlignment(.center)
+            Text("Touch and hold the screen, tap the add button, then choose DaysLeft.")
+                .font(.body)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+            Spacer()
+        }
+        .padding(28)
+    }
+
+    private var pageThree: some View {
+        VStack(spacing: 18) {
+            Spacer()
+            Image(systemName: "bell")
+                .font(.system(size: 64))
+                .foregroundStyle(Color(hex: "C73E66"))
+                .accessibilityHidden(true)
+            Text("A quiet reminder")
+                .font(.largeTitle.weight(.semibold))
+                .multilineTextAlignment(.center)
+            Text("We'll only remind you about events you add. You choose how early.")
+                .font(.body)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+            Spacer()
+        }
+        .padding(28)
+    }
+
+    @ViewBuilder
+    private var controls: some View {
+        if page < 2 {
+            Button(action: advance) {
+                Text("Continue")
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(PrimaryButtonStyle())
+        } else {
+            VStack(spacing: 12) {
+                Button(action: enableReminders) {
+                    Text("Enable Reminders")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(PrimaryButtonStyle())
+                Button("Not now", action: onFinish)
+                    .font(.body.weight(.medium))
+            }
+        }
+    }
+
+    private func advance() {
+        if reduceMotion {
+            page += 1
+        } else {
+            withAnimation { page += 1 }
+        }
+    }
+
+    private func enableReminders() {
+        Task {
+            _ = try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound])
+            onFinish()
+        }
+    }
+}
+
+struct PrimaryButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.headline)
+            .padding(.vertical, 16)
+            .foregroundStyle(.white)
+            .background(Color(hex: "C73E66"), in: Capsule())
+            .opacity(configuration.isPressed ? 0.85 : 1)
+    }
+}
