@@ -4,6 +4,7 @@ struct RootView: View {
     @Environment(PurchaseManager.self) private var purchases
     @Environment(CatalogController.self) private var catalog
     @Environment(AdCenter.self) private var ads
+    @Environment(\.modelContext) private var modelContext
     @Environment(\.scenePhase) private var scenePhase
     @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
     @State private var router = AppRouter()
@@ -54,11 +55,16 @@ struct RootView: View {
         .fullScreenCover(isPresented: onboardingPresented) {
             OnboardingView {
                 hasCompletedOnboarding = true
+                EventActions.refreshReminders(modelContext)
             }
         }
         .onOpenURL(perform: open)
+        .task {
+            EventActions.refreshReminders(modelContext)
+        }
         .onChange(of: scenePhase) { _, phase in
             guard phase == .active else { return }
+            EventActions.refreshReminders(modelContext)
             Task {
                 await purchases.refresh()
                 await catalog.refresh()

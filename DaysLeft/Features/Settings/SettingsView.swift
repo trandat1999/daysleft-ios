@@ -1,3 +1,4 @@
+import SwiftData
 import SwiftUI
 import UIKit
 import UserNotifications
@@ -7,11 +8,16 @@ struct SettingsView: View {
     @Environment(PurchaseManager.self) private var purchases
     @Environment(CatalogController.self) private var catalog
     @Environment(AdCenter.self) private var ads
+    @Environment(\.modelContext) private var modelContext
 
     @State private var notificationsOn = false
+    @State private var pendingCount = 0
     @State private var syncEnabled = EntitlementStore.iCloudSyncRequested
     @State private var showRestartHint = false
     @State private var ignoreSyncChange = false
+    #if DEBUG
+    @State private var debugPingStatus: String?
+    #endif
 
     var body: some View {
         Form {
@@ -45,9 +51,10 @@ struct SettingsView: View {
                 Text("Sync this device's events through your private iCloud. DaysLeft cannot read them.")
             }
 
-            Section("Notifications") {
+            Section {
                 if notificationsOn {
                     Text("Reminders are on")
+                    LabeledContent("Pending", value: "\(pendingCount)")
                 } else {
                     Button("Enable Reminders") {
                         Task { await enableNotifications() }
@@ -58,6 +65,10 @@ struct SettingsView: View {
                         UIApplication.shared.open(url)
                     }
                 }
+            } header: {
+                Text("Notifications")
+            } footer: {
+                Text("Date-only events remind at 9:00. Timed events remind at the event time. Past reminder times are skipped.")
             }
 
             Section {
@@ -75,9 +86,21 @@ struct SettingsView: View {
             }
 
             #if DEBUG
-            Section("Debug") {
+            Section {
                 Toggle("Test ads", isOn: debugAds)
                 Toggle("Simulate Pro", isOn: debugBinding)
+                Button("Send test reminder in 1 minute") {
+                    Task { await sendDebugPing() }
+                }
+                if let debugPingStatus {
+                    Text(debugPingStatus)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+            } header: {
+                Text("Debug")
+            } footer: {
+                Text("Keeps the app open or lock the simulator — banners now show in the foreground too.")
             }
             #endif
 
@@ -103,8 +126,7 @@ struct SettingsView: View {
             showRestartHint = true
         }
         .task {
-            let settings = await UNUserNotificationCenter.current().notificationSettings()
-            notificationsOn = settings.authorizationStatus == .authorized
+            await refreshNotificationState()
         }
     }
 
@@ -122,6 +144,14 @@ struct SettingsView: View {
             set: { purchases.setDebugForcePro($0) }
         )
     }
+
+    private func sendDebugPing() async {
+        let ok = await NotificationScheduler.scheduleDebugPing(after: 60)
+        debugPingStatus = ok
+            ? String(localized: "Scheduled. Wait ~1 minute (banner shows even in-app).")
+            : String(localized: "Enable reminders first, then try again.")
+        await refreshNotificationState()
+    }
     #endif
 
     private var versionText: String {
@@ -138,5 +168,16 @@ struct SettingsView: View {
         } else if let url = URL(string: UIApplication.openNotificationSettingsURLString) {
             await UIApplication.shared.open(url)
         }
+        EventActions.refreshReminders(modelContext)
+        await refreshNotificationState()
+    }
+
+    private func refreshNotificationState() async {
+        let center = UNUserNotificationCenter.current()
+        let settings = await center.notificationSettings()
+        notificationsOn = settings.authorizationStatus == .authorized
+            || settings.authorizationStatus == .provisional
+        let pending = await center.pendingNotificationRequests()
+        pendingCount = pending.count
     }
 }

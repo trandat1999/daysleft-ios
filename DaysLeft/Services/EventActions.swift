@@ -11,11 +11,22 @@ enum EventActions {
             return false
         }
         let events = (try? context.fetch(FetchDescriptor<Event>())) ?? []
-        NotificationScheduler.reschedule(events: events.map(EventSnapshot.init))
         WidgetCenter.shared.reloadAllTimelines()
+        Task {
+            await NotificationScheduler.reschedule(events: events.map(EventSnapshot.init))
+        }
         if notifyAds {
             AdCenter.shared.noteEventSaved()
         }
         return true
+    }
+
+    /// Call on launch / when returning to the foreground so reminders stay
+    /// aligned after permission changes without needing to re-edit an event.
+    static func refreshReminders(_ context: ModelContext) {
+        let events = (try? context.fetch(FetchDescriptor<Event>())) ?? []
+        Task {
+            await NotificationScheduler.reschedule(events: events.map(EventSnapshot.init))
+        }
     }
 }

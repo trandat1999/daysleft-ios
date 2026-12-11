@@ -128,11 +128,15 @@ struct EventEditorView: View {
                     }
                 }
 
-                Section("Reminders") {
+                Section {
                     Toggle("On the day", isOn: $notifyOnDay)
                     Toggle("1 day before", isOn: $notifyOneDay)
                     Toggle("1 week before", isOn: $notifyOneWeek)
                     Toggle("30 days before", isOn: $notifyThirty)
+                } header: {
+                    Text("Reminders")
+                } footer: {
+                    Text(reminderFooter)
                 }
 
                 Section("Theme") {
@@ -225,6 +229,13 @@ struct EventEditorView: View {
         case .create: String(localized: "New event")
         case .edit: String(localized: "Edit event")
         }
+    }
+
+    private var reminderFooter: String {
+        if includesTime {
+            return String(localized: "Reminders fire at the event time, shifted by the number of days you pick. Times already in the past are skipped.")
+        }
+        return String(localized: "Without a time, reminders fire at 9:00 on that day. If 9:00 has already passed, that reminder is skipped.")
     }
 
     private var editingEvent: Event? {
