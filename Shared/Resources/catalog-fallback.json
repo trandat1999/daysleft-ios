@@ -1,0 +1,1642 @@
+{
+  "catalogVersion": 1,
+  "mode": "snapshot",
+  "serverTime": "2026-12-14T10:00:00Z",
+  "templates": [
+    {
+      "id": "minimal-light",
+      "name": "Minimal Light",
+      "description": "A quiet light theme with room for the number.",
+      "tags": [
+        "minimal",
+        "light"
+      ],
+      "collectionId": "essentials",
+      "access": {
+        "tier": "FREE",
+        "unlockDays": null
+      },
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "minAppVersion": {
+        "ios": null,
+        "android": null
+      },
+      "revision": 1,
+      "updatedAt": "2026-12-14T10:00:00Z",
+      "definition": {
+        "schemaVersion": 1,
+        "layout": "minimal",
+        "colors": {
+          "background": "#F7F5F2",
+          "foreground": "#1C1917",
+          "accent": "#C4513C",
+          "muted": "#8A847C",
+          "surface": "#FFFFFF",
+          "onAccent": "#FFFFFF"
+        },
+        "gradient": null,
+        "backgroundImage": null,
+        "typography": {
+          "title": {
+            "fontFamily": "system",
+            "weight": "medium",
+            "sizeScale": 1,
+            "tracking": 0,
+            "uppercase": false
+          },
+          "value": {
+            "fontFamily": "rounded",
+            "weight": "semibold",
+            "sizeScale": 1,
+            "tracking": -1.2,
+            "uppercase": false
+          },
+          "label": {
+            "fontFamily": "system",
+            "weight": "medium",
+            "sizeScale": 0.85,
+            "tracking": 1.6,
+            "uppercase": true
+          }
+        },
+        "chrome": {
+          "cornerRadius": 22,
+          "padding": 16,
+          "alignment": "leading",
+          "progressStyle": "none",
+          "shadow": "soft",
+          "borderWidth": 0,
+          "borderColor": null,
+          "showWatermark": false
+        }
+      }
+    },
+    {
+      "id": "minimal-dark",
+      "name": "Minimal Dark",
+      "description": "The same restraint, for a dark home screen.",
+      "tags": [
+        "minimal",
+        "dark"
+      ],
+      "collectionId": "essentials",
+      "access": {
+        "tier": "FREE",
+        "unlockDays": null
+      },
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "minAppVersion": {
+        "ios": null,
+        "android": null
+      },
+      "revision": 1,
+      "updatedAt": "2026-12-14T10:00:00Z",
+      "definition": {
+        "schemaVersion": 1,
+        "layout": "minimal",
+        "colors": {
+          "background": "#121417",
+          "foreground": "#F4F1EC",
+          "accent": "#E7A18F",
+          "muted": "#9A958E",
+          "surface": "#1C1F24",
+          "onAccent": "#1C1917"
+        },
+        "gradient": null,
+        "backgroundImage": null,
+        "typography": {
+          "title": {
+            "fontFamily": "system",
+            "weight": "medium",
+            "sizeScale": 1,
+            "tracking": 0,
+            "uppercase": false
+          },
+          "value": {
+            "fontFamily": "rounded",
+            "weight": "semibold",
+            "sizeScale": 1,
+            "tracking": -1.2,
+            "uppercase": false
+          },
+          "label": {
+            "fontFamily": "system",
+            "weight": "medium",
+            "sizeScale": 0.85,
+            "tracking": 1.6,
+            "uppercase": true
+          }
+        },
+        "chrome": {
+          "cornerRadius": 22,
+          "padding": 16,
+          "alignment": "leading",
+          "progressStyle": "none",
+          "shadow": "none",
+          "borderWidth": 0,
+          "borderColor": null,
+          "showWatermark": false
+        }
+      }
+    },
+    {
+      "id": "sunset",
+      "name": "Sunset",
+      "description": "Warm light that fills the widget.",
+      "tags": [
+        "gradient",
+        "warm"
+      ],
+      "collectionId": "essentials",
+      "access": {
+        "tier": "FREE",
+        "unlockDays": null
+      },
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "minAppVersion": {
+        "ios": null,
+        "android": null
+      },
+      "revision": 1,
+      "updatedAt": "2026-12-14T10:00:00Z",
+      "definition": {
+        "schemaVersion": 1,
+        "layout": "sunset",
+        "colors": {
+          "background": "#E25B45",
+          "foreground": "#FFF8F3",
+          "accent": "#FFFFFF",
+          "muted": "#FFE1D2",
+          "surface": "#FFFFFF",
+          "onAccent": "#E25B45"
+        },
+        "gradient": {
+          "type": "linear",
+          "angle": 198,
+          "stops": [
+            {
+              "color": "#FFB067",
+              "position": 0
+            },
+            {
+              "color": "#E25B45",
+              "position": 0.48
+            },
+            {
+              "color": "#7A2E4A",
+              "position": 1
+            }
+          ]
+        },
+        "backgroundImage": null,
+        "typography": {
+          "title": {
+            "fontFamily": "system",
+            "weight": "medium",
+            "sizeScale": 1,
+            "tracking": 0.2,
+            "uppercase": false
+          },
+          "value": {
+            "fontFamily": "rounded",
+            "weight": "bold",
+            "sizeScale": 1.05,
+            "tracking": -1.4,
+            "uppercase": false
+          },
+          "label": {
+            "fontFamily": "system",
+            "weight": "semibold",
+            "sizeScale": 0.9,
+            "tracking": 1.8,
+            "uppercase": true
+          }
+        },
+        "chrome": {
+          "cornerRadius": 24,
+          "padding": 18,
+          "alignment": "center",
+          "progressStyle": "none",
+          "shadow": "soft",
+          "borderWidth": 0,
+          "borderColor": null,
+          "showWatermark": false
+        }
+      }
+    },
+    {
+      "id": "polaroid",
+      "name": "Polaroid",
+      "description": "A printed frame for the days that matter.",
+      "tags": [
+        "photo",
+        "frame"
+      ],
+      "collectionId": "signature",
+      "access": {
+        "tier": "PRO",
+        "unlockDays": null
+      },
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "minAppVersion": {
+        "ios": null,
+        "android": null
+      },
+      "revision": 1,
+      "updatedAt": "2026-12-14T10:00:00Z",
+      "definition": {
+        "schemaVersion": 1,
+        "layout": "polaroid",
+        "colors": {
+          "background": "#F3E6D4",
+          "foreground": "#2A2118",
+          "accent": "#8C3A2F",
+          "muted": "#8A7564",
+          "surface": "#EFE2D0",
+          "onAccent": "#FFFFFF"
+        },
+        "gradient": null,
+        "backgroundImage": null,
+        "typography": {
+          "title": {
+            "fontFamily": "serif",
+            "weight": "medium",
+            "sizeScale": 1,
+            "tracking": 0,
+            "uppercase": false
+          },
+          "value": {
+            "fontFamily": "serif",
+            "weight": "semibold",
+            "sizeScale": 1,
+            "tracking": -0.4,
+            "uppercase": false
+          },
+          "label": {
+            "fontFamily": "system",
+            "weight": "medium",
+            "sizeScale": 0.8,
+            "tracking": 1.4,
+            "uppercase": true
+          }
+        },
+        "chrome": {
+          "cornerRadius": 6,
+          "padding": 12,
+          "alignment": "center",
+          "progressStyle": "none",
+          "shadow": "soft",
+          "borderWidth": 0,
+          "borderColor": null,
+          "showWatermark": false
+        }
+      }
+    },
+    {
+      "id": "poster",
+      "name": "Poster",
+      "description": "Big type, small words, high contrast.",
+      "tags": [
+        "bold",
+        "type"
+      ],
+      "collectionId": "signature",
+      "access": {
+        "tier": "PRO",
+        "unlockDays": null
+      },
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "minAppVersion": {
+        "ios": null,
+        "android": null
+      },
+      "revision": 1,
+      "updatedAt": "2026-12-14T10:00:00Z",
+      "definition": {
+        "schemaVersion": 1,
+        "layout": "poster",
+        "colors": {
+          "background": "#141414",
+          "foreground": "#F6F1E7",
+          "accent": "#F2C14E",
+          "muted": "#B7B1A6",
+          "surface": "#1C1C1C",
+          "onAccent": "#141414"
+        },
+        "gradient": null,
+        "backgroundImage": null,
+        "typography": {
+          "title": {
+            "fontFamily": "condensed",
+            "weight": "semibold",
+            "sizeScale": 0.95,
+            "tracking": 1.2,
+            "uppercase": true
+          },
+          "value": {
+            "fontFamily": "condensed",
+            "weight": "bold",
+            "sizeScale": 1.15,
+            "tracking": -1.5,
+            "uppercase": false
+          },
+          "label": {
+            "fontFamily": "condensed",
+            "weight": "medium",
+            "sizeScale": 0.85,
+            "tracking": 2.2,
+            "uppercase": true
+          }
+        },
+        "chrome": {
+          "cornerRadius": 0,
+          "padding": 18,
+          "alignment": "leading",
+          "progressStyle": "none",
+          "shadow": "none",
+          "borderWidth": 0,
+          "borderColor": null,
+          "showWatermark": false
+        }
+      }
+    },
+    {
+      "id": "progress",
+      "name": "Progress",
+      "description": "The count, and how far through it you are.",
+      "tags": [
+        "progress"
+      ],
+      "collectionId": "signature",
+      "access": {
+        "tier": "PRO",
+        "unlockDays": null
+      },
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "minAppVersion": {
+        "ios": null,
+        "android": null
+      },
+      "revision": 1,
+      "updatedAt": "2026-12-14T10:00:00Z",
+      "definition": {
+        "schemaVersion": 1,
+        "layout": "progress",
+        "colors": {
+          "background": "#F3F7F6",
+          "foreground": "#142226",
+          "accent": "#0F766E",
+          "muted": "#6D7C7A",
+          "surface": "#FFFFFF",
+          "onAccent": "#FFFFFF"
+        },
+        "gradient": null,
+        "backgroundImage": null,
+        "typography": {
+          "title": {
+            "fontFamily": "system",
+            "weight": "medium",
+            "sizeScale": 1,
+            "tracking": 0,
+            "uppercase": false
+          },
+          "value": {
+            "fontFamily": "rounded",
+            "weight": "bold",
+            "sizeScale": 1,
+            "tracking": -1,
+            "uppercase": false
+          },
+          "label": {
+            "fontFamily": "system",
+            "weight": "medium",
+            "sizeScale": 0.85,
+            "tracking": 1.4,
+            "uppercase": true
+          }
+        },
+        "chrome": {
+          "cornerRadius": 24,
+          "padding": 16,
+          "alignment": "leading",
+          "progressStyle": "ring",
+          "shadow": "soft",
+          "borderWidth": 0,
+          "borderColor": null,
+          "showWatermark": false
+        }
+      }
+    },
+    {
+      "id": "calendar",
+      "name": "Calendar",
+      "description": "The month around the day you are waiting for.",
+      "tags": [
+        "calendar"
+      ],
+      "collectionId": "signature",
+      "access": {
+        "tier": "PRO",
+        "unlockDays": null
+      },
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "minAppVersion": {
+        "ios": null,
+        "android": null
+      },
+      "revision": 1,
+      "updatedAt": "2026-12-14T10:00:00Z",
+      "definition": {
+        "schemaVersion": 1,
+        "layout": "calendar",
+        "colors": {
+          "background": "#FFFFFF",
+          "foreground": "#1F2430",
+          "accent": "#3455DB",
+          "muted": "#8B93A7",
+          "surface": "#F4F6FB",
+          "onAccent": "#FFFFFF"
+        },
+        "gradient": null,
+        "backgroundImage": null,
+        "typography": {
+          "title": {
+            "fontFamily": "system",
+            "weight": "semibold",
+            "sizeScale": 1,
+            "tracking": 0,
+            "uppercase": false
+          },
+          "value": {
+            "fontFamily": "rounded",
+            "weight": "bold",
+            "sizeScale": 1,
+            "tracking": -0.8,
+            "uppercase": false
+          },
+          "label": {
+            "fontFamily": "system",
+            "weight": "medium",
+            "sizeScale": 0.8,
+            "tracking": 1.1,
+            "uppercase": true
+          }
+        },
+        "chrome": {
+          "cornerRadius": 20,
+          "padding": 12,
+          "alignment": "leading",
+          "progressStyle": "none",
+          "shadow": "soft",
+          "borderWidth": 1,
+          "borderColor": "#E4E8F2",
+          "showWatermark": false
+        }
+      }
+    },
+    {
+      "id": "neon",
+      "name": "Neon",
+      "description": "A dark field and a single glow.",
+      "tags": [
+        "neon",
+        "dark"
+      ],
+      "collectionId": "signature",
+      "access": {
+        "tier": "PRO",
+        "unlockDays": null
+      },
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "minAppVersion": {
+        "ios": null,
+        "android": null
+      },
+      "revision": 1,
+      "updatedAt": "2026-12-14T10:00:00Z",
+      "definition": {
+        "schemaVersion": 1,
+        "layout": "neon",
+        "colors": {
+          "background": "#070712",
+          "foreground": "#F4F7FF",
+          "accent": "#39FFD0",
+          "muted": "#7E89C4",
+          "surface": "#101226",
+          "onAccent": "#070712"
+        },
+        "gradient": {
+          "type": "linear",
+          "angle": 160,
+          "stops": [
+            {
+              "color": "#101226",
+              "position": 0
+            },
+            {
+              "color": "#070712",
+              "position": 1
+            }
+          ]
+        },
+        "backgroundImage": null,
+        "typography": {
+          "title": {
+            "fontFamily": "system",
+            "weight": "medium",
+            "sizeScale": 0.95,
+            "tracking": 0.8,
+            "uppercase": true
+          },
+          "value": {
+            "fontFamily": "rounded",
+            "weight": "bold",
+            "sizeScale": 1.08,
+            "tracking": -0.6,
+            "uppercase": false
+          },
+          "label": {
+            "fontFamily": "mono",
+            "weight": "medium",
+            "sizeScale": 0.8,
+            "tracking": 1.8,
+            "uppercase": true
+          }
+        },
+        "chrome": {
+          "cornerRadius": 18,
+          "padding": 16,
+          "alignment": "center",
+          "progressStyle": "none",
+          "shadow": "none",
+          "borderWidth": 1,
+          "borderColor": "#1C2748",
+          "showWatermark": false
+        }
+      }
+    },
+    {
+      "id": "linen",
+      "name": "Linen",
+      "description": "A warm paper birthday count.",
+      "tags": [
+        "birthday",
+        "minimal"
+      ],
+      "collectionId": "milestones",
+      "access": {
+        "tier": "FREE",
+        "unlockDays": null
+      },
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "minAppVersion": {
+        "ios": null,
+        "android": null
+      },
+      "revision": 1,
+      "updatedAt": "2026-12-14T10:00:00Z",
+      "definition": {
+        "schemaVersion": 1,
+        "layout": "minimal",
+        "colors": {
+          "background": "#F6F1E8",
+          "foreground": "#3A2E28",
+          "accent": "#C46B4A",
+          "muted": "#A89284",
+          "surface": "#FFFCF8",
+          "onAccent": "#FFFFFF"
+        },
+        "gradient": null,
+        "backgroundImage": null,
+        "typography": {
+          "title": {
+            "fontFamily": "serif",
+            "weight": "medium",
+            "sizeScale": 1,
+            "tracking": 0,
+            "uppercase": false
+          },
+          "value": {
+            "fontFamily": "rounded",
+            "weight": "semibold",
+            "sizeScale": 1,
+            "tracking": -1.1,
+            "uppercase": false
+          },
+          "label": {
+            "fontFamily": "system",
+            "weight": "medium",
+            "sizeScale": 0.85,
+            "tracking": 1.5,
+            "uppercase": true
+          }
+        },
+        "chrome": {
+          "cornerRadius": 20,
+          "padding": 16,
+          "alignment": "leading",
+          "progressStyle": "none",
+          "shadow": "soft",
+          "borderWidth": 0,
+          "borderColor": null,
+          "showWatermark": false
+        }
+      }
+    },
+    {
+      "id": "coastline",
+      "name": "Coastline",
+      "description": "Quiet sea-glass for a trip on the calendar.",
+      "tags": [
+        "travel",
+        "minimal"
+      ],
+      "collectionId": "getaways",
+      "access": {
+        "tier": "FREE",
+        "unlockDays": null
+      },
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "minAppVersion": {
+        "ios": null,
+        "android": null
+      },
+      "revision": 1,
+      "updatedAt": "2026-12-14T10:00:00Z",
+      "definition": {
+        "schemaVersion": 1,
+        "layout": "minimal",
+        "colors": {
+          "background": "#F3F7F6",
+          "foreground": "#1C3330",
+          "accent": "#2F6F68",
+          "muted": "#7E9894",
+          "surface": "#FFFFFF",
+          "onAccent": "#FFFFFF"
+        },
+        "gradient": null,
+        "backgroundImage": null,
+        "typography": {
+          "title": {
+            "fontFamily": "system",
+            "weight": "medium",
+            "sizeScale": 1,
+            "tracking": 0.1,
+            "uppercase": false
+          },
+          "value": {
+            "fontFamily": "rounded",
+            "weight": "semibold",
+            "sizeScale": 1,
+            "tracking": -1.0,
+            "uppercase": false
+          },
+          "label": {
+            "fontFamily": "system",
+            "weight": "medium",
+            "sizeScale": 0.85,
+            "tracking": 1.6,
+            "uppercase": true
+          }
+        },
+        "chrome": {
+          "cornerRadius": 22,
+          "padding": 16,
+          "alignment": "leading",
+          "progressStyle": "none",
+          "shadow": "soft",
+          "borderWidth": 0,
+          "borderColor": null,
+          "showWatermark": false
+        }
+      }
+    },
+    {
+      "id": "blush-hour",
+      "name": "Blush Hour",
+      "description": "Rose light for an anniversary.",
+      "tags": [
+        "anniversary",
+        "romance"
+      ],
+      "collectionId": "together",
+      "access": {
+        "tier": "REWARDED",
+        "unlockDays": 5
+      },
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "minAppVersion": {
+        "ios": null,
+        "android": null
+      },
+      "revision": 1,
+      "updatedAt": "2026-12-14T10:00:00Z",
+      "definition": {
+        "schemaVersion": 1,
+        "layout": "sunset",
+        "colors": {
+          "background": "#E28B9A",
+          "foreground": "#FFF7F6",
+          "accent": "#FFFFFF",
+          "muted": "#F8D5D8",
+          "surface": "#FFFFFF",
+          "onAccent": "#8E3D56"
+        },
+        "gradient": {
+          "type": "linear",
+          "angle": 168,
+          "stops": [
+            {
+              "color": "#F7C9C4",
+              "position": 0
+            },
+            {
+              "color": "#E28B9A",
+              "position": 0.46
+            },
+            {
+              "color": "#8E3D56",
+              "position": 1
+            }
+          ]
+        },
+        "backgroundImage": null,
+        "typography": {
+          "title": {
+            "fontFamily": "serif",
+            "weight": "medium",
+            "sizeScale": 1,
+            "tracking": 0.1,
+            "uppercase": false
+          },
+          "value": {
+            "fontFamily": "rounded",
+            "weight": "bold",
+            "sizeScale": 1.05,
+            "tracking": -1.3,
+            "uppercase": false
+          },
+          "label": {
+            "fontFamily": "system",
+            "weight": "semibold",
+            "sizeScale": 0.88,
+            "tracking": 1.7,
+            "uppercase": true
+          }
+        },
+        "chrome": {
+          "cornerRadius": 26,
+          "padding": 18,
+          "alignment": "center",
+          "progressStyle": "none",
+          "shadow": "soft",
+          "borderWidth": 0,
+          "borderColor": null,
+          "showWatermark": false
+        }
+      }
+    },
+    {
+      "id": "aisle",
+      "name": "The Aisle",
+      "description": "An invitation frame for the wedding day.",
+      "tags": [
+        "wedding",
+        "photo"
+      ],
+      "collectionId": "together",
+      "access": {
+        "tier": "REWARDED",
+        "unlockDays": 7
+      },
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "minAppVersion": {
+        "ios": null,
+        "android": null
+      },
+      "revision": 1,
+      "updatedAt": "2026-12-14T10:00:00Z",
+      "definition": {
+        "schemaVersion": 1,
+        "layout": "polaroid",
+        "colors": {
+          "background": "#F7F1E8",
+          "foreground": "#3E2C28",
+          "accent": "#C4A484",
+          "muted": "#8C7368",
+          "surface": "#FBF7F2",
+          "onAccent": "#FFFFFF"
+        },
+        "gradient": {
+          "type": "linear",
+          "angle": 180,
+          "stops": [
+            {
+              "color": "#F3D7CF",
+              "position": 0
+            },
+            {
+              "color": "#E4B7AE",
+              "position": 0.55
+            },
+            {
+              "color": "#C98984",
+              "position": 1
+            }
+          ]
+        },
+        "backgroundImage": null,
+        "typography": {
+          "title": {
+            "fontFamily": "serif",
+            "weight": "medium",
+            "sizeScale": 1,
+            "tracking": 0.2,
+            "uppercase": false
+          },
+          "value": {
+            "fontFamily": "serif",
+            "weight": "semibold",
+            "sizeScale": 0.95,
+            "tracking": -0.3,
+            "uppercase": false
+          },
+          "label": {
+            "fontFamily": "system",
+            "weight": "medium",
+            "sizeScale": 0.8,
+            "tracking": 1.5,
+            "uppercase": true
+          }
+        },
+        "chrome": {
+          "cornerRadius": 8,
+          "padding": 12,
+          "alignment": "center",
+          "progressStyle": "none",
+          "shadow": "soft",
+          "borderWidth": 0,
+          "borderColor": null,
+          "showWatermark": false
+        }
+      }
+    },
+    {
+      "id": "due-line",
+      "name": "Due Line",
+      "description": "A soft ring for the weeks until a due date.",
+      "tags": [
+        "baby",
+        "progress"
+      ],
+      "collectionId": "milestones",
+      "access": {
+        "tier": "REWARDED",
+        "unlockDays": 5
+      },
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "minAppVersion": {
+        "ios": null,
+        "android": null
+      },
+      "revision": 1,
+      "updatedAt": "2026-12-14T10:00:00Z",
+      "definition": {
+        "schemaVersion": 1,
+        "layout": "progress",
+        "colors": {
+          "background": "#F7F4EF",
+          "foreground": "#24312C",
+          "accent": "#6E8F78",
+          "muted": "#8FA195",
+          "surface": "#FFFFFF",
+          "onAccent": "#FFFFFF"
+        },
+        "gradient": null,
+        "backgroundImage": null,
+        "typography": {
+          "title": {
+            "fontFamily": "system",
+            "weight": "medium",
+            "sizeScale": 1,
+            "tracking": 0,
+            "uppercase": false
+          },
+          "value": {
+            "fontFamily": "rounded",
+            "weight": "bold",
+            "sizeScale": 1,
+            "tracking": -0.8,
+            "uppercase": false
+          },
+          "label": {
+            "fontFamily": "system",
+            "weight": "medium",
+            "sizeScale": 0.85,
+            "tracking": 1.3,
+            "uppercase": true
+          }
+        },
+        "chrome": {
+          "cornerRadius": 24,
+          "padding": 16,
+          "alignment": "leading",
+          "progressStyle": "ring",
+          "shadow": "soft",
+          "borderWidth": 0,
+          "borderColor": null,
+          "showWatermark": false
+        }
+      }
+    },
+    {
+      "id": "sprinkles",
+      "name": "Sprinkles",
+      "description": "Ink and coral for a birthday poster.",
+      "tags": [
+        "birthday",
+        "poster"
+      ],
+      "collectionId": "milestones",
+      "access": {
+        "tier": "REWARDED",
+        "unlockDays": 3
+      },
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "minAppVersion": {
+        "ios": null,
+        "android": null
+      },
+      "revision": 1,
+      "updatedAt": "2026-12-14T10:00:00Z",
+      "definition": {
+        "schemaVersion": 1,
+        "layout": "poster",
+        "colors": {
+          "background": "#1E2433",
+          "foreground": "#F6F1E7",
+          "accent": "#E07A5F",
+          "muted": "#A7A3B5",
+          "surface": "#2A3144",
+          "onAccent": "#1E2433"
+        },
+        "gradient": null,
+        "backgroundImage": null,
+        "typography": {
+          "title": {
+            "fontFamily": "condensed",
+            "weight": "semibold",
+            "sizeScale": 0.95,
+            "tracking": 1.1,
+            "uppercase": true
+          },
+          "value": {
+            "fontFamily": "condensed",
+            "weight": "bold",
+            "sizeScale": 1.08,
+            "tracking": -1.2,
+            "uppercase": false
+          },
+          "label": {
+            "fontFamily": "condensed",
+            "weight": "medium",
+            "sizeScale": 0.85,
+            "tracking": 2.0,
+            "uppercase": true
+          }
+        },
+        "chrome": {
+          "cornerRadius": 0,
+          "padding": 16,
+          "alignment": "leading",
+          "progressStyle": "none",
+          "shadow": "none",
+          "borderWidth": 0,
+          "borderColor": null,
+          "showWatermark": false
+        }
+      }
+    },
+    {
+      "id": "departure",
+      "name": "Departure",
+      "description": "Sky into water for a vacation countdown.",
+      "tags": [
+        "travel",
+        "gradient"
+      ],
+      "collectionId": "getaways",
+      "access": {
+        "tier": "REWARDED",
+        "unlockDays": 5
+      },
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "minAppVersion": {
+        "ios": null,
+        "android": null
+      },
+      "revision": 1,
+      "updatedAt": "2026-12-14T10:00:00Z",
+      "definition": {
+        "schemaVersion": 1,
+        "layout": "sunset",
+        "colors": {
+          "background": "#1F4E5F",
+          "foreground": "#F7FBFC",
+          "accent": "#FFF8E8",
+          "muted": "#D5E8EE",
+          "surface": "#FFFFFF",
+          "onAccent": "#1F4E5F"
+        },
+        "gradient": {
+          "type": "linear",
+          "angle": 200,
+          "stops": [
+            {
+              "color": "#F6E7C1",
+              "position": 0
+            },
+            {
+              "color": "#7EB8C9",
+              "position": 0.48
+            },
+            {
+              "color": "#1F4E5F",
+              "position": 1
+            }
+          ]
+        },
+        "backgroundImage": null,
+        "typography": {
+          "title": {
+            "fontFamily": "system",
+            "weight": "medium",
+            "sizeScale": 1,
+            "tracking": 0.2,
+            "uppercase": false
+          },
+          "value": {
+            "fontFamily": "rounded",
+            "weight": "bold",
+            "sizeScale": 1.05,
+            "tracking": -1.2,
+            "uppercase": false
+          },
+          "label": {
+            "fontFamily": "system",
+            "weight": "semibold",
+            "sizeScale": 0.88,
+            "tracking": 1.8,
+            "uppercase": true
+          }
+        },
+        "chrome": {
+          "cornerRadius": 24,
+          "padding": 18,
+          "alignment": "center",
+          "progressStyle": "none",
+          "shadow": "soft",
+          "borderWidth": 0,
+          "borderColor": null,
+          "showWatermark": false
+        }
+      }
+    },
+    {
+      "id": "finals-week",
+      "name": "Finals Week",
+      "description": "A term calendar for graduation and exams.",
+      "tags": [
+        "graduation",
+        "exam"
+      ],
+      "collectionId": "milestones",
+      "access": {
+        "tier": "REWARDED",
+        "unlockDays": 5
+      },
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "minAppVersion": {
+        "ios": null,
+        "android": null
+      },
+      "revision": 1,
+      "updatedAt": "2026-12-14T10:00:00Z",
+      "definition": {
+        "schemaVersion": 1,
+        "layout": "calendar",
+        "colors": {
+          "background": "#F4F6F8",
+          "foreground": "#1B2430",
+          "accent": "#1F4B99",
+          "muted": "#7C8796",
+          "surface": "#FFFFFF",
+          "onAccent": "#FFFFFF"
+        },
+        "gradient": null,
+        "backgroundImage": null,
+        "typography": {
+          "title": {
+            "fontFamily": "system",
+            "weight": "semibold",
+            "sizeScale": 1,
+            "tracking": 0,
+            "uppercase": false
+          },
+          "value": {
+            "fontFamily": "rounded",
+            "weight": "bold",
+            "sizeScale": 0.95,
+            "tracking": -0.6,
+            "uppercase": false
+          },
+          "label": {
+            "fontFamily": "system",
+            "weight": "medium",
+            "sizeScale": 0.8,
+            "tracking": 1.2,
+            "uppercase": true
+          }
+        },
+        "chrome": {
+          "cornerRadius": 16,
+          "padding": 12,
+          "alignment": "leading",
+          "progressStyle": "none",
+          "shadow": "soft",
+          "borderWidth": 1,
+          "borderColor": "#D5DCE6",
+          "showWatermark": false
+        }
+      }
+    },
+    {
+      "id": "macaron",
+      "name": "Macaron",
+      "description": "Powder pastel for a gentle personal date.",
+      "tags": [
+        "pastel",
+        "minimal"
+      ],
+      "collectionId": "studio",
+      "access": {
+        "tier": "REWARDED",
+        "unlockDays": 4
+      },
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "minAppVersion": {
+        "ios": null,
+        "android": null
+      },
+      "revision": 1,
+      "updatedAt": "2026-12-14T10:00:00Z",
+      "definition": {
+        "schemaVersion": 1,
+        "layout": "minimal",
+        "colors": {
+          "background": "#F8F1F4",
+          "foreground": "#4A3B45",
+          "accent": "#E7A3B8",
+          "muted": "#B7A3AD",
+          "surface": "#FFF9FB",
+          "onAccent": "#FFFFFF"
+        },
+        "gradient": null,
+        "backgroundImage": null,
+        "typography": {
+          "title": {
+            "fontFamily": "rounded",
+            "weight": "medium",
+            "sizeScale": 1,
+            "tracking": 0,
+            "uppercase": false
+          },
+          "value": {
+            "fontFamily": "rounded",
+            "weight": "semibold",
+            "sizeScale": 1.02,
+            "tracking": -1.0,
+            "uppercase": false
+          },
+          "label": {
+            "fontFamily": "system",
+            "weight": "medium",
+            "sizeScale": 0.85,
+            "tracking": 1.4,
+            "uppercase": true
+          }
+        },
+        "chrome": {
+          "cornerRadius": 28,
+          "padding": 16,
+          "alignment": "center",
+          "progressStyle": "none",
+          "shadow": "soft",
+          "borderWidth": 0,
+          "borderColor": null,
+          "showWatermark": false
+        }
+      }
+    },
+    {
+      "id": "midnight",
+      "name": "Midnight",
+      "description": "Champagne on a dark field for the holiday night.",
+      "tags": [
+        "holiday",
+        "neon"
+      ],
+      "collectionId": "seasonal",
+      "access": {
+        "tier": "REWARDED",
+        "unlockDays": 7
+      },
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "minAppVersion": {
+        "ios": null,
+        "android": null
+      },
+      "revision": 1,
+      "updatedAt": "2026-12-14T10:00:00Z",
+      "definition": {
+        "schemaVersion": 1,
+        "layout": "neon",
+        "colors": {
+          "background": "#140E18",
+          "foreground": "#F6EFE4",
+          "accent": "#E4C27A",
+          "muted": "#9A8AA4",
+          "surface": "#1C1522",
+          "onAccent": "#140E18"
+        },
+        "gradient": {
+          "type": "linear",
+          "angle": 160,
+          "stops": [
+            {
+              "color": "#24182C",
+              "position": 0
+            },
+            {
+              "color": "#100C14",
+              "position": 1
+            }
+          ]
+        },
+        "backgroundImage": null,
+        "typography": {
+          "title": {
+            "fontFamily": "system",
+            "weight": "medium",
+            "sizeScale": 0.95,
+            "tracking": 0.8,
+            "uppercase": true
+          },
+          "value": {
+            "fontFamily": "rounded",
+            "weight": "bold",
+            "sizeScale": 1.06,
+            "tracking": -0.5,
+            "uppercase": false
+          },
+          "label": {
+            "fontFamily": "system",
+            "weight": "medium",
+            "sizeScale": 0.82,
+            "tracking": 1.8,
+            "uppercase": true
+          }
+        },
+        "chrome": {
+          "cornerRadius": 18,
+          "padding": 16,
+          "alignment": "center",
+          "progressStyle": "none",
+          "shadow": "none",
+          "borderWidth": 1,
+          "borderColor": "#3A2C22",
+          "showWatermark": false
+        }
+      }
+    },
+    {
+      "id": "galley",
+      "name": "Galley",
+      "description": "Monochrome editorial type.",
+      "tags": [
+        "editorial",
+        "monochrome"
+      ],
+      "collectionId": "studio",
+      "access": {
+        "tier": "PRO",
+        "unlockDays": null
+      },
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "minAppVersion": {
+        "ios": null,
+        "android": null
+      },
+      "revision": 1,
+      "updatedAt": "2026-12-14T10:00:00Z",
+      "definition": {
+        "schemaVersion": 1,
+        "layout": "poster",
+        "colors": {
+          "background": "#111111",
+          "foreground": "#F4F1EA",
+          "accent": "#C8C2B4",
+          "muted": "#8A8680",
+          "surface": "#1A1A1A",
+          "onAccent": "#111111"
+        },
+        "gradient": null,
+        "backgroundImage": null,
+        "typography": {
+          "title": {
+            "fontFamily": "condensed",
+            "weight": "medium",
+            "sizeScale": 0.92,
+            "tracking": 1.4,
+            "uppercase": true
+          },
+          "value": {
+            "fontFamily": "condensed",
+            "weight": "bold",
+            "sizeScale": 1.12,
+            "tracking": -1.6,
+            "uppercase": false
+          },
+          "label": {
+            "fontFamily": "condensed",
+            "weight": "medium",
+            "sizeScale": 0.82,
+            "tracking": 2.4,
+            "uppercase": true
+          }
+        },
+        "chrome": {
+          "cornerRadius": 0,
+          "padding": 18,
+          "alignment": "leading",
+          "progressStyle": "none",
+          "shadow": "none",
+          "borderWidth": 0,
+          "borderColor": null,
+          "showWatermark": false
+        }
+      }
+    },
+    {
+      "id": "kodak",
+      "name": "Kodak",
+      "description": "A faded print for retro milestones.",
+      "tags": [
+        "retro",
+        "photo"
+      ],
+      "collectionId": "studio",
+      "access": {
+        "tier": "PRO",
+        "unlockDays": null
+      },
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "minAppVersion": {
+        "ios": null,
+        "android": null
+      },
+      "revision": 1,
+      "updatedAt": "2026-12-14T10:00:00Z",
+      "definition": {
+        "schemaVersion": 1,
+        "layout": "polaroid",
+        "colors": {
+          "background": "#E7E0D4",
+          "foreground": "#3A342C",
+          "accent": "#C47B5A",
+          "muted": "#8A7B6A",
+          "surface": "#F3EEE4",
+          "onAccent": "#FFFFFF"
+        },
+        "gradient": {
+          "type": "linear",
+          "angle": 145,
+          "stops": [
+            {
+              "color": "#E4D2B0",
+              "position": 0
+            },
+            {
+              "color": "#8E9A84",
+              "position": 0.62
+            },
+            {
+              "color": "#C47B5A",
+              "position": 1
+            }
+          ]
+        },
+        "backgroundImage": null,
+        "typography": {
+          "title": {
+            "fontFamily": "serif",
+            "weight": "medium",
+            "sizeScale": 1,
+            "tracking": 0.15,
+            "uppercase": false
+          },
+          "value": {
+            "fontFamily": "serif",
+            "weight": "semibold",
+            "sizeScale": 0.95,
+            "tracking": -0.2,
+            "uppercase": false
+          },
+          "label": {
+            "fontFamily": "system",
+            "weight": "medium",
+            "sizeScale": 0.8,
+            "tracking": 1.6,
+            "uppercase": true
+          }
+        },
+        "chrome": {
+          "cornerRadius": 6,
+          "padding": 12,
+          "alignment": "center",
+          "progressStyle": "none",
+          "shadow": "soft",
+          "borderWidth": 0,
+          "borderColor": null,
+          "showWatermark": false
+        }
+      }
+    }
+  ],
+  "collections": [
+    {
+      "id": "essentials",
+      "name": "Essentials",
+      "description": "Clean starting points included with DaysLeft.",
+      "sortOrder": 10,
+      "updatedAt": "2026-12-14T10:00:00Z"
+    },
+    {
+      "id": "signature",
+      "name": "Signature",
+      "description": "Pro themes with a stronger point of view.",
+      "sortOrder": 20,
+      "updatedAt": "2026-12-14T10:00:00Z"
+    },
+    {
+      "id": "seasonal",
+      "name": "Seasonal",
+      "description": "Limited themes tied to a campaign.",
+      "sortOrder": 30,
+      "updatedAt": "2026-12-14T10:00:00Z"
+    },
+    {
+      "id": "together",
+      "name": "Together",
+      "description": "Anniversaries, weddings, and the days you share.",
+      "sortOrder": 40,
+      "updatedAt": "2026-12-14T10:00:00Z"
+    },
+    {
+      "id": "milestones",
+      "name": "Milestones",
+      "description": "Birthdays, due dates, graduations, and exams.",
+      "sortOrder": 50,
+      "updatedAt": "2026-12-14T10:00:00Z"
+    },
+    {
+      "id": "getaways",
+      "name": "Getaways",
+      "description": "Trips, long weekends, and the flight home.",
+      "sortOrder": 60,
+      "updatedAt": "2026-12-14T10:00:00Z"
+    },
+    {
+      "id": "studio",
+      "name": "Studio",
+      "description": "Editorial, retro, and pastel looks.",
+      "sortOrder": 70,
+      "updatedAt": "2026-12-14T10:00:00Z"
+    }
+  ],
+  "campaigns": [],
+  "packs": [],
+  "presets": [],
+  "eventCategories": [
+    {
+      "id": "love",
+      "name": "Love",
+      "sortOrder": 10,
+      "updatedAt": "2026-12-14T10:00:00Z"
+    },
+    {
+      "id": "family",
+      "name": "Family",
+      "sortOrder": 20,
+      "updatedAt": "2026-12-14T10:00:00Z"
+    },
+    {
+      "id": "school",
+      "name": "School",
+      "sortOrder": 30,
+      "updatedAt": "2026-12-14T10:00:00Z"
+    },
+    {
+      "id": "travel",
+      "name": "Travel",
+      "sortOrder": 40,
+      "updatedAt": "2026-12-14T10:00:00Z"
+    },
+    {
+      "id": "holiday",
+      "name": "Holiday",
+      "sortOrder": 50,
+      "updatedAt": "2026-12-14T10:00:00Z"
+    },
+    {
+      "id": "personal",
+      "name": "Personal",
+      "sortOrder": 60,
+      "updatedAt": "2026-12-14T10:00:00Z"
+    },
+    {
+      "id": "other",
+      "name": "Other",
+      "sortOrder": 70,
+      "updatedAt": "2026-12-14T10:00:00Z"
+    }
+  ],
+  "removed": {
+    "templates": [],
+    "collections": [],
+    "campaigns": [],
+    "packs": [],
+    "presets": [],
+    "eventCategories": []
+  }
+}

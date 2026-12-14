@@ -11,6 +11,8 @@ final class Event {
     var includesTime: Bool = false
     var mode: CountMode = CountMode.auto
     var category: EventCategory = EventCategory.personal
+    /// Catalog category slug. Empty means `category.rawValue`.
+    var categoryID: String = ""
     var emoji: String? = nil
     var themeID: String = "sunset"
     @Attribute(.externalStorage) var backgroundImageData: Data? = nil
@@ -27,6 +29,7 @@ final class Event {
         includesTime: Bool = false,
         mode: CountMode = .auto,
         category: EventCategory = .personal,
+        categoryID: String = "",
         emoji: String? = nil,
         themeID: String = Theme.defaultID,
         backgroundImageData: Data? = nil,
@@ -42,6 +45,7 @@ final class Event {
         self.includesTime = includesTime
         self.mode = mode
         self.category = category
+        self.categoryID = categoryID
         self.emoji = emoji
         self.themeID = themeID
         self.backgroundImageData = backgroundImageData
