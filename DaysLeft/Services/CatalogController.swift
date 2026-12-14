@@ -121,6 +121,7 @@ final class CatalogController {
     func templateOffer(_ template: CatalogTemplate) -> RewardOffer {
         RewardOffer(
             kind: .template(template.id),
+            unlockable: .template,
             placementID: "rewarded_template",
             title: template.name,
             message: String(format: String(localized: "Watch a short ad to use this theme for %lld days."), template.unlockDays),
@@ -132,6 +133,7 @@ final class CatalogController {
         let days = config.rewardedUnlocks.largeWidgetDays
         return RewardOffer(
             kind: .largeWidget,
+            unlockable: .largeWidget,
             placementID: "rewarded_large_widget",
             title: String(localized: "Large widget"),
             message: String(format: String(localized: "Watch a short ad to unlock the large widget for %lld days."), days),
@@ -143,6 +145,7 @@ final class CatalogController {
         let days = config.rewardedUnlocks.extraEventSlotDays
         return RewardOffer(
             kind: .extraSlot,
+            unlockable: .extraSlot,
             placementID: "rewarded_extra_slot",
             title: String(localized: "One more event"),
             message: String(format: String(localized: "Watch a short ad to add one more event for %lld days."), days),
@@ -154,6 +157,7 @@ final class CatalogController {
         let days = config.rewardedUnlocks.shareExportDays
         return RewardOffer(
             kind: .shareExport,
+            unlockable: .shareExport,
             placementID: "rewarded_share_export",
             title: String(localized: "Clean share"),
             message: String(format: String(localized: "Watch a short ad for a watermark-free image for %lld days."), days),
@@ -167,9 +171,9 @@ final class CatalogController {
 
     func presetsForDevice() -> [CatalogPreset] {
         let country = APIEndpoint.deviceCountry?.uppercased()
-        return catalog.presets
-            .filter { country == nil || $0.country.uppercased() == country }
-            .sorted { $0.sortOrder < $1.sortOrder }
+        return CatalogOrder.presets(
+            catalog.presets.filter { country == nil || $0.country.uppercased() == country }
+        )
     }
 
     func activeCampaigns(now: Date = .now) -> [CatalogCampaign] {
@@ -231,6 +235,7 @@ struct RewardOffer: Identifiable, Equatable {
     }
 
     var kind: Kind
+    var unlockable: AdUnlockable
     var placementID: String
     var title: String
     var message: String

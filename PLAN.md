@@ -277,7 +277,8 @@ Dán nguyên văn vào Claude Code sau khi đã đặt PLAN.md trong thư mục 
 Hợp đồng nằm ở repo `daysleft-admin` (`docs/public-api.md`, `docs/template-schema.md`). App iOS:
 
 - Đồng bộ catalog và config với ETag và `since`. Không có `since` thì thay cả cache. Có `since` thì xóa `removed` trước, rồi upsert theo `id`. Config `unchanged: true` thì giữ cache.
-- 20 template seed (7 layout cũ) nằm trong `Shared/Resources/catalog-fallback.json` cho lần mở đầu và khi offline. `schemaVersion` khác 1 hoặc `layout` lạ thì vẽ layout `minimal`.
+- 20 template seed (7 layout cũ) nằm trong `Shared/Resources/catalog-fallback.json` cho lần mở đầu và khi offline. Sắp `sortOrder` rồi tới tên. `schemaVersion` khác 1 hoặc `layout` lạ thì vẽ layout `minimal`.
+- Placement dùng `format` và `unlockable`. Cache cũ không có hai trường này thì đoán theo id. Category có emoji và SF Symbol. Preset dùng `defaultTemplateId` nếu slug có trong catalog. `actionUrl` là `https` (Safari) hoặc `daysleft://`.
 - Tier `FREE`, `REWARDED`, `PRO`. Thời gian mở khóa rewarded lưu trong App Group, không có tài khoản. Hết hạn thì widget và app vẽ template free (ưu tiên `minimal-light`) và app mời xem lại quảng cáo.
 - Cùng cơ chế cho widget lớn, thêm 1 sự kiện, và ảnh chia sẻ không watermark. Số ngày lấy từ `rewardedUnlocks`.
 - Banner, interstitial và rewarded chỉ theo placement bật sẵn và trần tần suất. Không đặt quảng cáo trong widget.

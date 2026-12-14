@@ -57,13 +57,14 @@ final class AdCenter {
         await showInterstitial(isPro: isPro)
     }
 
-    func showRewarded(placementID: String, isPro: Bool) async -> Bool {
+    func showRewarded(placementID: String, unlockable: AdUnlockable, isPro: Bool) async -> Bool {
         lastError = nil
-        guard let unit = unitID(placementID: placementID, kind: .rewarded, isPro: isPro) else {
+        guard let placement = rewardedPlacement(id: placementID, unlockable: unlockable),
+              let unit = unitID(placement: placement, isPro: isPro) else {
             lastError = String(localized: "That ad is turned off.")
             return false
         }
-        guard frequencyAllows(placementID) else {
+        guard frequencyAllows(placement) else {
             lastError = String(localized: "Ad limit reached for now. Pro removes the wait.")
             return false
         }
@@ -98,7 +99,7 @@ final class AdCenter {
                 }
                 ad.fullScreenContentDelegate = relay
                 ad.present(from: controller) { [weak self] in
-                    self?.recordImpression(placementID)
+                    self?.recordImpression(placement.id)
                     finish(true)
                 }
             }
@@ -109,9 +110,11 @@ final class AdCenter {
     }
 
     func showInterstitial(isPro: Bool) async {
-        let placementID = "interstitial_after_save"
-        guard let unit = unitID(placementID: placementID, kind: .interstitial, isPro: isPro) else { return }
-        guard frequencyAllows(placementID) else { return }
+        guard let placement = CatalogStore.shared.config().ads.placement(format: .interstitial)
+                ?? CatalogStore.shared.config().ads.placement(id: "interstitial_after_save"),
+              placement.resolvedFormat == .interstitial,
+              let unit = unitID(placement: placement, isPro: isPro) else { return }
+        guard frequencyAllows(placement) else { return }
         guard canRequestAds || forcesTestAds else { return }
         do {
             let ad = try await InterstitialAd.load(with: unit, request: Request())
@@ -121,7 +124,7 @@ final class AdCenter {
             retainedDelegate = relay
             relay.onDismiss = { [weak self] in self?.retainedInterstitial = nil }
             ad.fullScreenContentDelegate = relay
-            recordImpression(placementID)
+            recordImpression(placement.id)
             ad.present(from: controller)
         } catch {
             return
@@ -129,7 +132,10 @@ final class AdCenter {
     }
 
     func bannerUnitID(isPro: Bool) -> String? {
-        unitID(placementID: "banner_home", kind: .banner, isPro: isPro)
+        let config = CatalogStore.shared.config()
+        guard let placement = config.ads.placement(format: .banner) ?? config.ads.placement(id: "banner_home"),
+              placement.resolvedFormat == .banner else { return nil }
+        return unitID(placement: placement, isPro: isPro)
     }
 
     func presentPrivacyOptions() async {
@@ -149,38 +155,38 @@ final class AdCenter {
         #endif
     }
 
-    private func unitID(placementID: String, kind: AdKind, isPro: Bool) -> String? {
+    private func rewardedPlacement(id: String, unlockable: AdUnlockable) -> AdPlacement? {
+        let ads = CatalogStore.shared.config().ads
+        if let match = ads.placement(format: .rewarded, unlockable: unlockable) {
+            return match
+        }
+        if let byID = ads.placement(id: id), byID.resolvedFormat == .rewarded {
+            return byID
+        }
+        return nil
+    }
+
+    private func unitID(placement: AdPlacement, isPro: Bool) -> String? {
         let config = CatalogStore.shared.config()
         if isPro && config.pro.removesAds { return nil }
         guard config.ads.masterEnabled || forcesTestAds else { return nil }
-        let placement = config.ads.placement(id: placementID)
-        let enabled = placement?.enabled == true || forcesTestAds
-        guard enabled else { return nil }
-        if forcesTestAds { return testUnit(kind) }
-        let remote = placement?.adUnitId ?? ""
-        if remote.isEmpty {
+        guard placement.enabled || forcesTestAds else { return nil }
+        if forcesTestAds { return testUnit(placement.resolvedFormat) }
+        if placement.adUnitId.isEmpty {
             #if DEBUG
-            return testUnit(kind)
+            return testUnit(placement.resolvedFormat)
             #else
             return nil
             #endif
         }
-        return remote
+        return placement.adUnitId
     }
 
-    private func frequencyAllows(_ placementID: String) -> Bool {
-        let config = CatalogStore.shared.config()
-        guard var placement = config.ads.placement(id: placementID) else { return true }
-        if forcesTestAds { placement = AdPlacement(
-            id: placement.id,
-            enabled: true,
-            adUnitId: placement.adUnitId,
-            capPerSession: placement.capPerSession,
-            capPerDay: placement.capPerDay,
-            minIntervalSeconds: placement.minIntervalSeconds
-        ) }
-        let log = impressions[placementID] ?? .empty
-        return AdFrequency.allows(placement: placement, log: log, now: .now, calendar: .current)
+    private func frequencyAllows(_ placement: AdPlacement) -> Bool {
+        var checked = placement
+        if forcesTestAds { checked.enabled = true }
+        let log = impressions[placement.id] ?? .empty
+        return AdFrequency.allows(placement: checked, log: log, now: .now, calendar: .current)
     }
 
     private func recordImpression(_ placementID: String) {
@@ -217,19 +223,13 @@ final class AdCenter {
         _ = await ATTrackingManager.requestTrackingAuthorization()
     }
 
-    private func testUnit(_ kind: AdKind) -> String {
-        switch kind {
+    private func testUnit(_ format: AdFormat) -> String {
+        switch format {
         case .banner: AppConfig.testBannerAdUnitID
         case .interstitial: AppConfig.testInterstitialAdUnitID
-        case .rewarded: AppConfig.testRewardedAdUnitID
+        case .rewarded, .unknown: AppConfig.testRewardedAdUnitID
         }
     }
-}
-
-private enum AdKind {
-    case banner
-    case interstitial
-    case rewarded
 }
 
 enum InterfaceFinder {

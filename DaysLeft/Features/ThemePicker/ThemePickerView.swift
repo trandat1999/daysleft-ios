@@ -10,7 +10,7 @@ struct ThemeGalleryView: View {
 
     private var sections: [ThemeSection] {
         let templates = catalog.visibleTemplates()
-        let collections = catalog.catalog.collections.sorted { $0.sortOrder < $1.sortOrder }
+        let collections = CatalogOrder.collections(catalog.catalog.collections)
         var used = Set<String>()
         var result: [ThemeSection] = collections.compactMap { collection in
             let items = templates.filter { $0.collectionId == collection.id }

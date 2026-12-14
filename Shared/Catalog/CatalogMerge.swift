@@ -78,6 +78,10 @@ enum CatalogMerge {
             item.packIds = campaign.packIds.filter { packIDs.contains($0) }
             return item
         }
+        copy.templates = CatalogOrder.templates(copy.templates)
+        copy.collections = CatalogOrder.collections(copy.collections)
+        copy.categories = CatalogOrder.categories(copy.categories)
+        copy.presets = CatalogOrder.presets(copy.presets)
         return copy
     }
 

@@ -18,6 +18,15 @@ struct CatalogTests {
         #expect(blush.unlockDays == 5)
         #expect(blush.definition.resolvedLayout == .sunset)
         #expect(blush.definition.typography.label.uppercased)
+        #expect(snapshot.template(id: "sunset")?.sortOrder == 30)
+        let birthday = try #require(snapshot.categories.first { $0.id == "birthday" })
+        #expect(birthday.emoji == "🎂")
+        #expect(birthday.sfSymbol == "birthday.cake")
+        #expect(CategoryDisplay.symbol(for: birthday) == "birthday.cake")
+        let thanksgiving = try #require(snapshot.presets.first { $0.id == "us-thanksgiving" })
+        #expect(thanksgiving.defaultTemplateId == "linen")
+        #expect(thanksgiving.emoji == "🦃")
+        #expect(PresetTheme.id(preset: thanksgiving, catalog: snapshot, fallback: "sunset") == "linen")
     }
 
     @Test func uppercaseKeyDecodesAndUnknownLayoutFallsBack() throws {
@@ -231,6 +240,75 @@ struct CatalogTests {
         )
         let landed = PresetSchedule.nextDate(preset: leap, now: TestCalendars.date(2026, 3, 1, calendar: calendar), calendar: calendar)
         #expect(landed == TestCalendars.date(2027, 2, 28, calendar: calendar))
+    }
+
+    @Test func sortOrderThenNameIgnoresArrayPosition() {
+        var amy = template("amy", name: "Amy", tier: .free)
+        var zed = template("zed", name: "Zed", tier: .free)
+        var first = template("first", name: "First", tier: .free)
+        amy.sortOrder = 5
+        zed.sortOrder = 5
+        first.sortOrder = 1
+        let response = CatalogResponse(
+            catalogVersion: 1,
+            mode: "snapshot",
+            serverTime: Date(timeIntervalSince1970: 10),
+            templates: [zed, amy, first],
+            collections: [],
+            campaigns: [],
+            packs: [],
+            presets: [],
+            eventCategories: [],
+            removed: nil
+        )
+        let merged = CatalogMerge.apply(current: nil, response: response)
+        #expect(merged.templates.map(\.id) == ["first", "amy", "zed"])
+    }
+
+    @Test func placementFormatWinsAndMissingFormatUsesTheId() {
+        let legacy = AdPlacement(
+            id: "rewarded_extra_slot",
+            enabled: true,
+            adUnitId: "unit",
+            capPerSession: nil,
+            capPerDay: nil,
+            minIntervalSeconds: 0
+        )
+        #expect(legacy.resolvedFormat == .rewarded)
+        #expect(legacy.resolvedUnlockable == .extraSlot)
+        let renamed = AdPlacement(
+            id: "watch_to_unlock",
+            enabled: true,
+            adUnitId: "unit",
+            capPerSession: nil,
+            capPerDay: nil,
+            minIntervalSeconds: 0,
+            format: .rewarded,
+            unlockable: .template
+        )
+        let ads = AdsConfig(masterEnabled: true, placements: [legacy, renamed])
+        #expect(ads.placement(format: .rewarded, unlockable: .template)?.id == "watch_to_unlock")
+        #expect(ads.placement(format: .rewarded, unlockable: .extraSlot)?.id == "rewarded_extra_slot")
+        #expect(ads.placement(format: .banner) == nil)
+    }
+
+    @Test func unknownPresetThemeIsIgnored() throws {
+        let catalog = BundledCatalog.snapshot()
+        var preset = try #require(catalog.presets.first)
+        preset.defaultTemplateId = "not-a-theme"
+        #expect(PresetTheme.id(preset: preset, catalog: catalog, fallback: "sunset") == "sunset")
+    }
+
+    @Test func actionLinksAcceptHttpsAndTheAppScheme() {
+        #expect(CatalogAction.parse("javascript:alert(1)") == nil)
+        #expect(CatalogAction.parse("http://example.com/holiday") == nil)
+        guard case .web(let page) = CatalogAction.parse("https://example.com/holiday") else {
+            Issue.record("Expected an https link")
+            return
+        }
+        #expect(page.host == "example.com")
+        #expect(DaysLeftLink.parse(URL(string: "daysleft://templates/midnight")!) == .theme("midnight"))
+        #expect(DaysLeftLink.parse(URL(string: "daysleft://paywall")!) == .paywall)
     }
 
     @Test func semverFloors() {

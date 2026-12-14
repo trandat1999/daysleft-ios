@@ -72,7 +72,8 @@
           "borderColor": null,
           "showWatermark": false
         }
-      }
+      },
+      "sortOrder": 10
     },
     {
       "id": "minimal-dark",
@@ -143,7 +144,8 @@
           "borderColor": null,
           "showWatermark": false
         }
-      }
+      },
+      "sortOrder": 20
     },
     {
       "id": "sunset",
@@ -231,7 +233,8 @@
           "borderColor": null,
           "showWatermark": false
         }
-      }
+      },
+      "sortOrder": 30
     },
     {
       "id": "polaroid",
@@ -302,7 +305,8 @@
           "borderColor": null,
           "showWatermark": false
         }
-      }
+      },
+      "sortOrder": 40
     },
     {
       "id": "poster",
@@ -373,7 +377,8 @@
           "borderColor": null,
           "showWatermark": false
         }
-      }
+      },
+      "sortOrder": 50
     },
     {
       "id": "progress",
@@ -443,7 +448,8 @@
           "borderColor": null,
           "showWatermark": false
         }
-      }
+      },
+      "sortOrder": 60
     },
     {
       "id": "calendar",
@@ -513,7 +519,8 @@
           "borderColor": "#E4E8F2",
           "showWatermark": false
         }
-      }
+      },
+      "sortOrder": 70
     },
     {
       "id": "neon",
@@ -597,7 +604,8 @@
           "borderColor": "#1C2748",
           "showWatermark": false
         }
-      }
+      },
+      "sortOrder": 80
     },
     {
       "id": "linen",
@@ -668,7 +676,8 @@
           "borderColor": null,
           "showWatermark": false
         }
-      }
+      },
+      "sortOrder": 90
     },
     {
       "id": "coastline",
@@ -739,7 +748,8 @@
           "borderColor": null,
           "showWatermark": false
         }
-      }
+      },
+      "sortOrder": 100
     },
     {
       "id": "blush-hour",
@@ -827,7 +837,8 @@
           "borderColor": null,
           "showWatermark": false
         }
-      }
+      },
+      "sortOrder": 120
     },
     {
       "id": "aisle",
@@ -915,7 +926,8 @@
           "borderColor": null,
           "showWatermark": false
         }
-      }
+      },
+      "sortOrder": 130
     },
     {
       "id": "due-line",
@@ -986,7 +998,8 @@
           "borderColor": null,
           "showWatermark": false
         }
-      }
+      },
+      "sortOrder": 140
     },
     {
       "id": "sprinkles",
@@ -1057,7 +1070,8 @@
           "borderColor": null,
           "showWatermark": false
         }
-      }
+      },
+      "sortOrder": 150
     },
     {
       "id": "departure",
@@ -1145,7 +1159,8 @@
           "borderColor": null,
           "showWatermark": false
         }
-      }
+      },
+      "sortOrder": 160
     },
     {
       "id": "finals-week",
@@ -1216,7 +1231,8 @@
           "borderColor": "#D5DCE6",
           "showWatermark": false
         }
-      }
+      },
+      "sortOrder": 170
     },
     {
       "id": "macaron",
@@ -1287,7 +1303,8 @@
           "borderColor": null,
           "showWatermark": false
         }
-      }
+      },
+      "sortOrder": 180
     },
     {
       "id": "midnight",
@@ -1371,7 +1388,8 @@
           "borderColor": "#3A2C22",
           "showWatermark": false
         }
-      }
+      },
+      "sortOrder": 190
     },
     {
       "id": "galley",
@@ -1442,7 +1460,8 @@
           "borderColor": null,
           "showWatermark": false
         }
-      }
+      },
+      "sortOrder": 200
     },
     {
       "id": "kodak",
@@ -1530,7 +1549,8 @@
           "borderColor": null,
           "showWatermark": false
         }
-      }
+      },
+      "sortOrder": 210
     }
   ],
   "collections": [
@@ -1584,51 +1604,308 @@
       "updatedAt": "2026-12-14T10:00:00Z"
     }
   ],
-  "campaigns": [],
+  "campaigns": [
+    {
+      "id": "holiday-season",
+      "name": "Holiday season",
+      "description": "Templates to put on the home screen through the new year.",
+      "bannerText": "A quieter countdown to the end of the year.",
+      "bannerImageUrl": null,
+      "startsAt": "2026-12-01T00:00:00Z",
+      "endsAt": "2027-01-02T00:00:00Z",
+      "templateIds": [
+        "poster",
+        "calendar",
+        "midnight"
+      ],
+      "packIds": [],
+      "actionUrl": null,
+      "actionLabel": null,
+      "updatedAt": "2026-12-14T10:15:00Z"
+    }
+  ],
   "packs": [],
-  "presets": [],
+  "presets": [
+    {
+      "id": "us-new-year",
+      "title": "New Year's Day",
+      "country": "US",
+      "categoryId": "holiday",
+      "mode": "countdown",
+      "repeat": "yearly",
+      "dateRule": "fixedAnnual",
+      "month": 1,
+      "day": 1,
+      "nth": null,
+      "weekday": null,
+      "date": null,
+      "emoji": "\ud83c\udf86",
+      "defaultTemplateId": "midnight",
+      "sortOrder": 10,
+      "updatedAt": "2026-12-14T10:15:00Z"
+    },
+    {
+      "id": "us-valentines",
+      "title": "Valentine's Day",
+      "country": "US",
+      "categoryId": "holiday",
+      "mode": "countdown",
+      "repeat": "yearly",
+      "dateRule": "fixedAnnual",
+      "month": 2,
+      "day": 14,
+      "nth": null,
+      "weekday": null,
+      "date": null,
+      "emoji": "\ud83d\udc8c",
+      "defaultTemplateId": "blush-hour",
+      "sortOrder": 20,
+      "updatedAt": "2026-12-14T10:15:00Z"
+    },
+    {
+      "id": "us-independence",
+      "title": "Independence Day",
+      "country": "US",
+      "categoryId": "holiday",
+      "mode": "countdown",
+      "repeat": "yearly",
+      "dateRule": "fixedAnnual",
+      "month": 7,
+      "day": 4,
+      "nth": null,
+      "weekday": null,
+      "date": null,
+      "emoji": "\ud83c\uddfa\ud83c\uddf8",
+      "defaultTemplateId": "poster",
+      "sortOrder": 30,
+      "updatedAt": "2026-12-14T10:15:00Z"
+    },
+    {
+      "id": "us-halloween",
+      "title": "Halloween",
+      "country": "US",
+      "categoryId": "holiday",
+      "mode": "countdown",
+      "repeat": "yearly",
+      "dateRule": "fixedAnnual",
+      "month": 10,
+      "day": 31,
+      "nth": null,
+      "weekday": null,
+      "date": null,
+      "emoji": "\ud83c\udf83",
+      "defaultTemplateId": "neon",
+      "sortOrder": 40,
+      "updatedAt": "2026-12-14T10:15:00Z"
+    },
+    {
+      "id": "us-thanksgiving",
+      "title": "Thanksgiving",
+      "country": "US",
+      "categoryId": "holiday",
+      "mode": "countdown",
+      "repeat": "yearly",
+      "dateRule": "nthWeekday",
+      "month": 11,
+      "day": null,
+      "nth": 4,
+      "weekday": 4,
+      "date": null,
+      "emoji": "\ud83e\udd83",
+      "defaultTemplateId": "linen",
+      "sortOrder": 50,
+      "updatedAt": "2026-12-14T10:15:00Z"
+    },
+    {
+      "id": "us-christmas",
+      "title": "Christmas",
+      "country": "US",
+      "categoryId": "holiday",
+      "mode": "countdown",
+      "repeat": "yearly",
+      "dateRule": "fixedAnnual",
+      "month": 12,
+      "day": 25,
+      "nth": null,
+      "weekday": null,
+      "date": null,
+      "emoji": "\ud83c\udf84",
+      "defaultTemplateId": "midnight",
+      "sortOrder": 60,
+      "updatedAt": "2026-12-14T10:15:00Z"
+    },
+    {
+      "id": "gb-new-year",
+      "title": "New Year's Day",
+      "country": "GB",
+      "categoryId": "holiday",
+      "mode": "countdown",
+      "repeat": "yearly",
+      "dateRule": "fixedAnnual",
+      "month": 1,
+      "day": 1,
+      "nth": null,
+      "weekday": null,
+      "date": null,
+      "emoji": "\ud83c\udf86",
+      "defaultTemplateId": "midnight",
+      "sortOrder": 10,
+      "updatedAt": "2026-12-14T10:15:00Z"
+    },
+    {
+      "id": "gb-valentines",
+      "title": "Valentine's Day",
+      "country": "GB",
+      "categoryId": "holiday",
+      "mode": "countdown",
+      "repeat": "yearly",
+      "dateRule": "fixedAnnual",
+      "month": 2,
+      "day": 14,
+      "nth": null,
+      "weekday": null,
+      "date": null,
+      "emoji": "\ud83d\udc8c",
+      "defaultTemplateId": "blush-hour",
+      "sortOrder": 20,
+      "updatedAt": "2026-12-14T10:15:00Z"
+    },
+    {
+      "id": "gb-halloween",
+      "title": "Halloween",
+      "country": "GB",
+      "categoryId": "holiday",
+      "mode": "countdown",
+      "repeat": "yearly",
+      "dateRule": "fixedAnnual",
+      "month": 10,
+      "day": 31,
+      "nth": null,
+      "weekday": null,
+      "date": null,
+      "emoji": "\ud83c\udf83",
+      "defaultTemplateId": "neon",
+      "sortOrder": 30,
+      "updatedAt": "2026-12-14T10:15:00Z"
+    },
+    {
+      "id": "gb-bonfire",
+      "title": "Bonfire Night",
+      "country": "GB",
+      "categoryId": "holiday",
+      "mode": "countdown",
+      "repeat": "yearly",
+      "dateRule": "fixedAnnual",
+      "month": 11,
+      "day": 5,
+      "nth": null,
+      "weekday": null,
+      "date": null,
+      "emoji": "\ud83d\udd25",
+      "defaultTemplateId": "sunset",
+      "sortOrder": 40,
+      "updatedAt": "2026-12-14T10:15:00Z"
+    },
+    {
+      "id": "gb-christmas",
+      "title": "Christmas",
+      "country": "GB",
+      "categoryId": "holiday",
+      "mode": "countdown",
+      "repeat": "yearly",
+      "dateRule": "fixedAnnual",
+      "month": 12,
+      "day": 25,
+      "nth": null,
+      "weekday": null,
+      "date": null,
+      "emoji": "\ud83c\udf84",
+      "defaultTemplateId": "midnight",
+      "sortOrder": 50,
+      "updatedAt": "2026-12-14T10:15:00Z"
+    },
+    {
+      "id": "gb-boxing",
+      "title": "Boxing Day",
+      "country": "GB",
+      "categoryId": "holiday",
+      "mode": "countdown",
+      "repeat": "yearly",
+      "dateRule": "fixedAnnual",
+      "month": 12,
+      "day": 26,
+      "nth": null,
+      "weekday": null,
+      "date": null,
+      "emoji": "\ud83c\udf81",
+      "defaultTemplateId": "calendar",
+      "sortOrder": 60,
+      "updatedAt": "2026-12-14T10:15:00Z"
+    }
+  ],
   "eventCategories": [
     {
-      "id": "love",
-      "name": "Love",
+      "id": "birthday",
+      "name": "Birthday",
+      "emoji": "\ud83c\udf82",
+      "sfSymbol": "birthday.cake",
+      "materialIcon": "cake",
       "sortOrder": 10,
-      "updatedAt": "2026-12-14T10:00:00Z"
+      "updatedAt": "2026-12-14T10:15:00Z"
     },
     {
-      "id": "family",
-      "name": "Family",
+      "id": "anniversary",
+      "name": "Anniversary",
+      "emoji": "\ud83d\udc8d",
+      "sfSymbol": "heart",
+      "materialIcon": "favorite",
       "sortOrder": 20,
-      "updatedAt": "2026-12-14T10:00:00Z"
-    },
-    {
-      "id": "school",
-      "name": "School",
-      "sortOrder": 30,
-      "updatedAt": "2026-12-14T10:00:00Z"
-    },
-    {
-      "id": "travel",
-      "name": "Travel",
-      "sortOrder": 40,
-      "updatedAt": "2026-12-14T10:00:00Z"
+      "updatedAt": "2026-12-14T10:15:00Z"
     },
     {
       "id": "holiday",
       "name": "Holiday",
+      "emoji": "\ud83c\udf89",
+      "sfSymbol": "gift",
+      "materialIcon": "celebration",
+      "sortOrder": 30,
+      "updatedAt": "2026-12-14T10:15:00Z"
+    },
+    {
+      "id": "travel",
+      "name": "Travel",
+      "emoji": "\u2708\ufe0f",
+      "sfSymbol": "airplane",
+      "materialIcon": "flight",
+      "sortOrder": 40,
+      "updatedAt": "2026-12-14T10:15:00Z"
+    },
+    {
+      "id": "exam",
+      "name": "Exam",
+      "emoji": "\ud83d\udcda",
+      "sfSymbol": "book.closed",
+      "materialIcon": "menu_book",
       "sortOrder": 50,
-      "updatedAt": "2026-12-14T10:00:00Z"
+      "updatedAt": "2026-12-14T10:15:00Z"
+    },
+    {
+      "id": "deadline",
+      "name": "Deadline",
+      "emoji": "\u23f0",
+      "sfSymbol": "alarm",
+      "materialIcon": "alarm",
+      "sortOrder": 60,
+      "updatedAt": "2026-12-14T10:15:00Z"
     },
     {
       "id": "personal",
       "name": "Personal",
-      "sortOrder": 60,
-      "updatedAt": "2026-12-14T10:00:00Z"
-    },
-    {
-      "id": "other",
-      "name": "Other",
+      "emoji": "\u2b50",
+      "sfSymbol": "star",
+      "materialIcon": "star",
       "sortOrder": 70,
-      "updatedAt": "2026-12-14T10:00:00Z"
+      "updatedAt": "2026-12-14T10:15:00Z"
     }
   ],
   "removed": {

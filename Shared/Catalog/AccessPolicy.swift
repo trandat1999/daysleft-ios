@@ -72,7 +72,7 @@ enum AccessPolicy {
     }
 
     static func visibleTemplates(_ catalog: CatalogSnapshot, appVersion: String) -> [CatalogTemplate] {
-        catalog.templates.filter { supports($0, appVersion: appVersion) && platformOK($0.platforms) }
+        CatalogOrder.templates(catalog.templates).filter { supports($0, appVersion: appVersion) && platformOK($0.platforms) }
     }
 
     private enum Availability {

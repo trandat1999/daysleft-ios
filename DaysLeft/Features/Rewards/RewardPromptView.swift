@@ -65,7 +65,11 @@ struct RewardPromptView: View {
     private func watch() {
         isWorking = true
         Task {
-            let earned = await ads.showRewarded(placementID: offer.placementID, isPro: purchases.isPro)
+            let earned = await ads.showRewarded(
+                placementID: offer.placementID,
+                unlockable: offer.unlockable,
+                isPro: purchases.isPro
+            )
             if earned {
                 catalog.grant(offer)
                 onFinished(true)

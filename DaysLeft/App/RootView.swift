@@ -29,7 +29,7 @@ struct RootView: View {
                 .environment(catalog)
         }
         .sheet(item: $router.editor) { mode in
-            EventEditorView(mode: mode)
+            EventEditorView(mode: mode, initialThemeID: router.pendingThemeID)
                 .environment(purchases)
                 .environment(catalog)
                 .environment(ads)
@@ -97,24 +97,25 @@ struct RootView: View {
     }
 
     private func open(_ url: URL) {
-        guard url.scheme == "daysleft" else { return }
-        switch url.host {
-        case "paywall":
+        guard let link = DaysLeftLink.parse(url) else { return }
+        apply(link)
+    }
+
+    private func apply(_ link: DaysLeftLink) {
+        switch link {
+        case .paywall:
             router.showPaywall = true
-        case "new":
+        case .newEvent:
+            router.pendingThemeID = nil
             router.editor = .create
-        case "reward":
-            let kind = url.path.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
-            if kind == "large-widget" {
-                reward = catalog.largeWidgetOffer()
-            }
-        case "event":
-            let raw = url.path.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
-            if let id = UUID(uuidString: raw) {
-                router.path.append(AppRoute.detail(id))
-            }
-        default:
-            break
+        case .largeWidgetReward:
+            reward = catalog.largeWidgetOffer()
+        case .event(let id):
+            router.path.append(AppRoute.detail(id))
+        case .theme(let id):
+            guard catalog.catalog.template(id: id) != nil else { return }
+            router.pendingThemeID = id
+            router.editor = .create
         }
     }
 }

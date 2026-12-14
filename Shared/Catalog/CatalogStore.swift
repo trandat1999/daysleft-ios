@@ -58,7 +58,7 @@ final class CatalogStore: @unchecked Sendable {
         lock.lock()
         defer { lock.unlock() }
         if let catalogCache { return catalogCache }
-        let loaded = CatalogDisk.loadCatalog()
+        let loaded = CatalogMerge.sanitize(CatalogDisk.loadCatalog())
         catalogCache = loaded
         return loaded
     }

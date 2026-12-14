@@ -1,3 +1,4 @@
+import SafariServices
 import SwiftData
 import SwiftUI
 
@@ -12,6 +13,7 @@ struct EventListView: View {
     @State private var saveFailed = false
     @State private var reward: RewardOffer?
     @State private var hiddenCampaignID: String?
+    @State private var webPage: WebPage?
     @ScaledMetric(relativeTo: .largeTitle) private var emptyIcon: CGFloat = 48
 
     private var sortedEvents: [Event] {
@@ -97,6 +99,10 @@ struct EventListView: View {
         .alert("Could not save. Try again.", isPresented: $saveFailed) {
             Button("OK", role: .cancel) {}
         }
+        .sheet(item: $webPage) { page in
+            SafariView(url: page.url)
+                .ignoresSafeArea()
+        }
         .sheet(item: $reward) { offer in
             RewardPromptView(offer: offer) { _ in }
                 .environment(catalog)
@@ -164,6 +170,12 @@ struct EventListView: View {
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
+            if let action = CatalogAction.parse(campaign.actionUrl) {
+                Button(campaign.actionLabel ?? String(localized: "Open")) {
+                    open(action)
+                }
+                .font(.subheadline.weight(.semibold))
+            }
             Button("Not now") { hiddenCampaignID = campaign.id }
                 .font(.caption.weight(.semibold))
         }
@@ -180,6 +192,12 @@ struct EventListView: View {
             Text(item.body)
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
+            if let action = CatalogAction.parse(item.actionUrl) {
+                Button(item.actionLabel ?? String(localized: "Open")) {
+                    open(action)
+                }
+                .font(.subheadline.weight(.semibold))
+            }
             if item.dismissible {
                 Button("Dismiss") { catalog.dismissAnnouncement(item.id) }
                     .font(.caption.weight(.semibold))
@@ -197,7 +215,7 @@ struct EventListView: View {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
                     ForEach(catalog.presetsForDevice()) { preset in
-                        Button(preset.title) { addPreset(preset) }
+                        Button(CategoryDisplay.presetTitle(preset)) { addPreset(preset) }
                             .buttonStyle(.bordered)
                             .font(.subheadline)
                     }
@@ -259,6 +277,7 @@ struct EventListView: View {
 
     private func addEvent() {
         if catalog.canCreateEvent(existingCount: events.count, isPro: purchases.isPro) {
+            router.pendingThemeID = nil
             router.editor = .create
         } else if !purchases.isPro && !catalog.ledger.extraSlotActive(now: .now) {
             reward = catalog.extraSlotOffer()
@@ -280,7 +299,12 @@ struct EventListView: View {
             mode: PresetSchedule.countMode(preset.mode),
             category: stored.0,
             categoryID: stored.1,
-            themeID: catalog.decision(id: Theme.defaultID, isPro: purchases.isPro).template.id,
+            emoji: preset.emoji,
+            themeID: PresetTheme.id(
+                preset: preset,
+                catalog: catalog.catalog,
+                fallback: catalog.decision(id: Theme.defaultID, isPro: purchases.isPro).template.id
+            ),
             repeatRule: PresetSchedule.repeatRule(preset.repeatRule)
         )
         modelContext.insert(event)
@@ -291,4 +315,43 @@ struct EventListView: View {
         modelContext.delete(event)
         saveFailed = !EventActions.commit(modelContext)
     }
+
+    private func open(_ action: CatalogAction) {
+        switch action {
+        case .web(let url):
+            webPage = WebPage(url: url)
+        case .deepLink(let url):
+            guard let link = DaysLeftLink.parse(url) else { return }
+            switch link {
+            case .paywall:
+                router.showPaywall = true
+            case .newEvent:
+                router.pendingThemeID = nil
+                router.editor = .create
+            case .largeWidgetReward:
+                reward = catalog.largeWidgetOffer()
+            case .event(let id):
+                router.path.append(AppRoute.detail(id))
+            case .theme(let id):
+                guard catalog.catalog.template(id: id) != nil else { return }
+                router.pendingThemeID = id
+                router.editor = .create
+            }
+        }
+    }
+}
+
+private struct WebPage: Identifiable {
+    var id: String { url.absoluteString }
+    var url: URL
+}
+
+private struct SafariView: UIViewControllerRepresentable {
+    var url: URL
+
+    func makeUIViewController(context: Context) -> SFSafariViewController {
+        SFSafariViewController(url: url)
+    }
+
+    func updateUIViewController(_ controller: SFSafariViewController, context: Context) {}
 }

@@ -4,6 +4,7 @@ import SwiftUI
 
 struct EventEditorView: View {
     let mode: EditorMode
+    var initialThemeID: String? = nil
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
@@ -112,7 +113,7 @@ struct EventEditorView: View {
                 Section {
                     Picker("Category", selection: $categoryID) {
                         ForEach(categoryChoices, id: \.id) { item in
-                            Label(item.name, systemImage: CategoryDisplay.symbol(id: item.id)).tag(item.id)
+                            Label(CategoryDisplay.title(for: item), systemImage: CategoryDisplay.symbol(for: item)).tag(item.id)
                         }
                     }
                     Picker("Mode", selection: $modeValue) {
@@ -172,6 +173,10 @@ struct EventEditorView: View {
                     Button("Save", action: save)
                         .disabled(trimmedName.isEmpty)
                 }
+            }
+            .onAppear {
+                guard case .create = mode, let initialThemeID, catalog.catalog.template(id: initialThemeID) != nil else { return }
+                themeID = initialThemeID
             }
             .onChange(of: editingEvent?.id, initial: true) { _, _ in
                 guard !didLoad, let event = editingEvent else { return }
@@ -297,7 +302,7 @@ struct EventEditorView: View {
     }
 
     private var categoryChoices: [CatalogCategory] {
-        let remote = catalog.catalog.categories.sorted { $0.sortOrder < $1.sortOrder }
+        let remote = CatalogOrder.categories(catalog.catalog.categories)
         if !remote.isEmpty { return remote }
         return EventCategory.allCases.enumerated().map { index, item in
             CatalogCategory(id: item.rawValue, name: item.title, sortOrder: index, updatedAt: nil)

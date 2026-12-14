@@ -44,10 +44,55 @@ struct CatalogTemplate: Codable, Equatable, Sendable, Identifiable {
     var platforms: [String]
     var minAppVersion: MinAppVersion?
     var revision: Int
+    var sortOrder: Int
     var updatedAt: Date?
     var definition: TemplateDefinition
 
     var unlockDays: Int { access.unlockDays ?? 3 }
+
+    init(
+        id: String,
+        name: String,
+        description: String?,
+        tags: [String],
+        collectionId: String?,
+        access: TemplateAccess,
+        platforms: [String],
+        minAppVersion: MinAppVersion?,
+        revision: Int,
+        sortOrder: Int = 0,
+        updatedAt: Date?,
+        definition: TemplateDefinition
+    ) {
+        self.id = id
+        self.name = name
+        self.description = description
+        self.tags = tags
+        self.collectionId = collectionId
+        self.access = access
+        self.platforms = platforms
+        self.minAppVersion = minAppVersion
+        self.revision = revision
+        self.sortOrder = sortOrder
+        self.updatedAt = updatedAt
+        self.definition = definition
+    }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        id = try container.decode(String.self, forKey: .id)
+        name = try container.decodeIfPresent(String.self, forKey: .name) ?? id
+        description = try container.decodeIfPresent(String.self, forKey: .description)
+        tags = try container.decodeIfPresent([String].self, forKey: .tags) ?? []
+        collectionId = try container.decodeIfPresent(String.self, forKey: .collectionId)
+        access = try container.decodeIfPresent(TemplateAccess.self, forKey: .access) ?? TemplateAccess(tier: .unknown)
+        platforms = try container.decodeIfPresent([String].self, forKey: .platforms) ?? []
+        minAppVersion = try container.decodeIfPresent(MinAppVersion.self, forKey: .minAppVersion)
+        revision = try container.decodeIfPresent(Int.self, forKey: .revision) ?? 0
+        sortOrder = try container.decodeIfPresent(Int.self, forKey: .sortOrder) ?? 0
+        updatedAt = try container.decodeIfPresent(Date.self, forKey: .updatedAt)
+        definition = try container.decodeIfPresent(TemplateDefinition.self, forKey: .definition) ?? .fallback
+    }
 }
 
 struct CatalogCollection: Codable, Equatable, Sendable, Identifiable {
@@ -68,6 +113,8 @@ struct CatalogCampaign: Codable, Equatable, Sendable, Identifiable {
     var endsAt: Date?
     var templateIds: [String]
     var packIds: [String]
+    var actionUrl: String? = nil
+    var actionLabel: String? = nil
     var updatedAt: Date?
 
     func contains(_ instant: Date) -> Bool {
@@ -138,6 +185,8 @@ struct CatalogPreset: Codable, Equatable, Sendable, Identifiable {
     var nth: Int?
     var weekday: Int?
     var date: String?
+    var emoji: String?
+    var defaultTemplateId: String?
     var sortOrder: Int
     var updatedAt: Date?
 
@@ -155,6 +204,8 @@ struct CatalogPreset: Codable, Equatable, Sendable, Identifiable {
         nth = try container.decodeIfPresent(Int.self, forKey: .nth)
         weekday = try container.decodeIfPresent(Int.self, forKey: .weekday)
         date = try container.decodeIfPresent(String.self, forKey: .date)
+        emoji = try container.decodeIfPresent(String.self, forKey: .emoji)
+        defaultTemplateId = try container.decodeIfPresent(String.self, forKey: .defaultTemplateId)
         sortOrder = try container.decodeIfPresent(Int.self, forKey: .sortOrder) ?? 0
         updatedAt = try container.decodeIfPresent(Date.self, forKey: .updatedAt)
     }
@@ -173,12 +224,14 @@ struct CatalogPreset: Codable, Equatable, Sendable, Identifiable {
         try container.encodeIfPresent(nth, forKey: .nth)
         try container.encodeIfPresent(weekday, forKey: .weekday)
         try container.encodeIfPresent(date, forKey: .date)
+        try container.encodeIfPresent(emoji, forKey: .emoji)
+        try container.encodeIfPresent(defaultTemplateId, forKey: .defaultTemplateId)
         try container.encode(sortOrder, forKey: .sortOrder)
         try container.encodeIfPresent(updatedAt, forKey: .updatedAt)
     }
 
     private enum CodingKeys: String, CodingKey {
-        case id, title, country, categoryId, mode, dateRule, month, day, nth, weekday, date, sortOrder, updatedAt
+        case id, title, country, categoryId, mode, dateRule, month, day, nth, weekday, date, emoji, defaultTemplateId, sortOrder, updatedAt
         case `repeat` = "repeat"
     }
 }
@@ -186,6 +239,9 @@ struct CatalogPreset: Codable, Equatable, Sendable, Identifiable {
 struct CatalogCategory: Codable, Equatable, Sendable, Identifiable {
     var id: String
     var name: String
+    var emoji: String? = nil
+    var sfSymbol: String? = nil
+    var materialIcon: String? = nil
     var sortOrder: Int
     var updatedAt: Date?
 }
@@ -311,13 +367,64 @@ struct RewardedUnlockConfig: Codable, Equatable, Sendable {
     var shareExportDays: Int
 }
 
+enum AdFormat: String, Codable, Equatable, Sendable {
+    case banner = "BANNER"
+    case interstitial = "INTERSTITIAL"
+    case rewarded = "REWARDED"
+    case unknown
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.singleValueContainer()
+        let raw = try container.decode(String.self)
+        self = AdFormat(rawValue: raw.uppercased()) ?? .unknown
+    }
+}
+
+enum AdUnlockable: String, Codable, Equatable, Sendable {
+    case template
+    case largeWidget = "large_widget"
+    case extraSlot = "extra_slot"
+    case shareExport = "share_export"
+    case pack
+    case unknown
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.singleValueContainer()
+        self = AdUnlockable.parse(try container.decode(String.self))
+    }
+
+    static func parse(_ raw: String) -> AdUnlockable {
+        switch raw.lowercased() {
+        case "template": .template
+        case "large_widget", "largewidget": .largeWidget
+        case "extra_slot", "extraslot": .extraSlot
+        case "share_export", "shareexport": .shareExport
+        case "pack": .pack
+        default: .unknown
+        }
+    }
+}
+
 struct AdPlacement: Codable, Equatable, Sendable, Identifiable {
     var id: String
+    var format: AdFormat?
+    var unlockable: AdUnlockable?
     var enabled: Bool
     var adUnitId: String
     var capPerSession: Int?
     var capPerDay: Int?
     var minIntervalSeconds: Int
+
+    var resolvedFormat: AdFormat {
+        if let format, format != .unknown { return format }
+        return Self.inferredFormat(id: id)
+    }
+
+    var resolvedUnlockable: AdUnlockable? {
+        if let unlockable, unlockable != .unknown { return unlockable }
+        guard resolvedFormat == .rewarded else { return nil }
+        return Self.inferredUnlockable(id: id)
+    }
 
     init(
         id: String,
@@ -325,9 +432,13 @@ struct AdPlacement: Codable, Equatable, Sendable, Identifiable {
         adUnitId: String,
         capPerSession: Int?,
         capPerDay: Int?,
-        minIntervalSeconds: Int
+        minIntervalSeconds: Int,
+        format: AdFormat? = nil,
+        unlockable: AdUnlockable? = nil
     ) {
         self.id = id
+        self.format = format
+        self.unlockable = unlockable
         self.enabled = enabled
         self.adUnitId = adUnitId
         self.capPerSession = capPerSession
@@ -338,11 +449,27 @@ struct AdPlacement: Codable, Equatable, Sendable, Identifiable {
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         id = try container.decode(String.self, forKey: .id)
+        format = try container.decodeIfPresent(AdFormat.self, forKey: .format)
+        unlockable = try container.decodeIfPresent(AdUnlockable.self, forKey: .unlockable)
         enabled = try container.decodeIfPresent(Bool.self, forKey: .enabled) ?? false
         adUnitId = try container.decodeIfPresent(String.self, forKey: .adUnitId) ?? ""
         capPerSession = try container.decodeIfPresent(Int.self, forKey: .capPerSession)
         capPerDay = try container.decodeIfPresent(Int.self, forKey: .capPerDay)
         minIntervalSeconds = try container.decodeIfPresent(Int.self, forKey: .minIntervalSeconds) ?? 0
+    }
+
+    static func inferredFormat(id: String) -> AdFormat {
+        let key = id.lowercased()
+        if key.hasPrefix("banner") { return .banner }
+        if key.hasPrefix("interstitial") { return .interstitial }
+        if key.hasPrefix("rewarded") { return .rewarded }
+        return .unknown
+    }
+
+    static func inferredUnlockable(id: String) -> AdUnlockable? {
+        let key = id.lowercased()
+        guard key.hasPrefix("rewarded_") else { return nil }
+        return AdUnlockable.parse(String(key.dropFirst("rewarded_".count)))
     }
 }
 
@@ -352,6 +479,14 @@ struct AdsConfig: Codable, Equatable, Sendable {
 
     func placement(id: String) -> AdPlacement? {
         placements.first { $0.id == id }
+    }
+
+    /// Prefer an explicit format and unlockable. Fall back to the stable id when an older cache has neither.
+    func placement(format: AdFormat, unlockable: AdUnlockable? = nil) -> AdPlacement? {
+        if let match = placements.first(where: { $0.resolvedFormat == format && (unlockable == nil || $0.resolvedUnlockable == unlockable) }) {
+            return match
+        }
+        return nil
     }
 }
 
@@ -364,6 +499,8 @@ struct AnnouncementItem: Codable, Equatable, Sendable, Identifiable {
     var endsAt: Date?
     var platforms: [String]
     var dismissible: Bool
+    var actionUrl: String? = nil
+    var actionLabel: String? = nil
     var updatedAt: Date?
 
     func contains(_ instant: Date) -> Bool {
@@ -499,6 +636,38 @@ struct RemoteConfigSnapshot: Codable, Equatable, Sendable {
     }
 }
 
+extension CatalogTemplate {
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(id, forKey: .id)
+        try container.encode(name, forKey: .name)
+        try container.encodeIfPresent(description, forKey: .description)
+        try container.encode(tags, forKey: .tags)
+        try container.encodeIfPresent(collectionId, forKey: .collectionId)
+        try container.encode(access, forKey: .access)
+        try container.encode(platforms, forKey: .platforms)
+        try container.encodeIfPresent(minAppVersion, forKey: .minAppVersion)
+        try container.encode(revision, forKey: .revision)
+        try container.encode(sortOrder, forKey: .sortOrder)
+        try container.encodeIfPresent(updatedAt, forKey: .updatedAt)
+        try container.encode(definition, forKey: .definition)
+    }
+}
+
+extension AdFormat {
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.singleValueContainer()
+        try container.encode(rawValue)
+    }
+}
+
+extension AdUnlockable {
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.singleValueContainer()
+        try container.encode(rawValue)
+    }
+}
+
 extension AccessTier {
     func encode(to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
@@ -532,6 +701,8 @@ extension AdPlacement {
     func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(id, forKey: .id)
+        try container.encodeIfPresent(format, forKey: .format)
+        try container.encodeIfPresent(unlockable, forKey: .unlockable)
         try container.encode(enabled, forKey: .enabled)
         try container.encode(adUnitId, forKey: .adUnitId)
         try container.encodeIfPresent(capPerSession, forKey: .capPerSession)
@@ -612,6 +783,8 @@ extension CatalogPreset {
         nth: Int?,
         weekday: Int?,
         date: String?,
+        emoji: String? = nil,
+        defaultTemplateId: String? = nil,
         sortOrder: Int,
         updatedAt: Date?
     ) {
@@ -627,6 +800,8 @@ extension CatalogPreset {
         self.nth = nth
         self.weekday = weekday
         self.date = date
+        self.emoji = emoji
+        self.defaultTemplateId = defaultTemplateId
         self.sortOrder = sortOrder
         self.updatedAt = updatedAt
     }

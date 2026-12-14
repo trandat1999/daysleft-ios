@@ -21,4 +21,5 @@ struct AppRouter {
     var path = NavigationPath()
     var showPaywall = false
     var editor: EditorMode?
+    var pendingThemeID: String?
 }
