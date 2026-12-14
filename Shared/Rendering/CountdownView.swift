@@ -19,20 +19,28 @@ struct CountdownView: View {
 
     private var usesLightText: Bool {
         if isAccented { return false }
-        if snapshot.backgroundImageData != nil && theme.numberStyle != .polaroid { return true }
+        if snapshot.backgroundImageData != nil && theme.layout != .polaroid { return true }
         return theme.prefersLightText
     }
 
     private var textColor: Color {
         if isAccented { return .primary }
         if usesLightText { return .white }
-        return theme.primary
+        return theme.foreground
     }
 
     private var secondaryColor: Color {
         if isAccented { return .secondary }
         if usesLightText { return .white.opacity(0.82) }
-        return theme.secondary
+        return theme.muted
+    }
+
+    private var alignment: HorizontalAlignment {
+        switch theme.chrome.alignment {
+        case .center: .center
+        case .trailing: .trailing
+        case .leading: .leading
+        }
     }
 
     var body: some View {
@@ -57,7 +65,7 @@ struct CountdownView: View {
 
     private var featured: some View {
         Group {
-            switch theme.numberStyle {
+            switch theme.layout {
             case .polaroid:
                 polaroid
             case .calendar:
@@ -69,44 +77,52 @@ struct CountdownView: View {
             case .neon:
                 neon
             case .sunset:
-                stack(alignment: .center, size: heroSize, weight: .semibold)
-            case .minimal:
-                stack(alignment: .leading, size: heroSize, weight: .light)
+                stack(alignment: .center)
+            case .minimal, .unknown:
+                stack(alignment: alignment)
             }
         }
     }
 
     private var heroSize: CGFloat {
+        let base: CGFloat
         switch layout {
-        case .story: 132
-        case .square: 96
-        case .medium: 64
-        case .small: 52
-        default: 56
+        case .story: base = 132
+        case .square: base = 96
+        case .medium: base = 64
+        case .small: base = 52
+        default: base = 56
         }
+        return base * theme.style(.value).sizeScale
     }
 
-    private func stack(alignment: HorizontalAlignment, size: CGFloat, weight: Font.Weight) -> some View {
+    private func stack(alignment: HorizontalAlignment) -> some View {
         VStack(alignment: alignment, spacing: 4) {
             titleLine
             Spacer(minLength: 0)
-            numberText(size: size, weight: weight)
+            numberText(size: heroSize)
             unitText
             if layout == .story || layout == .square {
                 breakdownText
-                if showsBranding { branding }
             }
+            if showsWordmark { branding }
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: alignment == .center ? .center : .leading)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: frameAlignment(alignment))
         .padding(padding)
-        .multilineTextAlignment(alignment == .center ? .center : .leading)
+        .multilineTextAlignment(textAlignment(alignment))
     }
 
     private var polaroid: some View {
         VStack(spacing: 8) {
             ZStack {
-                Color(hex: "E7D5C4")
+                theme.background
                 if let data = snapshot.backgroundImageData, let image = UIImage(data: data) {
+                    Image(uiImage: image)
+                        .resizable()
+                        .scaledToFill()
+                } else if let remote = theme.definition.backgroundImage?.url,
+                          let data = RemoteImageStore.data(for: remote),
+                          let image = UIImage(data: data) {
                     Image(uiImage: image)
                         .resizable()
                         .scaledToFill()
@@ -115,111 +131,177 @@ struct CountdownView: View {
                         .font(.system(size: layout == .small ? 36 : 54))
                 }
             }
-            .aspectRatio(1.2, contentMode: .fit)
+            .aspectRatio(1.15, contentMode: .fit)
             .clipped()
-            Text(snapshot.title)
-                .font(.system(.subheadline, design: .serif))
+            roleText(snapshot.title, role: .title, base: layout == .small ? 13 : 16, color: theme.foreground)
                 .lineLimit(1)
-                .foregroundStyle(Color(hex: "1C1917"))
-            numberText(size: layout == .small ? 34 : 48, weight: .bold)
-                .foregroundStyle(Color(hex: "1C1917"))
+            numberText(size: layout == .small ? 34 : 48)
+                .foregroundStyle(theme.foreground)
             unitText
-                .foregroundStyle(Color(hex: "78716C"))
+                .foregroundStyle(theme.muted)
         }
-        .padding(12)
-        .background(Color(hex: "FFFEFB"))
-        .padding(layout == .small ? 8 : 14)
+        .padding(theme.chrome.padding)
+        .background(theme.surface)
+        .padding(layout == .small ? 8 : 12)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
     private var calendarCard: some View {
         VStack(spacing: 0) {
             Text(monthTitle)
-                .font(.system(.caption, design: .serif).weight(.bold))
-                .textCase(.uppercase)
-                .tracking(2)
+                .font(theme.style(.label).font(base: layout == .small ? 11 : 13))
+                .textCase(theme.style(.label).uppercased ? .uppercase : nil)
+                .tracking(theme.style(.label).tracking)
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, 8)
+                .padding(.vertical, layout == .small ? 6 : 8)
                 .background(theme.accent)
-                .foregroundStyle(.white)
+                .foregroundStyle(theme.onAccent)
+            if showsMonthGrid {
+                monthGrid
+                    .padding(.horizontal, 8)
+                    .padding(.top, 6)
+            }
             Spacer(minLength: 0)
-            numberText(size: heroSize, weight: .bold)
+            numberText(size: showsMonthGrid ? heroSize * 0.72 : heroSize)
             unitText
-            Text(snapshot.title)
-                .font(.system(.footnote, design: .serif))
+            roleText(snapshot.title, role: .title, base: 14, color: textColor)
                 .lineLimit(2)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 8)
             Spacer(minLength: 0)
+            if showsWordmark { branding.padding(.bottom, 8) }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
+    private var showsMonthGrid: Bool {
+        switch layout {
+        case .medium, .square, .story: true
+        default: false
+        }
+    }
+
+    private var monthGrid: some View {
+        let days = monthDays
+        let columns = Array(repeating: GridItem(.flexible(), spacing: 2), count: 7)
+        return LazyVGrid(columns: columns, spacing: 2) {
+            ForEach(Array(days.enumerated()), id: \.offset) { _, day in
+                Text(day.map(String.init) ?? "")
+                    .font(.system(size: layout == .story ? 14 : 8, weight: day == markedDay ? .bold : .regular))
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 1)
+                    .background {
+                        if day == markedDay {
+                            Circle().fill(theme.accent)
+                        }
+                    }
+                    .foregroundStyle(day == markedDay ? theme.onAccent : secondaryColor)
+            }
+        }
+        .accessibilityHidden(true)
+    }
+
+    private var markedDay: Int {
+        calendar.component(.day, from: result.referenceDate)
+    }
+
+    private var monthDays: [Int?] {
+        let date = result.referenceDate
+        guard let range = calendar.range(of: .day, in: .month, for: date),
+              let start = calendar.date(from: calendar.dateComponents([.year, .month], from: date)) else {
+            return []
+        }
+        let weekday = calendar.component(.weekday, from: start)
+        let leading = (weekday - calendar.firstWeekday + 7) % 7
+        return Array(repeating: nil, count: leading) + Array(range)
+    }
+
     private var poster: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(snapshot.title.uppercased())
-                .font(.system(.caption, design: .default).weight(.bold))
-                .tracking(2)
+        VStack(alignment: alignment, spacing: 6) {
+            roleText(snapshot.title, role: .title, base: layout == .small ? 12 : 15, color: textColor)
                 .lineLimit(2)
             Spacer(minLength: 0)
-            numberText(size: heroSize * 1.15, weight: .black)
+            numberText(size: heroSize * 1.05)
             unitText
-                .textCase(.uppercase)
-                .tracking(1)
-            if showsBranding { branding }
+            if showsWordmark { branding }
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: frameAlignment(alignment))
         .padding(padding)
         .overlay(alignment: .leading) {
             Rectangle()
                 .fill(theme.accent)
-                .frame(width: 8)
+                .frame(width: layout == .small ? 6 : 8)
         }
     }
 
     private var progressCard: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: alignment, spacing: 8) {
             titleLine
             Spacer(minLength: 0)
-            numberText(size: heroSize, weight: .bold)
-            unitText
-            progressBar
+            HStack(alignment: .center, spacing: 12) {
+                VStack(alignment: alignment, spacing: 2) {
+                    numberText(size: theme.chrome.progressStyle == .ring ? heroSize * 0.82 : heroSize)
+                    unitText
+                }
+                if theme.chrome.progressStyle == .ring {
+                    progressRing
+                        .frame(width: layout == .small ? 36 : 48, height: layout == .small ? 36 : 48)
+                }
+            }
+            if theme.chrome.progressStyle != .ring {
+                progressBar
+            }
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: frameAlignment(alignment))
         .padding(padding)
     }
 
     private var neon: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: alignment, spacing: 4) {
             titleLine
             Spacer(minLength: 0)
-            numberText(size: heroSize, weight: .bold)
+            numberText(size: heroSize)
                 .foregroundStyle(theme.accent)
                 .shadow(color: isAccented ? .clear : theme.accent.opacity(0.9), radius: 10)
-                .shadow(color: isAccented ? .clear : Color(hex: "FF4DCE").opacity(0.45), radius: 18)
+                .shadow(color: isAccented ? .clear : theme.accent.opacity(0.45), radius: 18)
             unitText
+            if showsWordmark { branding }
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: frameAlignment(alignment))
         .padding(padding)
     }
 
+    private var progressFraction: Double {
+        DateMath.progress(from: snapshot.createdAt, to: result.referenceDate, now: now)
+    }
+
     private var progressBar: some View {
-        let fraction = DateMath.progress(from: snapshot.createdAt, to: result.referenceDate, now: now)
-        return GeometryReader { geometry in
+        GeometryReader { geometry in
             ZStack(alignment: .leading) {
-                Capsule().fill(Color.white.opacity(0.18))
+                Capsule().fill(secondaryColor.opacity(0.25))
                 Capsule()
                     .fill(theme.accent)
-                    .frame(width: max(8, geometry.size.width * fraction))
+                    .frame(width: max(8, geometry.size.width * progressFraction))
             }
         }
         .frame(height: 8)
         .accessibilityLabel(String(localized: "Progress"))
     }
 
+    private var progressRing: some View {
+        ZStack {
+            Circle().stroke(secondaryColor.opacity(0.25), lineWidth: 5)
+            Circle()
+                .trim(from: 0, to: progressFraction)
+                .stroke(theme.accent, style: StrokeStyle(lineWidth: 5, lineCap: .round))
+                .rotationEffect(.degrees(-90))
+        }
+        .accessibilityLabel(String(localized: "Progress"))
+    }
+
     private var inline: some View {
         Text(inlineLine)
-            .font(.system(.body, design: theme.font.design).weight(.semibold))
+            .font(theme.style(.value).font(base: 15))
             .lineLimit(1)
             .minimumScaleFactor(0.6)
     }
@@ -227,12 +309,12 @@ struct CountdownView: View {
     private var circular: some View {
         VStack(spacing: 0) {
             Text(CountCopy.heroNumber(result))
-                .font(.system(size: 20, weight: .bold, design: theme.font.design))
+                .font(theme.style(.value).font(base: 18))
                 .minimumScaleFactor(0.5)
                 .lineLimit(1)
                 .contentTransition(.numericText())
             Text(CountCopy.shortUnit(result: result))
-                .font(.system(size: 9, weight: .medium, design: theme.font.design))
+                .font(theme.style(.label).font(base: 9))
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
         }
@@ -241,12 +323,11 @@ struct CountdownView: View {
 
     private var rectangular: some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(titleLabel)
-                .font(.system(.headline, design: theme.font.design))
+            roleText(titleLabel, role: .title, base: 16, color: textColor)
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
             Text("\(CountCopy.heroNumber(result)) \(CountCopy.unitText(result: result, category: snapshot.category))")
-                .font(.system(.caption, design: theme.font.design))
+                .font(theme.style(.label).font(base: 12))
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
         }
@@ -257,24 +338,21 @@ struct CountdownView: View {
         HStack(spacing: 8) {
             Text(snapshot.emoji ?? "•")
                 .font(.body)
-            Text(snapshot.title)
-                .font(.system(.subheadline, design: theme.font.design).weight(.semibold))
+            roleText(snapshot.title, role: .title, base: 15, color: textColor)
                 .lineLimit(1)
             Spacer(minLength: 4)
             VStack(alignment: .trailing, spacing: 0) {
                 Text(CountCopy.heroNumber(result))
-                    .font(.system(.title3, design: theme.font.design).weight(.bold))
+                    .font(theme.style(.value).font(base: 20))
                     .contentTransition(.numericText())
                 Text(CountCopy.shortUnit(result: result))
-                    .font(.system(.caption2, design: theme.font.design))
+                    .font(theme.style(.label).font(base: 11))
             }
         }
     }
 
     private var titleLine: some View {
-        Text(titleLabel)
-            .font(.system(.subheadline, design: theme.font.design).weight(.medium))
-            .foregroundStyle(secondaryColor)
+        roleText(titleLabel, role: .title, base: layout == .small ? 13 : 15, color: secondaryColor)
             .lineLimit(2)
             .minimumScaleFactor(0.7)
     }
@@ -286,45 +364,64 @@ struct CountdownView: View {
         return snapshot.title
     }
 
-    private func numberText(size: CGFloat, weight: Font.Weight) -> some View {
+    private func numberText(size: CGFloat) -> some View {
         Group {
             if result.showsLiveTimer {
                 Text(result.referenceDate, style: .timer)
                     .monospacedDigit()
             } else {
-                Text(CountCopy.heroNumber(result))
+                Text(display(CountCopy.heroNumber(result), role: .value))
                     .contentTransition(.numericText())
             }
         }
-        .font(.system(size: min(size * typeScale, size * 1.6), weight: weight, design: theme.font.design))
+        .font(theme.style(.value).font(base: min(size * typeScale, size * 1.35)))
+        .tracking(theme.style(.value).tracking)
         .lineLimit(1)
         .minimumScaleFactor(0.3)
         .widgetAccentable()
     }
 
     private var unitText: some View {
-        Text(result.showsLiveTimer
-            ? String(localized: "remaining")
-            : CountCopy.unitText(result: result, category: snapshot.category))
-            .font(.system(.footnote, design: theme.font.design).weight(.medium))
-            .foregroundStyle(secondaryColor)
-            .lineLimit(1)
-            .minimumScaleFactor(0.7)
+        roleText(
+            result.showsLiveTimer
+                ? String(localized: "remaining")
+                : CountCopy.unitText(result: result, category: snapshot.category),
+            role: .label,
+            base: layout == .small ? 12 : 14,
+            color: secondaryColor
+        )
+        .lineLimit(1)
+        .minimumScaleFactor(0.7)
     }
 
     private var breakdownText: some View {
         Text(CountCopy.breakdown(result))
-            .font(.system(.footnote, design: theme.font.design))
+            .font(theme.style(.label).font(base: 14))
             .foregroundStyle(secondaryColor)
             .multilineTextAlignment(.center)
             .lineLimit(2)
     }
 
+    private var showsWordmark: Bool {
+        showsBranding || theme.chrome.showWatermark
+    }
+
     private var branding: some View {
         Text("DaysLeft")
-            .font(.system(size: 16, weight: .semibold, design: .rounded))
+            .font(.system(size: layout == .small ? 11 : 15, weight: .semibold, design: .rounded))
             .opacity(0.8)
-            .padding(.top, 8)
+            .padding(.top, 4)
+    }
+
+    private func roleText(_ string: String, role: TypeRole, base: CGFloat, color: Color) -> some View {
+        Text(display(string, role: role))
+            .font(theme.style(role).font(base: base))
+            .tracking(theme.style(role).tracking)
+            .foregroundStyle(theme.color(for: role, fallback: color))
+    }
+
+    private func display(_ string: String, role: TypeRole) -> String {
+        theme.style(role).uppercased ? string.uppercased() : string
     }
 
     private var inlineLine: String {
@@ -333,31 +430,49 @@ struct CountdownView: View {
     }
 
     private var monthTitle: String {
-        let symbols = calendar.shortMonthSymbols
+        let symbols = calendar.monthSymbols
         let month = calendar.component(.month, from: result.referenceDate)
         guard month >= 1, month <= symbols.count else { return "" }
         return symbols[month - 1]
     }
 
     private var padding: CGFloat {
+        let base = CGFloat(theme.chrome.padding)
         switch layout {
-        case .story: 36
-        case .square: 28
-        case .small: 14
-        default: 16
+        case .story: return max(base * 2, 28)
+        case .square: return max(base * 1.5, 20)
+        case .small: return min(max(base, 12), 18)
+        default: return base
+        }
+    }
+
+    private func frameAlignment(_ alignment: HorizontalAlignment) -> Alignment {
+        switch alignment {
+        case .center: .center
+        case .trailing: .trailing
+        default: .leading
+        }
+    }
+
+    private func textAlignment(_ alignment: HorizontalAlignment) -> TextAlignment {
+        switch alignment {
+        case .center: .center
+        case .trailing: .trailing
+        default: .leading
         }
     }
 }
 
 #Preview("Themes") {
     let sample = EventSnapshot.gallerySamples()[0]
+    let themes = BundledCatalog.snapshot().templates.map(Theme.init)
     ScrollView {
         LazyVGrid(columns: [GridItem(.adaptive(minimum: 160), spacing: 12)], spacing: 12) {
-            ForEach(Theme.all) { theme in
+            ForEach(themes) { theme in
                 CountdownView(snapshot: sample, theme: theme, layout: .small)
                     .frame(height: 170)
                     .background(ThemeBackdrop(theme: theme, imageData: nil))
-                    .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+                    .themeChrome(theme)
             }
         }
         .padding()

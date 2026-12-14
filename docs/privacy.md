@@ -1,6 +1,6 @@
 # DaysLeft Privacy Policy
 
-Last updated: 7 December 2026
+Last updated: 14 December 2026
 
 This is a draft for you to host and review before App Review. It is not legal advice.
 
@@ -12,7 +12,7 @@ If you turn on iCloud sync, Apple syncs the store through your personal iCloud a
 
 Purchases are processed by Apple. If RevenueCat is configured, DaysLeft uses it to read whether the Pro entitlement is active. That check uses an anonymous app user id, not your name or email.
 
-DaysLeft does not show ads and does not use a third-party analytics SDK in this version.
+DaysLeft may show ads from Google (AdMob), including rewarded ads that temporarily unlock a theme, the large widget, one extra event, or a watermark-free share. Pro removes ads. Ad unlocks stay on this device and are not tied to an account. Before ads are requested, DaysLeft asks for the consent choice required in your region and, separately, for permission to track across apps. DaysLeft does not use a third-party analytics SDK in this version.
 
 Local reminders are scheduled on your device. Notification text contains the event title you wrote.
 

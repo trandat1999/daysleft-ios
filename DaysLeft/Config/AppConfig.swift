@@ -16,6 +16,12 @@ enum AppConfig {
     static let termsURL = URL(string: "https://example.com/daysleft/terms")!
     static let privacyURL = URL(string: "https://example.com/daysleft/privacy")!
 
+    /// Google sample ids. Debug builds use these when the server sends an empty ad unit.
+    /// Replace `GAD_APPLICATION_ID` in Config/Shared.xcconfig before release.
+    static let testBannerAdUnitID = "ca-app-pub-3940256099942544/2435281174"
+    static let testInterstitialAdUnitID = "ca-app-pub-3940256099942544/4411468910"
+    static let testRewardedAdUnitID = "ca-app-pub-3940256099942544/1712485313"
+
     static var usesRevenueCat: Bool {
         !revenueCatPublicAPIKey.contains("REPLACE")
     }

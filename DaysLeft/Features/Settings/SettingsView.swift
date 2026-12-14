@@ -5,6 +5,8 @@ import UserNotifications
 struct SettingsView: View {
     @Binding var router: AppRouter
     @Environment(PurchaseManager.self) private var purchases
+    @Environment(CatalogController.self) private var catalog
+    @Environment(AdCenter.self) private var ads
 
     @State private var notificationsOn = false
     @State private var syncEnabled = EntitlementStore.iCloudSyncRequested
@@ -62,10 +64,18 @@ struct SettingsView: View {
                 Link("Terms", destination: AppConfig.termsURL)
                 Link("Privacy", destination: AppConfig.privacyURL)
                 Link("Manage Subscription", destination: URL(string: "https://apps.apple.com/account/subscriptions")!)
+                if ads.privacyOptionsRequired {
+                    Button("Ad privacy choices") {
+                        Task { await ads.presentPrivacyOptions() }
+                    }
+                }
+            } footer: {
+                Text("Pro removes ads. Rewarded themes stay on this device and are not tied to an account.")
             }
 
             #if DEBUG
             Section("Debug") {
+                Toggle("Test ads", isOn: debugAds)
                 Toggle("Simulate Pro", isOn: debugBinding)
             }
             #endif
@@ -98,6 +108,13 @@ struct SettingsView: View {
     }
 
     #if DEBUG
+    private var debugAds: Binding<Bool> {
+        Binding(
+            get: { ads.debugForceTestAds },
+            set: { ads.debugForceTestAds = $0 }
+        )
+    }
+
     private var debugBinding: Binding<Bool> {
         Binding(
             get: { EntitlementStore.debugForcePro },

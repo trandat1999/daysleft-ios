@@ -2,9 +2,13 @@ import SwiftUI
 
 struct RootView: View {
     @Environment(PurchaseManager.self) private var purchases
+    @Environment(CatalogController.self) private var catalog
+    @Environment(AdCenter.self) private var ads
     @Environment(\.scenePhase) private var scenePhase
     @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
     @State private var router = AppRouter()
+    @State private var reward: RewardOffer?
+    @State private var showSoftUpdate = false
 
     var body: some View {
         NavigationStack(path: $router.path) {
@@ -18,15 +22,34 @@ struct RootView: View {
                     }
                 }
         }
-        .tint(Color(hex: "C73E66"))
+        .tint(AppColors.accent)
         .sheet(isPresented: $router.showPaywall) {
             PaywallView()
                 .environment(purchases)
+                .environment(catalog)
         }
         .sheet(item: $router.editor) { mode in
-            EventEditorView(mode: mode)
+            EventEditorView(mode: mode, initialThemeID: router.pendingThemeID)
                 .environment(purchases)
+                .environment(catalog)
+                .environment(ads)
                 .modelContainer(Persistence.shared)
+        }
+        .sheet(item: $reward) { offer in
+            RewardPromptView(offer: offer) { _ in }
+                .environment(catalog)
+                .environment(purchases)
+                .environment(ads)
+        }
+        .sheet(isPresented: $showSoftUpdate) {
+            UpdatePromptView(policy: catalog.config.update, forced: false) {
+                CatalogDisk.dismissSoftUpdate(catalog.config.update.softMinVersion ?? AppVersion.current)
+                showSoftUpdate = false
+            }
+            .presentationDetents([.medium])
+        }
+        .fullScreenCover(isPresented: forceUpdate) {
+            UpdatePromptView(policy: catalog.config.update, forced: true) {}
         }
         .fullScreenCover(isPresented: onboardingPresented) {
             OnboardingView {
@@ -36,8 +59,32 @@ struct RootView: View {
         .onOpenURL(perform: open)
         .onChange(of: scenePhase) { _, phase in
             guard phase == .active else { return }
-            Task { await purchases.refresh() }
+            Task {
+                await purchases.refresh()
+                await catalog.refresh()
+                await ads.start(isPro: purchases.isPro)
+            }
         }
+        .onAppear {
+            showSoftUpdate = shouldSuggestUpdate
+        }
+        .onChange(of: catalog.config.update.updateSuggested) { _, _ in
+            showSoftUpdate = shouldSuggestUpdate
+        }
+    }
+
+    private var forceUpdate: Binding<Bool> {
+        Binding(
+            get: { catalog.config.update.updateRequired },
+            set: { _ in }
+        )
+    }
+
+    private var shouldSuggestUpdate: Bool {
+        let policy = catalog.config.update
+        guard policy.updateSuggested, !policy.updateRequired else { return false }
+        let token = policy.softMinVersion ?? AppVersion.current
+        return CatalogDisk.dismissedSoftUpdate() != token
     }
 
     private var onboardingPresented: Binding<Bool> {
@@ -50,19 +97,25 @@ struct RootView: View {
     }
 
     private func open(_ url: URL) {
-        guard url.scheme == "daysleft" else { return }
-        switch url.host {
-        case "paywall":
+        guard let link = DaysLeftLink.parse(url) else { return }
+        apply(link)
+    }
+
+    private func apply(_ link: DaysLeftLink) {
+        switch link {
+        case .paywall:
             router.showPaywall = true
-        case "new":
+        case .newEvent:
+            router.pendingThemeID = nil
             router.editor = .create
-        case "event":
-            let raw = url.path.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
-            if let id = UUID(uuidString: raw) {
-                router.path.append(AppRoute.detail(id))
-            }
-        default:
-            break
+        case .largeWidgetReward:
+            reward = catalog.largeWidgetOffer()
+        case .event(let id):
+            router.path.append(AppRoute.detail(id))
+        case .theme(let id):
+            guard catalog.catalog.template(id: id) != nil else { return }
+            router.pendingThemeID = id
+            router.editor = .create
         }
     }
 }

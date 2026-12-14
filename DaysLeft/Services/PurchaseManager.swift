@@ -77,7 +77,7 @@ final class PurchaseManager {
         if usesRevenueCat {
             do {
                 let info = try await Purchases.shared.restorePurchases()
-                apply(isActive: info.entitlements[AppConfig.entitlementID]?.isActive == true)
+                apply(isActive: info.entitlements[entitlementID]?.isActive == true)
             } catch {
                 lastError = error.localizedDescription
             }
@@ -100,7 +100,7 @@ final class PurchaseManager {
     private func refreshRevenueCat() async {
         do {
             let info = try await Purchases.shared.customerInfo()
-            apply(isActive: info.entitlements[AppConfig.entitlementID]?.isActive == true)
+            apply(isActive: info.entitlements[entitlementID]?.isActive == true)
             let offerings = try await Purchases.shared.offerings()
             let packages = offerings.current?.availablePackages ?? []
             packagesByID = Dictionary(uniqueKeysWithValues: packages.map { ($0.storeProduct.productIdentifier, $0) })
@@ -112,7 +112,7 @@ final class PurchaseManager {
 
     private func refreshStoreKit() async {
         do {
-            let products = try await Product.products(for: AppConfig.productIDs)
+            let products = try await Product.products(for: productIDs)
             productsByID = Dictionary(uniqueKeysWithValues: products.map { ($0.id, $0) })
             plans = products.map { plan(from: $0) }.sorted { $0.sortRank < $1.sortRank }
             await refreshStoreEntitlement()
@@ -129,7 +129,7 @@ final class PurchaseManager {
         do {
             let result = try await Purchases.shared.purchase(package: package)
             if result.userCancelled { return }
-            apply(isActive: result.customerInfo.entitlements[AppConfig.entitlementID]?.isActive == true)
+            apply(isActive: result.customerInfo.entitlements[entitlementID]?.isActive == true)
         } catch {
             lastError = error.localizedDescription
         }
@@ -162,7 +162,7 @@ final class PurchaseManager {
         var active = false
         for await result in Transaction.currentEntitlements {
             guard case .verified(let transaction) = result else { continue }
-            guard AppConfig.productIDs.contains(transaction.productID) else { continue }
+            guard productIDs.contains(transaction.productID) else { continue }
             guard transaction.revocationDate == nil else { continue }
             if let expiration = transaction.expirationDate, expiration < .now { continue }
             active = true
@@ -221,10 +221,11 @@ final class PurchaseManager {
     }
 
     private func kind(for productID: String, packageType: PackageType?) -> PaywallPlan.Kind {
+        let products = CatalogStore.shared.config().pro.products
         switch productID {
-        case AppConfig.monthlyProductID: return .monthly
-        case AppConfig.lifetimeProductID: return .lifetime
-        case AppConfig.yearlyProductID: return .yearly
+        case products.monthly, AppConfig.monthlyProductID: return .monthly
+        case products.lifetime, AppConfig.lifetimeProductID: return .lifetime
+        case products.yearly, AppConfig.yearlyProductID: return .yearly
         default:
             switch packageType {
             case .monthly: return .monthly
@@ -232,6 +233,17 @@ final class PurchaseManager {
             default: return .yearly
             }
         }
+    }
+
+    private var productIDs: [String] {
+        let products = CatalogStore.shared.config().pro.products
+        let ids = [products.monthly, products.yearly, products.lifetime].filter { !$0.isEmpty }
+        return ids.isEmpty ? AppConfig.productIDs : ids
+    }
+
+    private var entitlementID: String {
+        let id = CatalogStore.shared.config().pro.entitlement
+        return id.isEmpty ? AppConfig.entitlementID : id
     }
 
     private func title(for kind: PaywallPlan.Kind) -> String {

@@ -9,6 +9,7 @@ struct EventSnapshot: Identifiable, Hashable, Sendable {
     var includesTime: Bool
     var mode: CountMode
     var category: EventCategory
+    var categoryID: String
     var emoji: String?
     var themeID: String
     var backgroundImageData: Data?
@@ -24,6 +25,7 @@ struct EventSnapshot: Identifiable, Hashable, Sendable {
         includesTime: Bool = false,
         mode: CountMode = .auto,
         category: EventCategory = .personal,
+        categoryID: String = "",
         emoji: String? = nil,
         themeID: String = Theme.defaultID,
         backgroundImageData: Data? = nil,
@@ -38,6 +40,7 @@ struct EventSnapshot: Identifiable, Hashable, Sendable {
         self.includesTime = includesTime
         self.mode = mode
         self.category = category
+        self.categoryID = categoryID
         self.emoji = emoji
         self.themeID = themeID
         self.backgroundImageData = backgroundImageData
@@ -54,6 +57,7 @@ struct EventSnapshot: Identifiable, Hashable, Sendable {
         includesTime = event.includesTime
         mode = event.mode
         category = event.category
+        categoryID = event.categoryID
         emoji = event.emoji
         themeID = event.themeID
         backgroundImageData = event.backgroundImageData
@@ -61,6 +65,10 @@ struct EventSnapshot: Identifiable, Hashable, Sendable {
         notifyOffsets = event.notifyOffsets
         isPinned = event.isPinned
         createdAt = event.createdAt
+    }
+
+    var resolvedCategoryID: String {
+        categoryID.isEmpty ? category.rawValue : categoryID
     }
 
     func withoutImage() -> EventSnapshot {
