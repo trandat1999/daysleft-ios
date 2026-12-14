@@ -9,6 +9,8 @@ enum AppColors {
         return UIColor(red: 0.965, green: 0.945, blue: 0.918, alpha: 1)
     })
 
+    static let accent = Color(hex: "C73E66")
+
     static let card = Color(uiColor: UIColor { traits in
         if traits.userInterfaceStyle == .dark {
             return UIColor(red: 0.14, green: 0.13, blue: 0.12, alpha: 1)

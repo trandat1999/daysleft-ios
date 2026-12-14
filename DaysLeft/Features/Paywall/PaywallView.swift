@@ -2,6 +2,7 @@ import SwiftUI
 
 struct PaywallView: View {
     @Environment(PurchaseManager.self) private var purchases
+    @Environment(CatalogController.self) private var catalog
     @Environment(\.dismiss) private var dismiss
     @State private var selectedID: String?
     @State private var isPurchasing = false
@@ -10,11 +11,19 @@ struct PaywallView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
-                    Text("DaysLeft Pro")
+                    Text(catalog.config.paywall.headline ?? String(localized: "DaysLeft Pro"))
                         .font(.largeTitle.weight(.semibold))
-                    Text("Unlimited events, every theme, the large widget, and iCloud sync.")
+                    Text(catalog.config.paywall.subhead ?? String(localized: "Unlimited events, every theme, the large widget, and iCloud sync."))
                         .font(.body)
                         .foregroundStyle(.secondary)
+                    if let features = catalog.config.paywall.features, !features.isEmpty {
+                        VStack(alignment: .leading, spacing: 8) {
+                            ForEach(features, id: \.self) { feature in
+                                Label(feature, systemImage: "checkmark")
+                                    .font(.subheadline)
+                            }
+                        }
+                    }
 
                     if purchases.isLoading && purchases.plans.isEmpty {
                         ProgressView()
@@ -72,9 +81,18 @@ struct PaywallView: View {
             }
             .onChange(of: purchases.plans.map(\.id), initial: true) { _, _ in
                 if selectedID == nil {
-                    selectedID = purchases.plans.first { $0.kind == .yearly }?.id ?? purchases.plans.first?.id
+                    selectedID = purchases.plans.first { isHighlighted($0) }?.id ?? purchases.plans.first?.id
                 }
             }
+        }
+    }
+
+    private func isHighlighted(_ plan: PaywallPlan) -> Bool {
+        switch catalog.config.paywall.highlightProduct {
+        case "monthly": return plan.kind == .monthly
+        case "lifetime": return plan.kind == .lifetime
+        case plan.id: return true
+        default: return plan.kind == .yearly
         }
     }
 
@@ -92,7 +110,7 @@ struct PaywallView: View {
                     HStack {
                         Text(plan.title)
                             .font(.headline)
-                        if plan.kind == .yearly {
+                        if isHighlighted(plan) {
                             Text("Best value")
                                 .font(.caption2.weight(.bold))
                                 .padding(.horizontal, 8)

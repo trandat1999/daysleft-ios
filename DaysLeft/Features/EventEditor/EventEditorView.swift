@@ -8,6 +8,8 @@ struct EventEditorView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
     @Environment(PurchaseManager.self) private var purchases
+    @Environment(CatalogController.self) private var catalog
+    @Environment(AdCenter.self) private var ads
     @Query private var events: [Event]
 
     @State private var didLoad = false
@@ -18,6 +20,7 @@ struct EventEditorView: View {
     @State private var includesTime = false
     @State private var modeValue: CountMode = .auto
     @State private var category: EventCategory = .personal
+    @State private var categoryID = EventCategory.personal.rawValue
     @State private var repeatRule: RepeatRule = .none
     @State private var themeID = Theme.defaultID
     @State private var photoData: Data?
@@ -28,7 +31,10 @@ struct EventEditorView: View {
     @State private var notifyOneWeek = false
     @State private var notifyThirty = false
     @State private var showPaywall = false
+    @State private var reward: RewardOffer?
     @State private var saveFailed = false
+
+    private let suggestedEmoji = ["💌", "🌷", "🎂", "✈️", "🎓", "💍", "🏠", "🎄"]
 
     private var trimmedName: String {
         name.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -42,6 +48,7 @@ struct EventEditorView: View {
             includesTime: includesTime,
             mode: modeValue,
             category: category,
+            categoryID: categoryID,
             emoji: cleanedEmoji(emoji),
             themeID: themeID,
             backgroundImageData: photoData,
@@ -64,11 +71,11 @@ struct EventEditorView: View {
         NavigationStack {
             Form {
                 Section {
-                    let theme = Theme.byID(themeID)
+                    let theme = catalog.theme(id: themeID, isPro: purchases.isPro)
                     CountdownView(snapshot: draft, theme: theme, layout: .small)
                         .frame(height: 168)
                         .background(ThemeBackdrop(theme: theme, imageData: photoData))
-                        .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+                        .themeChrome(theme, shadowed: false)
                         .listRowInsets(EdgeInsets(top: 8, leading: 0, bottom: 8, trailing: 0))
                         .accessibilityHidden(true)
                 }
@@ -78,6 +85,15 @@ struct EventEditorView: View {
                     TextField("Name", text: $name)
                         .textInputAutocapitalization(.words)
                     TextField("Emoji", text: $emoji)
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 8) {
+                            ForEach(suggestedEmoji, id: \.self) { item in
+                                Button(item) { emoji = item }
+                                    .buttonStyle(.bordered)
+                                    .accessibilityLabel(item)
+                            }
+                        }
+                    }
                 } footer: {
                     if trimmedName.isEmpty {
                         Text("Name is required")
@@ -94,9 +110,9 @@ struct EventEditorView: View {
                 }
 
                 Section {
-                    Picker("Category", selection: $category) {
-                        ForEach(EventCategory.allCases) { item in
-                            Label(item.title, systemImage: item.symbolName).tag(item)
+                    Picker("Category", selection: $categoryID) {
+                        ForEach(categoryChoices, id: \.id) { item in
+                            Label(item.name, systemImage: CategoryDisplay.symbol(id: item.id)).tag(item.id)
                         }
                     }
                     Picker("Mode", selection: $modeValue) {
@@ -119,8 +135,12 @@ struct EventEditorView: View {
                 }
 
                 Section("Theme") {
-                    ThemePickerView(selection: $themeID, isPro: purchases.isPro) {
-                        showPaywall = true
+                    NavigationLink {
+                        ThemeGalleryView(selection: $themeID) {
+                            showPaywall = true
+                        }
+                    } label: {
+                        ThemeSummaryRow(themeID: themeID)
                     }
                 }
 
@@ -170,6 +190,24 @@ struct EventEditorView: View {
             .sheet(isPresented: $showPaywall) {
                 PaywallView()
                     .environment(purchases)
+                    .environment(catalog)
+            }
+            .sheet(item: $reward) { offer in
+                RewardPromptView(offer: offer) { granted in
+                    if granted, case .template(let id) = offer.kind {
+                        themeID = id
+                    }
+                }
+                .environment(catalog)
+                .environment(purchases)
+                .environment(ads)
+            }
+            .onChange(of: categoryID) { _, newValue in
+                let stored = CategoryDisplay.stored(slug: newValue)
+                category = stored.0
+                if categoryID != stored.1 {
+                    categoryID = stored.1
+                }
             }
             .alert("Could not save. Try again.", isPresented: $saveFailed) {
                 Button("OK", role: .cancel) {}
@@ -197,6 +235,7 @@ struct EventEditorView: View {
         includesTime = event.includesTime
         modeValue = event.mode
         category = event.category
+        categoryID = event.categoryID.isEmpty ? event.category.rawValue : event.categoryID
         repeatRule = event.repeatRule
         themeID = event.themeID
         photoData = event.backgroundImageData
@@ -209,17 +248,25 @@ struct EventEditorView: View {
 
     private func save() {
         guard !trimmedName.isEmpty else { return }
-        let theme = Theme.byID(themeID)
-        guard FreeTier.canUseTheme(isPremium: theme.isPremium, isPro: purchases.isPro) else {
-            showPaywall = true
+        let decision = catalog.decision(id: themeID, isPro: purchases.isPro)
+        guard decision.allowsSelection else {
+            if let original = catalog.catalog.template(id: themeID), original.access.tier == .rewarded {
+                reward = catalog.templateOffer(original)
+            } else {
+                showPaywall = true
+            }
             return
         }
 
         let event: Event
         switch mode {
         case .create:
-            guard FreeTier.canCreateEvent(existingCount: events.count, isPro: purchases.isPro) else {
-                showPaywall = true
+            guard catalog.canCreateEvent(existingCount: events.count, isPro: purchases.isPro) else {
+                if !purchases.isPro && !catalog.ledger.extraSlotActive(now: .now) {
+                    reward = catalog.extraSlotOffer()
+                } else {
+                    showPaywall = true
+                }
                 return
             }
             event = Event(id: draftID, title: trimmedName, targetDate: targetDate)
@@ -234,6 +281,7 @@ struct EventEditorView: View {
         event.includesTime = includesTime
         event.mode = modeValue
         event.category = category
+        event.categoryID = categoryID
         event.emoji = cleanedEmoji(emoji)
         event.themeID = themeID
         event.backgroundImageData = photoData
@@ -241,10 +289,18 @@ struct EventEditorView: View {
         event.notifyOffsets = offsets
         event.isPinned = isPinned
 
-        if EventActions.commit(modelContext) {
+        if EventActions.commit(modelContext, notifyAds: true) {
             dismiss()
         } else {
             saveFailed = true
+        }
+    }
+
+    private var categoryChoices: [CatalogCategory] {
+        let remote = catalog.catalog.categories.sorted { $0.sortOrder < $1.sortOrder }
+        if !remote.isEmpty { return remote }
+        return EventCategory.allCases.enumerated().map { index, item in
+            CatalogCategory(id: item.rawValue, name: item.title, sortOrder: index, updatedAt: nil)
         }
     }
 

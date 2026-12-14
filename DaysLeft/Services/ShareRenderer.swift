@@ -37,23 +37,28 @@ struct ShareImage: Identifiable, Transferable {
 
 @MainActor
 enum ShareRenderer {
-    static func image(snapshot: EventSnapshot, format: ShareFormat) -> UIImage? {
-        let theme = Theme.byID(snapshot.themeID)
+    static func image(
+        snapshot: EventSnapshot,
+        format: ShareFormat,
+        theme: Theme,
+        showsWatermark: Bool
+    ) -> UIImage? {
         let layout: CountdownLayout = format == .story ? .story : .square
+        let size = showsWatermark ? CGSize(width: format.size.width * 0.67, height: format.size.height * 0.67) : format.size
         let content = CountdownView(
             snapshot: snapshot,
             theme: theme,
             layout: layout,
-            showsBranding: true
+            showsBranding: showsWatermark
         )
-        .frame(width: format.size.width, height: format.size.height)
+        .frame(width: size.width, height: size.height)
         .background {
             ThemeBackdrop(theme: theme, imageData: snapshot.backgroundImageData)
         }
 
         let renderer = ImageRenderer(content: content)
-        renderer.proposedSize = ProposedViewSize(width: format.size.width, height: format.size.height)
-        renderer.scale = 1
+        renderer.proposedSize = ProposedViewSize(width: size.width, height: size.height)
+        renderer.scale = showsWatermark ? 1 : 2
         return renderer.uiImage
     }
 }

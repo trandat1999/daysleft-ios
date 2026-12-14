@@ -4,7 +4,7 @@ import WidgetKit
 @MainActor
 enum EventActions {
     @discardableResult
-    static func commit(_ context: ModelContext) -> Bool {
+    static func commit(_ context: ModelContext, notifyAds: Bool = false) -> Bool {
         do {
             try context.save()
         } catch {
@@ -13,6 +13,9 @@ enum EventActions {
         let events = (try? context.fetch(FetchDescriptor<Event>())) ?? []
         NotificationScheduler.reschedule(events: events.map(EventSnapshot.init))
         WidgetCenter.shared.reloadAllTimelines()
+        if notifyAds {
+            AdCenter.shared.noteEventSaved()
+        }
         return true
     }
 }

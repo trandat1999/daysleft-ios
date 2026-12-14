@@ -140,11 +140,11 @@ struct EventWidgetEntryView: View {
 
     @ViewBuilder
     private var content: some View {
-        if family.isLockScreen {
+            if family.isLockScreen {
             if let selected, !entry.events.isEmpty {
                 CountdownView(
                     snapshot: selected,
-                    theme: Theme.byID(selected.themeID),
+                    theme: theme(for: selected),
                     layout: family.countdownLayout,
                     now: entry.date,
                     isAccented: isAccented
@@ -161,7 +161,7 @@ struct EventWidgetEntryView: View {
         } else if let selected {
             CountdownView(
                 snapshot: selected,
-                theme: Theme.byID(selected.themeID),
+                theme: theme(for: selected),
                 layout: family.countdownLayout,
                 now: entry.date,
                 isAccented: isAccented
@@ -171,8 +171,16 @@ struct EventWidgetEntryView: View {
         }
     }
 
+    private var largeUnlocked: Bool {
+        entry.isPro || entry.isPreview || CatalogStore.shared.ledger().largeWidgetActive(now: entry.date)
+    }
+
+    private func theme(for event: EventSnapshot) -> Theme {
+        CatalogStore.shared.resolvedTheme(id: event.themeID, isPro: entry.isPro || entry.isPreview, now: entry.date)
+    }
+
     private var large: some View {
-        let limit = (entry.isPro || entry.isPreview) ? 5 : 1
+        let limit = largeUnlocked ? 5 : 1
         let rows = Array(entry.events.prefix(limit))
         return VStack(alignment: .leading, spacing: 8) {
             Text("Coming up")
@@ -180,7 +188,7 @@ struct EventWidgetEntryView: View {
                 .foregroundStyle(.white.opacity(0.72))
                 .widgetAccentable()
             ForEach(rows) { event in
-                let theme = Theme.byID(event.themeID)
+                let theme = theme(for: event)
                 CountdownView(
                     snapshot: event.withoutImage(),
                     theme: theme,
@@ -195,7 +203,7 @@ struct EventWidgetEntryView: View {
                 }
                 .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
             }
-            if !entry.isPro && !entry.isPreview {
+            if !largeUnlocked {
                 Label("Unlock the large widget", systemImage: "lock.fill")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.white)
@@ -229,7 +237,7 @@ struct EventWidgetEntryView: View {
             Color(hex: "141210")
         } else if let selected {
             ThemeBackdrop(
-                theme: Theme.byID(selected.themeID),
+                theme: theme(for: selected),
                 imageData: isAccented ? nil : selected.backgroundImageData,
                 isAccented: isAccented
             )
@@ -242,8 +250,8 @@ struct EventWidgetEntryView: View {
         if entry.events.isEmpty {
             return URL(string: "daysleft://new")
         }
-        if family == .systemLarge && !entry.isPro && !entry.isPreview {
-            return URL(string: "daysleft://paywall")
+        if family == .systemLarge && !largeUnlocked {
+            return URL(string: "daysleft://reward/large-widget")
         }
         if let selected {
             return URL(string: "daysleft://event/\(selected.id.uuidString)")

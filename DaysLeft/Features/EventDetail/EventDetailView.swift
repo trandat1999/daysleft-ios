@@ -7,7 +7,11 @@ struct EventDetailView: View {
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
+    @Environment(PurchaseManager.self) private var purchases
+    @Environment(CatalogController.self) private var catalog
+    @Environment(AdCenter.self) private var ads
     @Query private var events: [Event]
+    @State private var reward: RewardOffer?
 
     @State private var showDeleteConfirm = false
     @State private var showShareChoices = false
@@ -37,6 +41,9 @@ struct EventDetailView: View {
         .confirmationDialog("Share", isPresented: $showShareChoices, titleVisibility: .visible) {
             Button(ShareFormat.story.title) { render(.story) }
             Button(ShareFormat.square.title) { render(.square) }
+            if !catalog.shareIsClean(isPro: purchases.isPro) {
+                Button("Remove watermark") { reward = catalog.shareOffer() }
+            }
             Button("Cancel", role: .cancel) {}
         }
         .sheet(item: $renderedShare) { share in
@@ -54,14 +61,39 @@ struct EventDetailView: View {
         .alert("Could not make the image. Try again.", isPresented: $shareFailed) {
             Button("OK", role: .cancel) {}
         }
+        .sheet(item: $reward) { offer in
+            RewardPromptView(offer: offer) { granted in
+                if granted { showShareChoices = true }
+            }
+            .environment(catalog)
+            .environment(purchases)
+            .environment(ads)
+        }
     }
 
     private func detail(_ event: Event) -> some View {
         let snapshot = EventSnapshot(event: event)
-        let theme = Theme.byID(snapshot.themeID)
+        let decision = catalog.decision(id: snapshot.themeID, isPro: purchases.isPro)
+        let theme = Theme(template: decision.template)
         let result = DateMath.evaluate(snapshot: snapshot)
         return ScrollView {
             VStack(alignment: .leading, spacing: 20) {
+                if decision.fellBack, let original = catalog.catalog.template(id: snapshot.themeID) {
+                    Button {
+                        if original.access.tier == .rewarded {
+                            reward = catalog.templateOffer(original)
+                        } else {
+                            router.showPaywall = true
+                        }
+                    } label: {
+                        Text(decision.block == .expired
+                             ? String(localized: "This theme expired. Watch an ad to bring it back.")
+                             : String(localized: "This theme is locked. Unlock it to use it here."))
+                            .font(.subheadline)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                    .buttonStyle(.plain)
+                }
                 CountdownView(snapshot: snapshot, theme: theme, layout: .square, showsBranding: false)
                     .frame(maxWidth: .infinity)
                     .aspectRatio(1, contentMode: .fit)
@@ -137,7 +169,13 @@ struct EventDetailView: View {
 
     private func render(_ format: ShareFormat) {
         guard let event else { return }
-        if let image = ShareRenderer.image(snapshot: EventSnapshot(event: event), format: format) {
+        let clean = catalog.shareIsClean(isPro: purchases.isPro)
+        if let image = ShareRenderer.image(
+            snapshot: EventSnapshot(event: event),
+            format: format,
+            theme: catalog.theme(id: event.themeID, isPro: purchases.isPro),
+            showsWatermark: !clean
+        ) {
             renderedShare = ShareImage(image: image)
         } else {
             shareFailed = true

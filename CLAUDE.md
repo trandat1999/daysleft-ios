@@ -10,11 +10,13 @@
 - iOS tối thiểu: 17. Giao diện tiếng Anh. Trao đổi với chủ project: tiếng Việt. Comment trong code: tiếng Anh.
 - Ngách mặc định: cặp đôi và cột mốc cá nhân. Ngày 29/2 lặp lại rơi vào 28/2 ở năm không nhuận.
 - Store dùng chung tên `DaysLeft` trong App Group. Không đặt `@Attribute(.unique)`. Mọi thuộc tính SwiftData có giá trị mặc định.
+- Theme lấy từ catalog (`GET /api/v1/catalog`), không hard-code. Base URL nằm ở `DAYSLEFT_API_BASE_URL` trong `Config/Shared.xcconfig`. Cache JSON và ảnh nền nằm trong App Group để widget vẽ offline.
+- Quảng cáo chỉ ở app (Google Mobile Ads + UMP + ATT). Widget không gọi mạng và không hiện quảng cáo. Pro (entitlement `pro`) tắt quảng cáo. Mã quảng cáo test của Google được dùng khi ad unit từ server còn trống, và chỉ ở bản Debug.
 
 ## Quy tắc
 
 - Commit nhỏ, thông điệp kiểu Conventional Commits. Không commit `.xcodeproj`; chỉ commit `project.yml`.
-- Không thêm thư viện ngoài danh sách trong `PLAN.md` (SwiftUI, WidgetKit, SwiftData, RevenueCat, UserNotifications) nếu chưa hỏi.
+- Không thêm thư viện ngoài danh sách trong `PLAN.md` (SwiftUI, WidgetKit, SwiftData, RevenueCat, UserNotifications, Google Mobile Ads, Google UMP) nếu chưa hỏi.
 - Không commit khóa bí mật. Khóa RevenueCat public SDK nằm trong `DaysLeft/Config/AppConfig.swift` và được đánh dấu là public. Khi giá trị còn chứa `REPLACE`, app dùng StoreKit 2 trực tiếp để test bằng file StoreKit.
 - Không hard-code giá. Lấy `displayPrice` / `localizedPriceString` từ StoreKit hoặc RevenueCat.
 - Logic ngày giờ nằm ở `Shared/Utilities` và phải có unit test. Không sửa test cho qua mà không giải thích.

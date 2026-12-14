@@ -22,7 +22,7 @@ Phương án tên khác nếu muốn: `tickdays`, `momently`, `countlo`, `daybea
 
 - Làm một mình, không có server riêng, không tài khoản người dùng.
 - Dữ liệu lưu cục bộ, đồng bộ qua iCloud (CloudKit) ở giai đoạn sau.
-- Không quảng cáo trong app. Kiếm tiền bằng subscription và lifetime purchase.
+- Kiếm tiền bằng Pro (subscription và lifetime) và quảng cáo có thưởng. Pro tắt quảng cáo và mở mọi template. Theme `REWARDED` mở trên máy sau khi xem quảng cáo, hết hạn thì widget rơi về theme miễn phí.
 - iOS tối thiểu: **iOS 17** (để dùng SwiftData, widget tương tác, containerBackground).
 - Cần máy Mac có Xcode bản mới nhất để build.
 
@@ -38,6 +38,8 @@ Phương án tên khác nếu muốn: `tickdays`, `momently`, `countlo`, `daybea
 | Lưu dữ liệu | SwiftData, store nằm trong App Group container |
 | Đồng bộ | CloudKit qua SwiftData (Giai đoạn 5) |
 | Thanh toán | RevenueCat SDK (bao StoreKit 2) |
+| Quảng cáo | Google Mobile Ads + UMP (consent). Không quảng cáo trong widget. |
+| Catalog | `GET /api/v1/catalog` và `GET /api/v1/config` (ETag, delta). Cache trong App Group. |
 | Notification | UserNotifications (local) |
 | Quản lý project | XcodeGen (file project.yml) để Claude tạo và sửa target được bằng text |
 | Test | XCTest + Swift Testing cho logic, preview cho UI |
@@ -269,3 +271,14 @@ Dán nguyên văn vào Claude Code sau khi đã đặt PLAN.md trong thư mục 
 - Tạo project: `xcodegen generate`
 - Build: `xcodebuild -scheme DaysLeft -destination 'platform=iOS Simulator,name=iPhone 15' build`
 - Test: `xcodebuild -scheme DaysLeft -destination 'platform=iOS Simulator,name=iPhone 15' test`
+
+## 13. Catalog, template và quảng cáo
+
+Hợp đồng nằm ở repo `daysleft-admin` (`docs/public-api.md`, `docs/template-schema.md`). App iOS:
+
+- Đồng bộ catalog và config với ETag và `since`. Không có `since` thì thay cả cache. Có `since` thì xóa `removed` trước, rồi upsert theo `id`. Config `unchanged: true` thì giữ cache.
+- 20 template seed (7 layout cũ) nằm trong `Shared/Resources/catalog-fallback.json` cho lần mở đầu và khi offline. `schemaVersion` khác 1 hoặc `layout` lạ thì vẽ layout `minimal`.
+- Tier `FREE`, `REWARDED`, `PRO`. Thời gian mở khóa rewarded lưu trong App Group, không có tài khoản. Hết hạn thì widget và app vẽ template free (ưu tiên `minimal-light`) và app mời xem lại quảng cáo.
+- Cùng cơ chế cho widget lớn, thêm 1 sự kiện, và ảnh chia sẻ không watermark. Số ngày lấy từ `rewardedUnlocks`.
+- Banner, interstitial và rewarded chỉ theo placement bật sẵn và trần tần suất. Không đặt quảng cáo trong widget.
+- Campaign theo `[startsAt, endsAt]`, preset theo vùng máy, category từ API, announcement đóng được, cập nhật bắt buộc hoặc gợi ý.

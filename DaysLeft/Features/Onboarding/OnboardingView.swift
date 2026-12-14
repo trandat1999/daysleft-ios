@@ -122,12 +122,15 @@ struct OnboardingView: View {
 }
 
 struct PrimaryButtonStyle: ButtonStyle {
+    @Environment(\.isEnabled) private var isEnabled
+
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.headline)
             .padding(.vertical, 16)
+            .frame(minHeight: 44)
             .foregroundStyle(.white)
-            .background(Color(hex: "C73E66"), in: Capsule())
-            .opacity(configuration.isPressed ? 0.85 : 1)
+            .background(AppColors.accent, in: Capsule())
+            .opacity(!isEnabled ? 0.45 : configuration.isPressed ? 0.85 : 1)
     }
 }
