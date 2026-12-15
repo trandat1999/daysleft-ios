@@ -1,6 +1,10 @@
 # App Store draft
 
-Replace the privacy and terms URLs in `DaysLeft/Config/AppConfig.swift` after these pages are hosted. Do not ship `example.com`.
+Privacy, terms, and support are hosted on GitHub Pages from the `daysleft-legal` repository. Use these in App Store Connect:
+
+- Privacy Policy URL: https://trandat1999.github.io/daysleft-legal/privacy/
+- Support URL: https://trandat1999.github.io/daysleft-legal/
+- Terms: https://trandat1999.github.io/daysleft-legal/terms/ (add it to the description, or use Apple's standard EULA)
 
 ## Name (30 characters)
 

@@ -63,6 +63,7 @@ struct SettingsView: View {
             Section {
                 Link("Terms", destination: AppConfig.termsURL)
                 Link("Privacy", destination: AppConfig.privacyURL)
+                Link("Help and Support", destination: AppConfig.supportURL)
                 Link("Manage Subscription", destination: URL(string: "https://apps.apple.com/account/subscriptions")!)
                 if ads.privacyOptionsRequired {
                     Button("Ad privacy choices") {
