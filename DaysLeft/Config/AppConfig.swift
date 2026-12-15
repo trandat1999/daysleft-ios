@@ -13,8 +13,10 @@ enum AppConfig {
     static let productIDs = [monthlyProductID, yearlyProductID, lifetimeProductID]
 
     /// Replace these with the hosted policy pages before App Review.
-    static let termsURL = URL(string: "https://example.com/daysleft/terms")!
-    static let privacyURL = URL(string: "https://example.com/daysleft/privacy")!
+    // Hosted on GitHub Pages from the daysleft-legal repository.
+    static let termsURL = URL(string: "https://trandat1999.github.io/daysleft-legal/terms/")!
+    static let privacyURL = URL(string: "https://trandat1999.github.io/daysleft-legal/privacy/")!
+    static let supportURL = URL(string: "https://trandat1999.github.io/daysleft-legal/")!
 
     /// Google sample ids. Debug builds use these when the server sends an empty ad unit.
     /// Replace `GAD_APPLICATION_ID` in Config/Shared.xcconfig before release.
