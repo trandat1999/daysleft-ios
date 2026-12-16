@@ -284,7 +284,7 @@ final class PurchaseManager {
         "\(value)-\(unit) \(String(localized: "free trial"))"
     }
 
-    private func unitName(_ unit: SubscriptionPeriod.Unit) -> String {
+    private func unitName(_ unit: RevenueCat.SubscriptionPeriod.Unit) -> String {
         switch unit {
         case .day: String(localized: "day")
         case .week: String(localized: "week")

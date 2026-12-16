@@ -30,6 +30,7 @@ struct EventWidget: Widget {
             .accessoryInline
         ])
         .contentMarginsDisabled()
+        .containerBackgroundRemovable(false)
     }
 }
 
@@ -134,7 +135,6 @@ struct EventWidgetEntryView: View {
         content
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .containerBackground(for: .widget) { background }
-            .containerBackgroundRemovable(false)
             .widgetURL(link)
     }
 

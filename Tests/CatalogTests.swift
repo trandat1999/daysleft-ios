@@ -292,6 +292,42 @@ struct CatalogTests {
         #expect(ads.placement(format: .banner) == nil)
     }
 
+    @Test func rewardedOfferNeedsAnEnabledPlacementWithAUnit() {
+        func placement(_ id: String, enabled: Bool = true, unit: String = "unit", unlockable: AdUnlockable? = nil) -> AdPlacement {
+            AdPlacement(
+                id: id,
+                enabled: enabled,
+                adUnitId: unit,
+                capPerSession: nil,
+                capPerDay: nil,
+                minIntervalSeconds: 0,
+                format: .rewarded,
+                unlockable: unlockable
+            )
+        }
+        let on = AdsConfig(masterEnabled: true, placements: [placement("rewarded_template")])
+        #expect(on.offersRewarded(id: "rewarded_template", unlockable: .template, allowsEmptyUnit: false))
+        #expect(!on.offersRewarded(id: "rewarded_share_export", unlockable: .shareExport, allowsEmptyUnit: false))
+
+        let masterOff = AdsConfig(masterEnabled: false, placements: [placement("rewarded_template")])
+        #expect(!masterOff.offersRewarded(id: "rewarded_template", unlockable: .template, allowsEmptyUnit: true))
+
+        let placementOff = AdsConfig(masterEnabled: true, placements: [placement("rewarded_template", enabled: false)])
+        #expect(!placementOff.offersRewarded(id: "rewarded_template", unlockable: .template, allowsEmptyUnit: true))
+
+        let noUnit = AdsConfig(masterEnabled: true, placements: [placement("rewarded_template", unit: "")])
+        #expect(!noUnit.offersRewarded(id: "rewarded_template", unlockable: .template, allowsEmptyUnit: false))
+        #expect(noUnit.offersRewarded(id: "rewarded_template", unlockable: .template, allowsEmptyUnit: true))
+
+        // A disabled typed placement must not hide an enabled one for the same unlock.
+        let mixed = AdsConfig(masterEnabled: true, placements: [
+            placement("old_slot", enabled: false, unlockable: .extraSlot),
+            placement("rewarded_extra_slot"),
+        ])
+        #expect(mixed.enabledRewardedPlacement(id: "rewarded_extra_slot", unlockable: .extraSlot)?.id == "rewarded_extra_slot")
+        #expect(mixed.offersRewarded(id: "rewarded_extra_slot", unlockable: .extraSlot, allowsEmptyUnit: false))
+    }
+
     @Test func unknownPresetThemeIsIgnored() throws {
         let catalog = BundledCatalog.snapshot()
         var preset = try #require(catalog.presets.first)

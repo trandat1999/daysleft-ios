@@ -88,7 +88,8 @@ struct RootView: View {
 
     private var shouldSuggestUpdate: Bool {
         let policy = catalog.config.update
-        guard policy.updateSuggested, !policy.updateRequired else { return false }
+        // A suggestion without a store link has nothing to offer, so it is skipped (same as Android).
+        guard policy.updateSuggested, !policy.updateRequired, policy.storeURL != nil else { return false }
         let token = policy.softMinVersion ?? AppVersion.current
         return CatalogDisk.dismissedSoftUpdate() != token
     }
@@ -115,7 +116,11 @@ struct RootView: View {
             router.pendingThemeID = nil
             router.editor = .create
         case .largeWidgetReward:
-            reward = catalog.largeWidgetOffer()
+            if let offer = catalog.availableOffer(catalog.largeWidgetOffer(), isPro: purchases.isPro) {
+                reward = offer
+            } else {
+                router.showPaywall = true
+            }
         case .event(let id):
             router.path.append(AppRoute.detail(id))
         case .theme(let id):
