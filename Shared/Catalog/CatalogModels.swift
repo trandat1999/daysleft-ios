@@ -508,6 +508,22 @@ struct AdsConfig: Codable, Equatable, Sendable {
         }
         return nil
     }
+
+    /// The enabled rewarded placement for an unlock: matched by unlockable first, then by its stable id.
+    func enabledRewardedPlacement(id: String, unlockable: AdUnlockable) -> AdPlacement? {
+        let rewarded = placements.filter { $0.enabled && $0.resolvedFormat == .rewarded }
+        return rewarded.first { $0.resolvedUnlockable == unlockable } ?? rewarded.first { $0.id == id }
+    }
+
+    /// True when a rewarded ad can back this unlock: ads are on, an enabled rewarded placement
+    /// exists for it, and it has an ad unit. When false the UI offers Pro instead of "Watch ad".
+    /// `allowsEmptyUnit` is true only in Debug, where Google's test unit stands in for an empty id.
+    func offersRewarded(id: String, unlockable: AdUnlockable, allowsEmptyUnit: Bool) -> Bool {
+        guard masterEnabled, let placement = enabledRewardedPlacement(id: id, unlockable: unlockable) else {
+            return false
+        }
+        return allowsEmptyUnit || !placement.adUnitId.isEmpty
+    }
 }
 
 struct AnnouncementItem: Codable, Equatable, Sendable, Identifiable {

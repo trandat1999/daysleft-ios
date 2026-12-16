@@ -42,7 +42,13 @@ struct EventDetailView: View {
             Button(ShareFormat.story.title) { render(.story) }
             Button(ShareFormat.square.title) { render(.square) }
             if !catalog.shareIsClean(isPro: purchases.isPro) {
-                Button("Remove watermark") { reward = catalog.shareOffer() }
+                Button("Remove watermark") {
+                    if let offer = catalog.availableOffer(catalog.shareOffer(), isPro: purchases.isPro) {
+                        reward = offer
+                    } else {
+                        router.showPaywall = true
+                    }
+                }
             }
             Button("Cancel", role: .cancel) {}
         }
@@ -79,16 +85,21 @@ struct EventDetailView: View {
         return ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 if decision.fellBack, let original = catalog.catalog.template(id: snapshot.themeID) {
+                    let offer = original.access.tier == .rewarded
+                        ? catalog.availableOffer(catalog.templateOffer(original), isPro: purchases.isPro)
+                        : nil
                     Button {
-                        if original.access.tier == .rewarded {
-                            reward = catalog.templateOffer(original)
+                        if let offer {
+                            reward = offer
                         } else {
                             router.showPaywall = true
                         }
                     } label: {
-                        Text(decision.block == .expired
-                             ? String(localized: "This theme expired. Watch an ad to bring it back.")
-                             : String(localized: "This theme is locked. Unlock it to use it here."))
+                        Text(decision.block != .expired
+                             ? String(localized: "This theme is locked. Unlock it to use it here.")
+                             : offer != nil
+                                ? String(localized: "This theme expired. Watch an ad to bring it back.")
+                                : String(localized: "This theme expired. Get Pro to bring it back."))
                             .font(.subheadline)
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }

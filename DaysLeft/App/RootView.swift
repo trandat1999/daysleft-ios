@@ -109,7 +109,11 @@ struct RootView: View {
             router.pendingThemeID = nil
             router.editor = .create
         case .largeWidgetReward:
-            reward = catalog.largeWidgetOffer()
+            if let offer = catalog.availableOffer(catalog.largeWidgetOffer(), isPro: purchases.isPro) {
+                reward = offer
+            } else {
+                router.showPaywall = true
+            }
         case .event(let id):
             router.path.append(AppRoute.detail(id))
         case .theme(let id):
