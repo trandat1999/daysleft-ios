@@ -56,14 +56,20 @@ enum RepeatRule: String, Codable, CaseIterable, Identifiable, Sendable {
     case none
     case yearly
     case monthly
+    case lunarYearly
+    case lunarMonthly
 
     var id: String { rawValue }
+
+    var isLunar: Bool { self == .lunarYearly || self == .lunarMonthly }
 
     var title: String {
         switch self {
         case .none: String(localized: "Never")
         case .yearly: String(localized: "Every year")
         case .monthly: String(localized: "Every month")
+        case .lunarYearly: String(localized: "Every year (lunar)")
+        case .lunarMonthly: String(localized: "Every month (lunar)")
         }
     }
 }

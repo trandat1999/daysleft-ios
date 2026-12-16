@@ -5,6 +5,7 @@ import Foundation
 ///
 /// Yearly February 29 moves to February 28 in a non-leap year. Monthly dates
 /// that do not exist (31 January → February) clamp to the last valid day.
+/// Lunar rules repeat on the same lunar day; see `LunarCalendar`.
 enum NextOccurrence {
     static func date(
         original: Date,
@@ -20,7 +21,80 @@ enum NextOccurrence {
             return nextYearly(original: original, includesTime: includesTime, now: now, calendar: calendar)
         case .monthly:
             return nextMonthly(original: original, includesTime: includesTime, now: now, calendar: calendar)
+        case .lunarYearly:
+            return nextLunarYearly(original: original, includesTime: includesTime, now: now, calendar: calendar, timeZoneHours: lunarTimeZoneHours)
+        case .lunarMonthly:
+            return nextLunarMonthly(original: original, includesTime: includesTime, now: now, calendar: calendar, timeZoneHours: lunarTimeZoneHours)
         }
+    }
+
+    /// Hours east of UTC for lunar dates, from the device region. Tests call the lunar functions directly.
+    static var lunarTimeZoneHours: Double { LunarCalendar.deviceTimeZoneHours }
+
+    /// Same lunar day and month every lunar year. A day 30 in a 29-day month falls on the 29th,
+    /// and a leap month the year does not have falls on the regular month of that number.
+    static func nextLunarYearly(
+        original: Date,
+        includesTime: Bool,
+        now: Date,
+        calendar: Calendar,
+        timeZoneHours: Double
+    ) -> Date {
+        let parts = calendar.dateComponents([.year, .month, .day, .hour, .minute], from: original)
+        let lunar = LunarCalendar.lunarDate(for: solar(parts), timeZoneHours: timeZoneHours)
+        let boundary = normalized(original, includesTime: includesTime, calendar: calendar)
+        let threshold = includesTime ? now : calendar.startOfDay(for: now)
+        let endYear = max(lunar.year, calendar.component(.year, from: now)) + 2
+        for year in lunar.year...endYear {
+            var target = lunar
+            target.year = year
+            let day = LunarCalendar.solarDay(for: target, timeZoneHours: timeZoneHours)
+            let candidate = build(day, parts: parts, includesTime: includesTime, calendar: calendar)
+            if candidate >= boundary && candidate >= threshold {
+                return candidate
+            }
+        }
+        return boundary
+    }
+
+    /// Same lunar day every lunar month, leap months included.
+    static func nextLunarMonthly(
+        original: Date,
+        includesTime: Bool,
+        now: Date,
+        calendar: Calendar,
+        timeZoneHours: Double
+    ) -> Date {
+        let parts = calendar.dateComponents([.year, .month, .day, .hour, .minute], from: original)
+        let start = solar(parts)
+        let lunarDay = LunarCalendar.lunarDate(for: start, timeZoneHours: timeZoneHours).day
+        let boundary = normalized(original, includesTime: includesTime, calendar: calendar)
+        let threshold = includesTime ? now : calendar.startOfDay(for: now)
+        let months = max(2, Int(threshold.timeIntervalSince(boundary) / 86_400 / 29.5) + 3)
+        for month in LunarCalendar.monthStarts(from: start, count: months, timeZoneHours: timeZoneHours) {
+            let day = LunarCalendar.solarDay(julianDay: month.start + min(lunarDay, month.length) - 1)
+            let candidate = build(day, parts: parts, includesTime: includesTime, calendar: calendar)
+            if candidate >= boundary && candidate >= threshold {
+                return candidate
+            }
+        }
+        return boundary
+    }
+
+    private static func solar(_ parts: DateComponents) -> SolarDay {
+        SolarDay(year: parts.year ?? 2000, month: parts.month ?? 1, day: parts.day ?? 1)
+    }
+
+    private static func build(_ day: SolarDay, parts: DateComponents, includesTime: Bool, calendar: Calendar) -> Date {
+        build(
+            year: day.year,
+            month: day.month,
+            day: day.day,
+            hour: includesTime ? (parts.hour ?? 0) : 0,
+            minute: includesTime ? (parts.minute ?? 0) : 0,
+            includesTime: includesTime,
+            calendar: calendar
+        )
     }
 
     private static func nextYearly(
