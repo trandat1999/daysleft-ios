@@ -43,7 +43,7 @@ final class AdCenter {
         await requestTrackingIfNeeded()
         if !started {
             started = true
-            MobileAds.shared.start()
+            MobileAds.shared.start(completionHandler: nil)
         }
     }
 

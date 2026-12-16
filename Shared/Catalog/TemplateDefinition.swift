@@ -116,6 +116,10 @@ struct TemplateBackground: Codable, Equatable, Sendable {
     var overlayColor: String?
     var overlayOpacity: Double?
 
+    enum CodingKeys: String, CodingKey {
+        case assetKey, url, contentMode, overlayColor, overlayOpacity
+    }
+
     init(
         assetKey: String? = nil,
         url: String? = nil,
@@ -218,6 +222,10 @@ struct TemplateChrome: Codable, Equatable, Sendable {
     var borderColor: String?
     var showWatermark: Bool
 
+    enum CodingKeys: String, CodingKey {
+        case cornerRadius, padding, alignment, progressStyle, shadow, borderWidth, borderColor, showWatermark
+    }
+
     static let fallback = TemplateChrome(
         cornerRadius: 22,
         padding: 16,
@@ -273,8 +281,12 @@ struct TemplateDefinition: Codable, Equatable, Sendable {
     var typography: TemplateTypography
     var chrome: TemplateChrome
 
+    enum CodingKeys: String, CodingKey {
+        case schemaVersion, layout, colors, gradient, backgroundImage, typography, chrome
+    }
+
     var resolvedLayout: TemplateLayout {
-        guard schemaVersion == supportedSchema else { return .minimal }
+        guard schemaVersion == Self.supportedSchema else { return .minimal }
         return layout == .unknown ? .minimal : layout
     }
 

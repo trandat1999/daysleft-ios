@@ -17,6 +17,10 @@ struct TemplateAccess: Codable, Equatable, Sendable {
     var tier: AccessTier
     var unlockDays: Int?
 
+    enum CodingKeys: String, CodingKey {
+        case tier, unlockDays
+    }
+
     init(tier: AccessTier, unlockDays: Int? = nil) {
         self.tier = tier
         self.unlockDays = unlockDays
@@ -47,6 +51,10 @@ struct CatalogTemplate: Codable, Equatable, Sendable, Identifiable {
     var sortOrder: Int
     var updatedAt: Date?
     var definition: TemplateDefinition
+
+    enum CodingKeys: String, CodingKey {
+        case id, name, description, tags, collectionId, access, platforms, minAppVersion, revision, sortOrder, updatedAt, definition
+    }
 
     var unlockDays: Int { access.unlockDays ?? 3 }
 
@@ -254,6 +262,10 @@ struct RemovedIDs: Decodable, Equatable, Sendable {
     var presets: [String]
     var eventCategories: [String]
 
+    enum CodingKeys: String, CodingKey {
+        case templates, collections, campaigns, packs, presets, eventCategories
+    }
+
     static let empty = RemovedIDs(
         templates: [], collections: [], campaigns: [], packs: [], presets: [], eventCategories: []
     )
@@ -296,6 +308,10 @@ struct CatalogResponse: Decodable, Equatable, Sendable {
     var presets: [CatalogPreset]
     var eventCategories: [CatalogCategory]
     var removed: RemovedIDs?
+
+    enum CodingKeys: String, CodingKey {
+        case catalogVersion, mode, serverTime, templates, collections, campaigns, packs, presets, eventCategories, removed
+    }
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
@@ -415,6 +431,10 @@ struct AdPlacement: Codable, Equatable, Sendable, Identifiable {
     var capPerDay: Int?
     var minIntervalSeconds: Int
 
+    enum CodingKeys: String, CodingKey {
+        case id, format, unlockable, enabled, adUnitId, capPerSession, capPerDay, minIntervalSeconds
+    }
+
     var resolvedFormat: AdFormat {
         if let format, format != .unknown { return format }
         return Self.inferredFormat(id: id)
@@ -518,6 +538,10 @@ struct UpdatePolicy: Codable, Equatable, Sendable {
     var updateRequired: Bool
     var updateSuggested: Bool
 
+    enum CodingKeys: String, CodingKey {
+        case minVersion, softMinVersion, message, storeUrl, updateRequired, updateSuggested
+    }
+
     init(
         minVersion: String? = nil,
         softMinVersion: String? = nil,
@@ -559,6 +583,10 @@ struct RemoteConfigResponse: Decodable, Equatable, Sendable {
     var update: UpdatePolicy?
     var applicationId: String?
     var markets: [String]?
+
+    enum CodingKeys: String, CodingKey {
+        case configVersion, mode, unchanged, serverTime, freeTier, pro, rewardedUnlocks, paywall, ads, announcements, update, applicationId, markets
+    }
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
