@@ -73,11 +73,8 @@ enum RewardTimeLeft {
         if seconds <= 0 { return String(localized: "Expired") }
         let hours = Int(ceil(seconds / 3600))
         if hours < 48 {
-            if hours <= 1 { return String(localized: "1 hour left") }
-            return String(format: String(localized: "%lld hours left"), hours)
+            return CountCopy.hoursLeft(max(hours, 1))
         }
-        let days = Int(ceil(seconds / 86_400))
-        if days == 1 { return String(localized: "1 day left") }
-        return String(format: String(localized: "%lld days left"), days)
+        return CountCopy.daysLeft(Int(ceil(seconds / 86_400)))
     }
 }

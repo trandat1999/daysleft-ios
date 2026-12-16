@@ -326,7 +326,7 @@ struct CountdownView: View {
             roleText(titleLabel, role: .title, base: 16, color: textColor)
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
-            Text("\(CountCopy.heroNumber(result)) \(CountCopy.unitText(result: result, category: snapshot.category))")
+            Text(CountCopy.phrase(result: result, category: snapshot.category))
                 .font(theme.style(.label).font(base: 12))
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
@@ -421,12 +421,12 @@ struct CountdownView: View {
     }
 
     private func display(_ string: String, role: TypeRole) -> String {
-        theme.style(role).uppercased ? string.uppercased() : string
+        theme.style(role).uppercased ? string.uppercased(with: .current) : string
     }
 
     private var inlineLine: String {
         let prefix = snapshot.emoji.map { "\($0) " } ?? ""
-        return "\(prefix)\(snapshot.title) · \(CountCopy.heroNumber(result)) \(CountCopy.shortUnit(result: result))"
+        return "\(prefix)\(snapshot.title) · \(CountCopy.shortPhrase(result: result))"
     }
 
     private var monthTitle: String {

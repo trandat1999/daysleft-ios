@@ -134,7 +134,7 @@ final class CatalogController {
             unlockable: .template,
             placementID: "rewarded_template",
             title: template.name,
-            message: String(format: String(localized: "Watch a short ad to use this theme for %lld days."), template.unlockDays),
+            message: String(localized: "reward.theme", defaultValue: "Watch a short ad to use this theme for \(template.unlockDays) days."),
             days: template.unlockDays
         )
     }
@@ -146,7 +146,7 @@ final class CatalogController {
             unlockable: .largeWidget,
             placementID: "rewarded_large_widget",
             title: String(localized: "Large widget"),
-            message: String(format: String(localized: "Watch a short ad to unlock the large widget for %lld days."), days),
+            message: String(localized: "reward.largeWidget", defaultValue: "Watch a short ad to unlock the large widget for \(days) days."),
             days: days
         )
     }
@@ -158,7 +158,7 @@ final class CatalogController {
             unlockable: .extraSlot,
             placementID: "rewarded_extra_slot",
             title: String(localized: "One more event"),
-            message: String(format: String(localized: "Watch a short ad to add one more event for %lld days."), days),
+            message: String(localized: "reward.extraEvent", defaultValue: "Watch a short ad to add one more event for \(days) days."),
             days: days
         )
     }
@@ -170,7 +170,7 @@ final class CatalogController {
             unlockable: .shareExport,
             placementID: "rewarded_share_export",
             title: String(localized: "Clean share"),
-            message: String(format: String(localized: "Watch a short ad for a watermark-free image for %lld days."), days),
+            message: String(localized: "reward.cleanShare", defaultValue: "Watch a short ad for a watermark-free image for \(days) days."),
             days: days
         )
     }

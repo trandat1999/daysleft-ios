@@ -124,6 +124,9 @@ schemes:
     test:
       targets:
         - DaysLeftTests
+      # Plural rules follow the locale, so pin it to keep text tests stable.
+      language: en
+      region: US
     run:
       config: Debug
       storeKitConfiguration: DaysLeft/StoreKit/DaysLeft.storekit

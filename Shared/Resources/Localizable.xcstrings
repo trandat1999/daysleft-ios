@@ -1,28 +1,8 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "%@ %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ %2$@"
-          }
-        }
-      }
-    },
     "%lld" : {
 
-    },
-    "%lld %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$lld %2$@"
-          }
-        }
-      }
     },
     "1 day before" : {
       "extractionState" : "manual",
@@ -108,6 +88,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A quiet reminder"
+          }
+        }
+      }
+    },
+    "a11y.count" : {
+      "comment" : "VoiceOver label: event name, then the count phrase (e.g. \"5 days left\").",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$@"
+          }
+        }
+      }
+    },
+    "a11y.countingDown" : {
+      "comment" : "VoiceOver label for a live timer. %@ is the event name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, counting down"
           }
         }
       }
@@ -261,6 +265,366 @@
         }
       }
     },
+    "count.days" : {
+      "comment" : "A number with its unit, e.g. in VoiceOver and one-line widgets.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld day"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld days"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "count.daysAgo" : {
+      "comment" : "A number with its unit, e.g. in VoiceOver and one-line widgets.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld day ago"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld days ago"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "count.daysLeft" : {
+      "comment" : "A number with its unit, e.g. in VoiceOver and one-line widgets.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld day left"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld days left"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "count.daysSince" : {
+      "comment" : "A number with its unit, e.g. in VoiceOver and one-line widgets.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld day since"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld days since"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "count.daysTogether" : {
+      "comment" : "A number with its unit, e.g. in VoiceOver and one-line widgets.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld day together"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld days together"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "count.hours" : {
+      "comment" : "A number with its unit, e.g. in VoiceOver and one-line widgets.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld hour"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld hours"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "count.hoursAgo" : {
+      "comment" : "A number with its unit, e.g. in VoiceOver and one-line widgets.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld hour ago"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld hours ago"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "count.hoursLeft" : {
+      "comment" : "A number with its unit, e.g. in VoiceOver and one-line widgets.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld hour left"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld hours left"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "count.hoursSince" : {
+      "comment" : "A number with its unit, e.g. in VoiceOver and one-line widgets.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld hour since"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld hours since"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "count.hoursTogether" : {
+      "comment" : "A number with its unit, e.g. in VoiceOver and one-line widgets.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld hour together"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld hours together"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "count.minutes" : {
+      "comment" : "A number with its unit, e.g. in VoiceOver and one-line widgets.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld minute"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld minutes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "count.minutesAgo" : {
+      "comment" : "A number with its unit, e.g. in VoiceOver and one-line widgets.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld minute ago"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld minutes ago"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "count.minutesLeft" : {
+      "comment" : "A number with its unit, e.g. in VoiceOver and one-line widgets.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld minute left"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld minutes left"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "count.minutesSince" : {
+      "comment" : "A number with its unit, e.g. in VoiceOver and one-line widgets.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld minute since"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld minutes since"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "count.minutesTogether" : {
+      "comment" : "A number with its unit, e.g. in VoiceOver and one-line widgets.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld minute together"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld minutes together"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "Countdown" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -268,17 +632,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Countdown"
-          }
-        }
-      }
-    },
-    "counting down" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "counting down"
           }
         }
       }
@@ -308,64 +661,6 @@
     "Date-only events remind at 9:00. Timed events remind at the event time. Past reminder times are skipped." : {
 
     },
-    "day" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "day"
-          }
-        }
-      }
-    },
-    "day ago" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "day ago"
-          }
-        }
-      }
-    },
-    "day left" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "day left"
-          }
-        }
-      }
-    },
-    "day since" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "day since"
-          }
-        }
-      }
-    },
-    "day together" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "day together"
-          }
-        }
-      }
-    },
-    "days" : {
-
-    },
     "Days" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -377,20 +672,6 @@
         }
       }
     },
-    "days ago" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "days ago"
-          }
-        }
-      }
-    },
-    "days left" : {
-
-    },
     "Days Left" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -398,28 +679,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Days Left"
-          }
-        }
-      }
-    },
-    "days since" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "days since"
-          }
-        }
-      }
-    },
-    "days together" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "days together"
           }
         }
       }
@@ -573,17 +832,6 @@
         }
       }
     },
-    "free trial" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "free trial"
-          }
-        }
-      }
-    },
     "Holiday" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -594,64 +842,6 @@
           }
         }
       }
-    },
-    "hour" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "hour"
-          }
-        }
-      }
-    },
-    "hour ago" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "hour ago"
-          }
-        }
-      }
-    },
-    "hour left" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "hour left"
-          }
-        }
-      }
-    },
-    "hour since" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "hour since"
-          }
-        }
-      }
-    },
-    "hour together" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "hour together"
-          }
-        }
-      }
-    },
-    "hours" : {
-
     },
     "Hours" : {
       "extractionState" : "manual",
@@ -664,50 +854,6 @@
         }
       }
     },
-    "hours ago" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "hours ago"
-          }
-        }
-      }
-    },
-    "hours left" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "hours left"
-          }
-        }
-      }
-    },
-    "hours since" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "hours since"
-          }
-        }
-      }
-    },
-    "hours together" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "hours together"
-          }
-        }
-      }
-    },
     "iCloud Sync" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -715,17 +861,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "iCloud Sync"
-          }
-        }
-      }
-    },
-    "In" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "In"
           }
         }
       }
@@ -799,64 +934,6 @@
         }
       }
     },
-    "minute" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "minute"
-          }
-        }
-      }
-    },
-    "minute ago" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "minute ago"
-          }
-        }
-      }
-    },
-    "minute left" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "minute left"
-          }
-        }
-      }
-    },
-    "minute since" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "minute since"
-          }
-        }
-      }
-    },
-    "minute together" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "minute together"
-          }
-        }
-      }
-    },
-    "minutes" : {
-
-    },
     "Minutes" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -864,50 +941,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Minutes"
-          }
-        }
-      }
-    },
-    "minutes ago" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "minutes ago"
-          }
-        }
-      }
-    },
-    "minutes left" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "minutes left"
-          }
-        }
-      }
-    },
-    "minutes since" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "minutes since"
-          }
-        }
-      }
-    },
-    "minutes together" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "minutes together"
           }
         }
       }
@@ -923,17 +956,6 @@
         }
       }
     },
-    "month" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "month"
-          }
-        }
-      }
-    },
     "Monthly" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -944,9 +966,6 @@
           }
         }
       }
-    },
-    "months" : {
-
     },
     "Months" : {
       "extractionState" : "manual",
@@ -1049,6 +1068,42 @@
     },
     "Notifications" : {
 
+    },
+    "notify.body" : {
+      "comment" : "Reminder text: when (Today, Tomorrow, In 7 days), a short lead line, then the event name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@. %2$@: %3$@."
+          }
+        }
+      }
+    },
+    "notify.inDays" : {
+      "comment" : "Reminder timing, a few days before the event.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "In %lld day"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "In %lld days"
+                }
+              }
+            }
+          }
+        }
+      }
     },
     "OK" : {
       "extractionState" : "manual",
@@ -1353,6 +1408,98 @@
         }
       }
     },
+    "reward.cleanShare" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Watch a short ad for a watermark-free image for %lld day."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Watch a short ad for a watermark-free image for %lld days."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "reward.extraEvent" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Watch a short ad to add one more event for %lld day."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Watch a short ad to add one more event for %lld days."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "reward.largeWidget" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Watch a short ad to unlock the large widget for %lld day."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Watch a short ad to unlock the large widget for %lld days."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "reward.theme" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Watch a short ad to use this theme for %lld day."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Watch a short ad to use this theme for %lld days."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "Save" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1579,6 +1726,102 @@
         }
       }
     },
+    "trial.days" : {
+      "comment" : "Free trial length on the paywall, e.g. \"3-day free trial\".",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld-day free trial"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld-day free trial"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "trial.months" : {
+      "comment" : "Free trial length on the paywall, e.g. \"3-day free trial\".",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld-month free trial"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld-month free trial"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "trial.weeks" : {
+      "comment" : "Free trial length on the paywall, e.g. \"3-day free trial\".",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld-week free trial"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld-week free trial"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "trial.years" : {
+      "comment" : "Free trial length on the paywall, e.g. \"3-day free trial\".",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld-year free trial"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld-year free trial"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "Try again" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1656,20 +1899,6 @@
         }
       }
     },
-    "week" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "week"
-          }
-        }
-      }
-    },
-    "weeks" : {
-
-    },
     "Weeks" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1684,9 +1913,6 @@
     "Without a time, reminders fire at 9:00 on that day. If 9:00 has already passed, that reminder is skipped." : {
 
     },
-    "year" : {
-
-    },
     "Yearly" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1697,9 +1923,6 @@
           }
         }
       }
-    },
-    "years" : {
-
     },
     "Years" : {
       "extractionState" : "manual",

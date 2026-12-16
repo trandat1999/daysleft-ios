@@ -67,22 +67,25 @@ enum NotificationPlanner {
     static func message(category: EventCategory, offset: Int, title: String) -> String {
         let lead: String
         switch category {
-        case .love: lead = String(localized: "A day for the two of you")
-        case .family: lead = String(localized: "A family moment")
-        case .school: lead = String(localized: "Time to focus")
-        case .travel: lead = String(localized: "Time to head out")
-        case .holiday: lead = String(localized: "A holiday is near")
-        case .personal: lead = String(localized: "A day you marked")
-        case .other: lead = String(localized: "Coming up")
+        case .love: lead = String(localized: "A day for the two of you", bundle: .daysLeft)
+        case .family: lead = String(localized: "A family moment", bundle: .daysLeft)
+        case .school: lead = String(localized: "Time to focus", bundle: .daysLeft)
+        case .travel: lead = String(localized: "Time to head out", bundle: .daysLeft)
+        case .holiday: lead = String(localized: "A holiday is near", bundle: .daysLeft)
+        case .personal: lead = String(localized: "A day you marked", bundle: .daysLeft)
+        case .other: lead = String(localized: "Coming up", bundle: .daysLeft)
         }
+        let when: String
         switch offset {
-        case 0:
-            return "\(String(localized: "Today")). \(lead): \(title)."
-        case 1:
-            return "\(String(localized: "Tomorrow")). \(lead): \(title)."
-        default:
-            let days = offset == 1 ? String(localized: "day") : String(localized: "days")
-            return "\(String(localized: "In")) \(offset) \(days). \(lead): \(title)."
+        case 0: when = String(localized: "Today", bundle: .daysLeft)
+        case 1: when = String(localized: "Tomorrow", bundle: .daysLeft)
+        default: when = String(localized: "notify.inDays", defaultValue: "In \(offset) days", bundle: .daysLeft)
         }
+        return String(
+            localized: "notify.body",
+            defaultValue: "\(when). \(lead): \(title).",
+            bundle: .daysLeft,
+            comment: "Reminder text: when (Today, Tomorrow, In 7 days), a short lead line, then the event name."
+        )
     }
 }
