@@ -242,6 +242,28 @@ struct CatalogTests {
         #expect(landed == TestCalendars.date(2027, 2, 28, calendar: calendar))
     }
 
+    @Test func dateListPicksTheNextListedDateAndEndsWhenTheListRunsOut() throws {
+        let calendar = TestCalendars.utc()
+        let json = """
+        {"id":"lunar-new-year","title":"Lunar New Year","country":"VN","countries":["VN","SG"],
+         "repeat":"none","dateRule":"fixedDate","date":"2027-02-06",
+         "dates":["2027-02-06","2028-01-26"],"sortOrder":206}
+        """
+        let tet = try JSONDecoder().decode(CatalogPreset.self, from: Data(json.utf8))
+        #expect(tet.isOffered(in: "sg"))
+        #expect(!tet.isOffered(in: "US"))
+        // The list wins over the single fixed date older apps use.
+        #expect(PresetSchedule.nextDate(preset: tet, now: TestCalendars.date(2027, 2, 6, calendar: calendar), calendar: calendar)
+            == TestCalendars.date(2027, 2, 6, calendar: calendar))
+        #expect(PresetSchedule.nextDate(preset: tet, now: TestCalendars.date(2027, 2, 7, calendar: calendar), calendar: calendar)
+            == TestCalendars.date(2028, 1, 26, calendar: calendar))
+        #expect(PresetSchedule.nextDate(preset: tet, now: TestCalendars.date(2028, 1, 27, calendar: calendar), calendar: calendar) == nil)
+
+        // Countries and dates survive the disk cache.
+        let again = try JSONDecoder().decode(CatalogPreset.self, from: JSONEncoder().encode(tet))
+        #expect(again == tet)
+    }
+
     @Test func sortOrderThenNameIgnoresArrayPosition() {
         var amy = template("amy", name: "Amy", tier: .free)
         var zed = template("zed", name: "Zed", tier: .free)
