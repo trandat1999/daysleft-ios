@@ -303,7 +303,8 @@ struct EventListView: View {
             themeID: PresetTheme.id(
                 preset: preset,
                 catalog: catalog.catalog,
-                fallback: catalog.decision(id: Theme.defaultID, isPro: purchases.isPro).template.id
+                fallback: catalog.decision(id: Theme.defaultID, isPro: purchases.isPro).template.id,
+                canUse: { catalog.decision(id: $0.id, isPro: purchases.isPro).allowsSelection }
             ),
             repeatRule: PresetSchedule.repeatRule(preset.repeatRule)
         )

@@ -33,9 +33,15 @@ enum CatalogOrder {
 }
 
 enum PresetTheme {
-    /// Uses `defaultTemplateId` when that slug is in the catalog. Unknown slugs are ignored.
-    static func id(preset: CatalogPreset, catalog: CatalogSnapshot, fallback: String) -> String {
-        if let suggested = preset.defaultTemplateId, catalog.template(id: suggested) != nil {
+    /// Uses `defaultTemplateId` when that slug is in the catalog and `canUse` allows it.
+    /// Unknown or locked slugs fall back, so a new event never starts on a theme the user cannot use.
+    static func id(
+        preset: CatalogPreset,
+        catalog: CatalogSnapshot,
+        fallback: String,
+        canUse: (CatalogTemplate) -> Bool = { _ in true }
+    ) -> String {
+        if let suggested = preset.defaultTemplateId, let template = catalog.template(id: suggested), canUse(template) {
             return suggested
         }
         return fallback

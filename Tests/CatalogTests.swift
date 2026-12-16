@@ -299,6 +299,13 @@ struct CatalogTests {
         #expect(PresetTheme.id(preset: preset, catalog: catalog, fallback: "sunset") == "sunset")
     }
 
+    @Test func lockedPresetThemeFallsBack() throws {
+        let catalog = BundledCatalog.snapshot()
+        let preset = try #require(catalog.presets.first { $0.defaultTemplateId != nil && catalog.template(id: $0.defaultTemplateId!) != nil })
+        #expect(PresetTheme.id(preset: preset, catalog: catalog, fallback: "sunset", canUse: { _ in false }) == "sunset")
+        #expect(PresetTheme.id(preset: preset, catalog: catalog, fallback: "sunset") == preset.defaultTemplateId)
+    }
+
     @Test func actionLinksAcceptHttpsAndTheAppScheme() {
         #expect(CatalogAction.parse("javascript:alert(1)") == nil)
         #expect(CatalogAction.parse("http://example.com/holiday") == nil)
