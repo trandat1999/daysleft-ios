@@ -57,3 +57,19 @@ enum AdFrequency {
         return String(format: "%04d-%02d-%02d", parts.year ?? 0, parts.month ?? 0, parts.day ?? 0)
     }
 }
+
+/// Keeps full-screen ads away from new users: the first ones decide whether the app stays installed.
+enum InterstitialGrace {
+    /// Days since the first launch before any interstitial.
+    static let minimumDays = 2
+    /// Saved events (including the one just saved) before any interstitial.
+    static let minimumSaves = 3
+
+    static func allows(firstLaunch: Date, saves: Int, now: Date, calendar: Calendar) -> Bool {
+        guard saves >= minimumSaves else { return false }
+        let start = calendar.startOfDay(for: firstLaunch)
+        let today = calendar.startOfDay(for: now)
+        let days = calendar.dateComponents([.day], from: start, to: today).day ?? 0
+        return days >= minimumDays
+    }
+}

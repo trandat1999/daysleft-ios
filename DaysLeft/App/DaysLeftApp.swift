@@ -21,7 +21,7 @@ struct DaysLeftApp: App {
                 .task {
                     await purchases.start()
                     await catalog.refresh()
-                    await ads.start(isPro: purchases.isPro)
+                    await ads.start(isPro: purchases.isPro, onboardingDone: UserDefaults.standard.bool(forKey: "hasCompletedOnboarding"))
                 }
         }
         .modelContainer(Persistence.shared)

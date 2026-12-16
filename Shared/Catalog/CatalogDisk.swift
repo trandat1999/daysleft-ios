@@ -9,6 +9,8 @@ enum CatalogDisk {
     private static let impressionsKey = "adImpressions"
     private static let dismissedKey = "dismissedAnnouncementIDs"
     private static let softUpdateKey = "dismissedSoftUpdateVersion"
+    private static let firstLaunchKey = "adsFirstLaunch"
+    private static let savesKey = "adsSavedEventCount"
 
     static var defaults: UserDefaults { EntitlementStore.suite }
 
@@ -35,6 +37,20 @@ enum CatalogDisk {
     static func save(config: RemoteConfigSnapshot, meta: SyncMeta) {
         write(config, configFile)
         write(meta, metaFile)
+    }
+
+    /// The first time ads were set up on this install; recorded on first read.
+    static func firstLaunch(now: Date = .now) -> Date {
+        if let stored = defaults.object(forKey: firstLaunchKey) as? Date { return stored }
+        defaults.set(now, forKey: firstLaunchKey)
+        return now
+    }
+
+    /// Counts saved events for the interstitial grace period and returns the new total.
+    static func recordSave() -> Int {
+        let next = defaults.integer(forKey: savesKey) + 1
+        defaults.set(next, forKey: savesKey)
+        return next
     }
 
     static func loadLedger() -> RewardLedger {
