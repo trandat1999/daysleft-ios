@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>unit.days</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>días</string>
+			<key>one</key>
+			<string>día</string>
+			<key>other</key>
+			<string>días</string>
+		</dict>
+	</dict>
+	<key>unit.daysAgo</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>días atrás</string>
+			<key>one</key>
+			<string>día atrás</string>
+			<key>other</key>
+			<string>días atrás</string>
+		</dict>
+	</dict>
+	<key>unit.daysLeft</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>días restantes</string>
+			<key>one</key>
+			<string>día restante</string>
+			<key>other</key>
+			<string>días restantes</string>
+		</dict>
+	</dict>
+	<key>unit.daysSince</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>días transcurridos</string>
+			<key>one</key>
+			<string>día transcurrido</string>
+			<key>other</key>
+			<string>días transcurridos</string>
+		</dict>
+	</dict>
+	<key>unit.daysTogether</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>días juntos</string>
+			<key>one</key>
+			<string>día juntos</string>
+			<key>other</key>
+			<string>días juntos</string>
+		</dict>
+	</dict>
+	<key>unit.hours</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>horas</string>
+			<key>one</key>
+			<string>hora</string>
+			<key>other</key>
+			<string>horas</string>
+		</dict>
+	</dict>
+	<key>unit.hoursAgo</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>horas atrás</string>
+			<key>one</key>
+			<string>hora atrás</string>
+			<key>other</key>
+			<string>horas atrás</string>
+		</dict>
+	</dict>
+	<key>unit.hoursLeft</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>horas restantes</string>
+			<key>one</key>
+			<string>hora restante</string>
+			<key>other</key>
+			<string>horas restantes</string>
+		</dict>
+	</dict>
+	<key>unit.hoursSince</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>horas transcurridas</string>
+			<key>one</key>
+			<string>hora transcurrida</string>
+			<key>other</key>
+			<string>horas transcurridas</string>
+		</dict>
+	</dict>
+	<key>unit.hoursTogether</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>horas juntos</string>
+			<key>one</key>
+			<string>hora juntos</string>
+			<key>other</key>
+			<string>horas juntos</string>
+		</dict>
+	</dict>
+	<key>unit.minutes</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>minutos</string>
+			<key>one</key>
+			<string>minuto</string>
+			<key>other</key>
+			<string>minutos</string>
+		</dict>
+	</dict>
+	<key>unit.minutesAgo</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>minutos atrás</string>
+			<key>one</key>
+			<string>minuto atrás</string>
+			<key>other</key>
+			<string>minutos atrás</string>
+		</dict>
+	</dict>
+	<key>unit.minutesLeft</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>minutos restantes</string>
+			<key>one</key>
+			<string>minuto restante</string>
+			<key>other</key>
+			<string>minutos restantes</string>
+		</dict>
+	</dict>
+	<key>unit.minutesSince</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>minutos transcurridos</string>
+			<key>one</key>
+			<string>minuto transcurrido</string>
+			<key>other</key>
+			<string>minutos transcurridos</string>
+		</dict>
+	</dict>
+	<key>unit.minutesTogether</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@n@</string>
+		<key>n</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>many</key>
+			<string>minutos juntos</string>
+			<key>one</key>
+			<string>minuto juntos</string>
+			<key>other</key>
+			<string>minutos juntos</string>
+		</dict>
+	</dict>
+</dict>
+</plist>
