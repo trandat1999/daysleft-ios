@@ -74,11 +74,16 @@ struct EventListView: View {
         }
         .background(AppColors.canvas)
         .safeAreaInset(edge: .bottom) {
-            if let unit = ads.bannerUnitID(isPro: purchases.isPro) {
-                AdaptiveBannerView(adUnitID: unit)
-                    .frame(maxWidth: .infinity)
-                    .background(AppColors.canvas)
+            // One stable container, so the banner is not torn down and reloaded when the
+            // list switches between its empty and filled layouts.
+            VStack(spacing: 0) {
+                if let unit = ads.bannerUnitID(isPro: purchases.isPro) {
+                    AdaptiveBannerView(adUnitID: unit)
+                        .frame(maxWidth: .infinity)
+                        .background(AppColors.canvas)
+                }
             }
+            .id("home-banner")
         }
         .navigationTitle("Days Left")
         .toolbar {

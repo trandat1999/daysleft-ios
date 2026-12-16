@@ -88,7 +88,7 @@ extension EventSnapshot {
         return [
             EventSnapshot(
                 id: seeYouAgainID,
-                title: "See you again",
+                title: String(localized: "See you again"),
                 targetDate: calendar.date(byAdding: .day, value: 24, to: start) ?? now,
                 mode: .countdown,
                 category: .love,
@@ -99,7 +99,7 @@ extension EventSnapshot {
             ),
             EventSnapshot(
                 id: metYouID,
-                title: "The day we met",
+                title: String(localized: "The day we met"),
                 targetDate: calendar.date(byAdding: .day, value: -128, to: start) ?? now,
                 mode: .countUp,
                 category: .love,
@@ -110,7 +110,7 @@ extension EventSnapshot {
             ),
             EventSnapshot(
                 id: flightHomeID,
-                title: "Flight home",
+                title: String(localized: "Flight home"),
                 targetDate: calendar.date(byAdding: .day, value: 6, to: start) ?? now,
                 mode: .countdown,
                 category: .travel,

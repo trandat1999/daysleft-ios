@@ -199,6 +199,8 @@ final class AdCenter {
     }
 
     func bannerUnitID(isPro: Bool) -> String? {
+        // Wait for consent and the tracking answer, so the first banner request already knows them.
+        guard started else { return nil }
         let config = CatalogStore.shared.config()
         guard let placement = config.ads.placement(format: .banner) ?? config.ads.placement(id: "banner_home"),
               placement.resolvedFormat == .banner else { return nil }
