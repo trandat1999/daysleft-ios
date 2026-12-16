@@ -75,8 +75,7 @@ struct EventListView: View {
         .background(AppColors.canvas)
         .safeAreaInset(edge: .bottom) {
             if let unit = ads.bannerUnitID(isPro: purchases.isPro) {
-                BannerAdView(adUnitID: unit)
-                    .frame(height: 50)
+                AdaptiveBannerView(adUnitID: unit)
                     .frame(maxWidth: .infinity)
                     .background(AppColors.canvas)
             }

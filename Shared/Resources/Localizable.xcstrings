@@ -10683,6 +10683,126 @@
           }
         }
       }
+    },
+    "About the ads" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über die Werbung"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sobre los anuncios"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À propos des publicités"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "広告について"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sobre os anúncios"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Về quảng cáo"
+          }
+        }
+      }
+    },
+    "A few ads keep DaysLeft free. Next, iOS asks whether apps may track you. Allowing it makes the ads more relevant. You see the same number of ads either way." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein paar Anzeigen halten DaysLeft kostenlos. Als Nächstes fragt iOS, ob Apps dich tracken dürfen. Wenn du es erlaubst, sind die Anzeigen relevanter. Die Anzahl der Anzeigen bleibt in beiden Fällen gleich."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unos pocos anuncios mantienen DaysLeft gratis. A continuación, iOS te preguntará si las apps pueden rastrearte. Si lo permites, los anuncios serán más relevantes. Verás la misma cantidad de anuncios en ambos casos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quelques publicités permettent à DaysLeft de rester gratuit. Ensuite, iOS vous demandera si les apps peuvent vous suivre. Si vous l'autorisez, les publicités seront plus pertinentes. Vous verrez autant de publicités dans les deux cas."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DaysLeftは少しの広告で無料で使えます。次に、iOSがアプリによるトラッキングを許可するか確認します。許可すると、より関心に合った広告が表示されます。どちらを選んでも広告の数は変わりません。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alguns anúncios mantêm o DaysLeft gratuito. Em seguida, o iOS pergunta se os apps podem rastrear você. Se permitir, os anúncios ficam mais relevantes. A quantidade de anúncios é a mesma nos dois casos."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Một vài quảng cáo giúp DaysLeft miễn phí. Tiếp theo, iOS sẽ hỏi bạn có cho phép ứng dụng theo dõi không. Nếu cho phép, quảng cáo sẽ phù hợp với bạn hơn. Dù chọn thế nào, số quảng cáo vẫn như nhau."
+          }
+        }
+      }
+    },
+    "The ad did not load. Check your connection and try again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Anzeige wurde nicht geladen. Prüfe deine Verbindung und versuche es erneut."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El anuncio no se cargó. Revisa tu conexión e inténtalo de nuevo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La publicité ne s'est pas chargée. Vérifiez votre connexion et réessayez."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "広告を読み込めませんでした。接続を確認して、もう一度お試しください。"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O anúncio não carregou. Verifique sua conexão e tente novamente."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không tải được quảng cáo. Hãy kiểm tra kết nối rồi thử lại."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

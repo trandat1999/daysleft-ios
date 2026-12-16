@@ -56,7 +56,17 @@ struct RootView: View {
             OnboardingView {
                 hasCompletedOnboarding = true
                 EventActions.refreshReminders(modelContext)
+                Task {
+                    // Let the onboarding cover finish closing before any consent dialog.
+                    try? await Task.sleep(for: .milliseconds(600))
+                    await ads.start(isPro: purchases.isPro, onboardingDone: true)
+                }
             }
+        }
+        .sheet(isPresented: trackingPrimer) {
+            TrackingPrimerView { ads.finishTrackingPrimer() }
+                .presentationDetents([.medium])
+                .interactiveDismissDisabled()
         }
         .onOpenURL(perform: open)
         .task {
@@ -68,7 +78,7 @@ struct RootView: View {
             Task {
                 await purchases.refresh()
                 await catalog.refresh()
-                await ads.start(isPro: purchases.isPro)
+                await ads.start(isPro: purchases.isPro, onboardingDone: hasCompletedOnboarding)
             }
         }
         .onAppear {
@@ -92,6 +102,15 @@ struct RootView: View {
         guard policy.updateSuggested, !policy.updateRequired, policy.storeURL != nil else { return false }
         let token = policy.softMinVersion ?? AppVersion.current
         return CatalogDisk.dismissedSoftUpdate() != token
+    }
+
+    private var trackingPrimer: Binding<Bool> {
+        Binding(
+            get: { ads.showsTrackingPrimer },
+            set: { isPresented in
+                if !isPresented { ads.finishTrackingPrimer() }
+            }
+        )
     }
 
     private var onboardingPresented: Binding<Bool> {
