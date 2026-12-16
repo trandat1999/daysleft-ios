@@ -159,11 +159,11 @@ struct EventDetailView: View {
             Text(title)
                 .font(.caption)
                 .foregroundStyle(.secondary)
-            Text("\(value)")
+            Text(value.formatted(.number))
                 .font(.title2.weight(.semibold))
-                .accessibilityLabel("\(value) \(title)")
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
         .padding(14)
         .background(AppColors.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
     }

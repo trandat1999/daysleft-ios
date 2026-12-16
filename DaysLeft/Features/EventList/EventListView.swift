@@ -142,8 +142,8 @@ struct EventListView: View {
                 } label: {
                     Label(
                         offer != nil
-                            ? String(format: String(localized: "%@ expired. Watch an ad to use it again."), expired.name)
-                            : String(format: String(localized: "%@ expired. Get Pro to use it again."), expired.name),
+                            ? String(localized: "\(expired.name) expired. Watch an ad to use it again.")
+                            : String(localized: "\(expired.name) expired. Get Pro to use it again."),
                         systemImage: "clock.arrow.circlepath"
                     )
                     .font(.subheadline.weight(.medium))

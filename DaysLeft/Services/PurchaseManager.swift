@@ -272,35 +272,39 @@ final class PurchaseManager {
 
     private func trialText(from discount: StoreProductDiscount?) -> String? {
         guard let discount, discount.paymentMode == .freeTrial else { return nil }
-        return freeTrial(value: discount.subscriptionPeriod.value, unit: unitName(discount.subscriptionPeriod.unit))
+        let unit: TrialUnit = switch discount.subscriptionPeriod.unit {
+        case .day: .day
+        case .week: .week
+        case .month: .month
+        case .year: .year
+        @unknown default: .day
+        }
+        return freeTrial(value: discount.subscriptionPeriod.value, unit: unit)
     }
 
     private func storeKitTrial(_ product: Product) -> String? {
         guard let offer = product.subscription?.introductoryOffer, offer.paymentMode == .freeTrial else { return nil }
-        return freeTrial(value: offer.period.value, unit: unitName(offer.period.unit))
-    }
-
-    private func freeTrial(value: Int, unit: String) -> String {
-        "\(value)-\(unit) \(String(localized: "free trial"))"
-    }
-
-    private func unitName(_ unit: RevenueCat.SubscriptionPeriod.Unit) -> String {
-        switch unit {
-        case .day: String(localized: "day")
-        case .week: String(localized: "week")
-        case .month: String(localized: "month")
-        case .year: String(localized: "year")
-        @unknown default: String(localized: "day")
+        let unit: TrialUnit = switch offer.period.unit {
+        case .day: .day
+        case .week: .week
+        case .month: .month
+        case .year: .year
+        @unknown default: .day
         }
+        return freeTrial(value: offer.period.value, unit: unit)
     }
 
-    private func unitName(_ unit: Product.SubscriptionPeriod.Unit) -> String {
+    private enum TrialUnit {
+        case day, week, month, year
+    }
+
+    /// "3-day free trial". One plural entry per unit so each language can inflect it.
+    private func freeTrial(value: Int, unit: TrialUnit) -> String {
         switch unit {
-        case .day: String(localized: "day")
-        case .week: String(localized: "week")
-        case .month: String(localized: "month")
-        case .year: String(localized: "year")
-        @unknown default: String(localized: "day")
+        case .day: String(localized: "trial.days", defaultValue: "\(value)-day free trial")
+        case .week: String(localized: "trial.weeks", defaultValue: "\(value)-week free trial")
+        case .month: String(localized: "trial.months", defaultValue: "\(value)-month free trial")
+        case .year: String(localized: "trial.years", defaultValue: "\(value)-year free trial")
         }
     }
 }
