@@ -266,8 +266,9 @@ struct EventEditorView: View {
         guard !trimmedName.isEmpty else { return }
         let decision = catalog.decision(id: themeID, isPro: purchases.isPro)
         guard decision.allowsSelection else {
-            if let original = catalog.catalog.template(id: themeID), original.access.tier == .rewarded {
-                reward = catalog.templateOffer(original)
+            if let original = catalog.catalog.template(id: themeID), original.access.tier == .rewarded,
+               let offer = catalog.availableOffer(catalog.templateOffer(original), isPro: purchases.isPro) {
+                reward = offer
             } else {
                 showPaywall = true
             }
@@ -278,8 +279,9 @@ struct EventEditorView: View {
         switch mode {
         case .create:
             guard catalog.canCreateEvent(existingCount: events.count, isPro: purchases.isPro) else {
-                if !purchases.isPro && !catalog.ledger.extraSlotActive(now: .now) {
-                    reward = catalog.extraSlotOffer()
+                if !purchases.isPro && !catalog.ledger.extraSlotActive(now: .now),
+                   let offer = catalog.availableOffer(catalog.extraSlotOffer(), isPro: purchases.isPro) {
+                    reward = offer
                 } else {
                     showPaywall = true
                 }

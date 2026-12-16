@@ -132,11 +132,18 @@ struct EventListView: View {
                 announcement(item)
             }
             if let expired = expiredTemplate {
+                let offer = catalog.availableOffer(catalog.templateOffer(expired), isPro: purchases.isPro)
                 Button {
-                    reward = catalog.templateOffer(expired)
+                    if let offer {
+                        reward = offer
+                    } else {
+                        router.showPaywall = true
+                    }
                 } label: {
                     Label(
-                        String(format: String(localized: "%@ expired. Watch an ad to use it again."), expired.name),
+                        offer != nil
+                            ? String(format: String(localized: "%@ expired. Watch an ad to use it again."), expired.name)
+                            : String(format: String(localized: "%@ expired. Get Pro to use it again."), expired.name),
                         systemImage: "clock.arrow.circlepath"
                     )
                     .font(.subheadline.weight(.medium))
@@ -279,8 +286,9 @@ struct EventListView: View {
         if catalog.canCreateEvent(existingCount: events.count, isPro: purchases.isPro) {
             router.pendingThemeID = nil
             router.editor = .create
-        } else if !purchases.isPro && !catalog.ledger.extraSlotActive(now: .now) {
-            reward = catalog.extraSlotOffer()
+        } else if !purchases.isPro && !catalog.ledger.extraSlotActive(now: .now),
+                  let offer = catalog.availableOffer(catalog.extraSlotOffer(), isPro: purchases.isPro) {
+            reward = offer
         } else {
             router.showPaywall = true
         }
@@ -330,7 +338,11 @@ struct EventListView: View {
                 router.pendingThemeID = nil
                 router.editor = .create
             case .largeWidgetReward:
-                reward = catalog.largeWidgetOffer()
+                if let offer = catalog.availableOffer(catalog.largeWidgetOffer(), isPro: purchases.isPro) {
+                    reward = offer
+                } else {
+                    router.showPaywall = true
+                }
             case .event(let id):
                 router.path.append(AppRoute.detail(id))
             case .theme(let id):

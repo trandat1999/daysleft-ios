@@ -11,12 +11,17 @@ struct RewardPromptView: View {
     @State private var isWorking = false
     @State private var showPaywall = false
 
+    /// Config can turn ads off while this sheet is open. Then only Pro is offered.
+    private var adOffered: Bool {
+        catalog.offersRewarded(offer, isPro: purchases.isPro)
+    }
+
     var body: some View {
         NavigationStack {
             VStack(alignment: .leading, spacing: 18) {
                 Text(offer.title)
                     .font(.largeTitle.weight(.semibold))
-                Text(offer.message)
+                Text(adOffered ? offer.message : String(localized: "Get Pro to unlock it."))
                     .font(.body)
                     .foregroundStyle(.secondary)
                 if let lastError = ads.lastError {
@@ -24,16 +29,26 @@ struct RewardPromptView: View {
                         .font(.footnote)
                         .foregroundStyle(.red)
                 }
-                Button {
-                    watch()
-                } label: {
-                    Text(isWorking ? String(localized: "Loading ad") : String(localized: "Watch ad"))
+                if adOffered {
+                    Button {
+                        watch()
+                    } label: {
+                        Text(isWorking ? String(localized: "Loading ad") : String(localized: "Watch ad"))
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(PrimaryButtonStyle())
+                    .disabled(isWorking)
+                    Button("Go Pro") { showPaywall = true }
                         .frame(maxWidth: .infinity)
+                } else {
+                    Button {
+                        showPaywall = true
+                    } label: {
+                        Text("Go Pro")
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(PrimaryButtonStyle())
                 }
-                .buttonStyle(PrimaryButtonStyle())
-                .disabled(isWorking)
-                Button("Go Pro") { showPaywall = true }
-                    .frame(maxWidth: .infinity)
                 Spacer()
             }
             .padding(24)

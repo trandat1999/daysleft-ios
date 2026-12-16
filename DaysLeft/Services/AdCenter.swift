@@ -43,7 +43,7 @@ final class AdCenter {
         await requestTrackingIfNeeded()
         if !started {
             started = true
-            MobileAds.shared.start()
+            MobileAds.shared.start(completionHandler: nil)
         }
     }
 
@@ -155,8 +155,25 @@ final class AdCenter {
         #endif
     }
 
+    /// True when "Watch ad" should be offered for this unlock. Otherwise the UI offers Pro.
+    /// Takes the config so SwiftUI views that pass `catalog.config` update when it changes.
+    func offersRewarded(_ offer: RewardOffer, config: RemoteConfigSnapshot, isPro: Bool) -> Bool {
+        if isPro && config.pro.removesAds { return false }
+        if forcesTestAds { return true }
+        #if DEBUG
+        let allowsEmptyUnit = true
+        #else
+        let allowsEmptyUnit = false
+        #endif
+        return config.ads.offersRewarded(id: offer.placementID, unlockable: offer.unlockable, allowsEmptyUnit: allowsEmptyUnit)
+    }
+
     private func rewardedPlacement(id: String, unlockable: AdUnlockable) -> AdPlacement? {
         let ads = CatalogStore.shared.config().ads
+        if let enabled = ads.enabledRewardedPlacement(id: id, unlockable: unlockable) {
+            return enabled
+        }
+        // Disabled placements are only reachable here when Debug forces test ads.
         if let match = ads.placement(format: .rewarded, unlockable: unlockable) {
             return match
         }

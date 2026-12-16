@@ -12,7 +12,7 @@ struct UpdatePromptView: View {
             Text(policy.message?.isEmpty == false ? policy.message! : String(localized: "A new version of DaysLeft is available."))
                 .font(.body)
                 .foregroundStyle(.secondary)
-            if let url = storeURL {
+            if let url = policy.storeURL {
                 Link(destination: url) {
                     Text("Update")
                         .frame(maxWidth: .infinity)
@@ -30,9 +30,11 @@ struct UpdatePromptView: View {
         .background(AppColors.canvas)
         .interactiveDismissDisabled(forced)
     }
+}
 
-    private var storeURL: URL? {
-        guard let raw = policy.storeUrl, let url = URL(string: raw), !raw.isEmpty else { return nil }
+extension UpdatePolicy {
+    var storeURL: URL? {
+        guard let raw = storeUrl, !raw.isEmpty, let url = URL(string: raw) else { return nil }
         return url
     }
 }

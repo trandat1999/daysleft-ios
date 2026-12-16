@@ -49,9 +49,7 @@ struct OnboardingView: View {
     private var pageTwo: some View {
         VStack(spacing: 18) {
             Spacer()
-            Image(systemName: "apps.iphone")
-                .font(.system(size: 64))
-                .foregroundStyle(Color(hex: "C73E66"))
+            HomeScreenIllustration()
                 .accessibilityHidden(true)
             Text("On your Home Screen and Lock Screen")
                 .font(.largeTitle.weight(.semibold))
@@ -68,9 +66,7 @@ struct OnboardingView: View {
     private var pageThree: some View {
         VStack(spacing: 18) {
             Spacer()
-            Image(systemName: "bell")
-                .font(.system(size: 64))
-                .foregroundStyle(Color(hex: "C73E66"))
+            ReminderIllustration()
                 .accessibilityHidden(true)
             Text("A quiet reminder")
                 .font(.largeTitle.weight(.semibold))
@@ -118,6 +114,72 @@ struct OnboardingView: View {
             _ = try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound])
             onFinish()
         }
+    }
+}
+
+/// A small phone with a countdown widget, so the widget step shows what it gives.
+private struct HomeScreenIllustration: View {
+    private let sample = EventSnapshot.gallerySamples()[0]
+
+    var body: some View {
+        VStack(spacing: 12) {
+            CountdownView(snapshot: sample, theme: .sunset, layout: .medium)
+                .frame(width: 196, height: 92)
+                .background(ThemeBackdrop(theme: .sunset, imageData: nil))
+                .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+            LazyVGrid(columns: Array(repeating: GridItem(.fixed(40), spacing: 12), count: 4), spacing: 12) {
+                ForEach(0..<8, id: \.self) { _ in
+                    RoundedRectangle(cornerRadius: 10, style: .continuous)
+                        .fill(Color.primary.opacity(0.08))
+                        .frame(width: 40, height: 40)
+                }
+            }
+        }
+        .frame(width: 196)
+        .padding(18)
+        .background(AppColors.card, in: RoundedRectangle(cornerRadius: 36, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: 36, style: .continuous)
+                .strokeBorder(Color.primary.opacity(0.12), lineWidth: 6)
+        }
+    }
+}
+
+/// A sample notification for the reminder step.
+private struct ReminderIllustration: View {
+    var body: some View {
+        HStack(alignment: .top, spacing: 12) {
+            ZStack {
+                RoundedRectangle(cornerRadius: 9, style: .continuous)
+                    .fill(AppColors.card)
+                Circle()
+                    .fill(AppColors.accent)
+                    .padding(5)
+                Text(verbatim: "24")
+                    .font(.system(size: 13, weight: .bold, design: .serif))
+                    .foregroundStyle(.white)
+            }
+            .frame(width: 38, height: 38)
+            VStack(alignment: .leading, spacing: 2) {
+                HStack {
+                    Text(verbatim: "DaysLeft")
+                        .font(.footnote.weight(.semibold))
+                    Spacer()
+                    Text("now")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                Text("Mom's birthday is tomorrow")
+                    .font(.subheadline.weight(.semibold))
+                Text("1 day left 🎂")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .padding(14)
+        .frame(maxWidth: 320)
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .shadow(color: .black.opacity(0.08), radius: 12, y: 4)
     }
 }
 

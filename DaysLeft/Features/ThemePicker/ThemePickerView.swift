@@ -68,6 +68,8 @@ struct ThemeGalleryView: View {
         let decision = catalog.decision(id: template.id, isPro: purchases.isPro)
         let expiry = catalog.ledger.templateExpiry(id: template.id, now: .now)
         let selected = selection == template.id
+        let adOffered = template.access.tier == .rewarded
+            && catalog.offersRewarded(catalog.templateOffer(template), isPro: purchases.isPro)
         let sample = EventSnapshot(
             id: UUID(),
             title: String(localized: "See you again"),
@@ -87,7 +89,7 @@ struct ThemeGalleryView: View {
                     .background(ThemeBackdrop(theme: theme, imageData: nil))
                     .themeChrome(theme, shadowed: false)
                     .overlay(alignment: .topLeading) {
-                        TierBadge(tier: template.access.tier, expiry: expiry)
+                        TierBadge(tier: template.access.tier, expiry: expiry, adOffered: adOffered)
                             .padding(8)
                     }
                 Text(template.name)
@@ -105,7 +107,7 @@ struct ThemeGalleryView: View {
         .buttonStyle(.plain)
         .accessibilityLabel(template.name)
         .accessibilityAddTraits(selected ? .isSelected : [])
-        .accessibilityHint(hint(template, decision: decision, expiry: expiry))
+        .accessibilityHint(hint(template, expiry: expiry, adOffered: adOffered))
     }
 
     private func choose(_ template: CatalogTemplate, decision: AccessDecision) {
@@ -116,23 +118,26 @@ struct ThemeGalleryView: View {
         switch template.access.tier {
         case .pro, .unknown:
             reward = nil
+            onNeedPro()
         case .rewarded:
-            reward = catalog.templateOffer(template)
+            if let offer = catalog.availableOffer(catalog.templateOffer(template), isPro: purchases.isPro) {
+                reward = offer
+            } else {
+                onNeedPro()
+            }
         case .free:
             selection = template.id
         }
-        if template.access.tier == .pro || template.access.tier == .unknown {
-            onNeedPro()
-        }
     }
 
-    private func hint(_ template: CatalogTemplate, decision: AccessDecision, expiry: Date?) -> String {
+    private func hint(_ template: CatalogTemplate, expiry: Date?, adOffered: Bool) -> String {
         if let expiry {
             return RewardTimeLeft.label(until: expiry, now: .now)
         }
         switch template.access.tier {
         case .free: return String(localized: "Free theme")
-        case .rewarded: return String(localized: "Watch an ad to unlock")
+        case .rewarded where adOffered: return String(localized: "Watch an ad to unlock")
+        case .rewarded: return String(localized: "Pro theme")
         case .pro, .unknown: return String(localized: "Pro theme")
         }
     }
@@ -148,6 +153,10 @@ private struct ThemeSection: Identifiable {
 struct TierBadge: View {
     var tier: AccessTier
     var expiry: Date?
+    /// False when no rewarded ad is available, so a rewarded theme reads as Pro.
+    var adOffered = true
+
+    private var showsWatchAd: Bool { tier == .rewarded && adOffered }
 
     var body: some View {
         Text(label)
@@ -163,20 +172,14 @@ struct TierBadge: View {
         if let expiry {
             return RewardTimeLeft.label(until: expiry, now: .now)
         }
-        switch tier {
-        case .free: return String(localized: "Free")
-        case .rewarded: return String(localized: "Watch ad")
-        case .pro, .unknown: return String(localized: "Pro")
-        }
+        if showsWatchAd { return String(localized: "Watch ad") }
+        return tier == .free ? String(localized: "Free") : String(localized: "Pro")
     }
 
     private var color: Color {
         if expiry != nil { return Color(hex: "2F6F4E") }
-        switch tier {
-        case .free: return Color(hex: "3F6B4E")
-        case .rewarded: return Color(hex: "8A5A12")
-        case .pro, .unknown: return AppColors.accent
-        }
+        if showsWatchAd { return Color(hex: "8A5A12") }
+        return tier == .free ? Color(hex: "3F6B4E") : AppColors.accent
     }
 }
 
@@ -201,7 +204,11 @@ struct ThemeSummaryRow: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(theme.name)
                     .font(.body)
-                Text(TierBadge(tier: template.access.tier, expiry: expiry).label)
+                Text(TierBadge(
+                    tier: template.access.tier,
+                    expiry: expiry,
+                    adOffered: catalog.offersRewarded(catalog.templateOffer(template), isPro: purchases.isPro)
+                ).label)
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

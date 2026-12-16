@@ -118,6 +118,16 @@ final class CatalogController {
         WidgetCenter.shared.reloadAllTimelines()
     }
 
+    /// True when a rewarded ad can back this offer. When false, show Pro and open the paywall instead.
+    func offersRewarded(_ offer: RewardOffer, isPro: Bool) -> Bool {
+        AdCenter.shared.offersRewarded(offer, config: config, isPro: isPro)
+    }
+
+    /// The offer when an ad can back it, otherwise nil so the caller opens the paywall.
+    func availableOffer(_ offer: RewardOffer, isPro: Bool) -> RewardOffer? {
+        offersRewarded(offer, isPro: isPro) ? offer : nil
+    }
+
     func templateOffer(_ template: CatalogTemplate) -> RewardOffer {
         RewardOffer(
             kind: .template(template.id),
