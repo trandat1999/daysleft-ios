@@ -1,1634 +1,1717 @@
 {
-    "sourceLanguage":  "en",
-    "strings":  {
-                    "Add event":  {
-                                      "extractionState":  "manual",
-                                      "localizations":  {
-                                                            "en":  {
-                                                                       "stringUnit":  {
-                                                                                          "state":  "translated",
-                                                                                          "value":  "Add event"
-                                                                                      }
-                                                                   }
-                                                        }
-                                  },
-                    "Automatic":  {
-                                      "extractionState":  "manual",
-                                      "localizations":  {
-                                                            "en":  {
-                                                                       "stringUnit":  {
-                                                                                          "state":  "translated",
-                                                                                          "value":  "Automatic"
-                                                                                      }
-                                                                   }
-                                                        }
-                                  },
-                    "A day for the two of you":  {
-                                                     "extractionState":  "manual",
-                                                     "localizations":  {
-                                                                           "en":  {
-                                                                                      "stringUnit":  {
-                                                                                                         "state":  "translated",
-                                                                                                         "value":  "A day for the two of you"
-                                                                                                     }
-                                                                                  }
-                                                                       }
-                                                 },
-                    "A day you marked":  {
-                                             "extractionState":  "manual",
-                                             "localizations":  {
-                                                                   "en":  {
-                                                                              "stringUnit":  {
-                                                                                                 "state":  "translated",
-                                                                                                 "value":  "A day you marked"
-                                                                                             }
-                                                                          }
-                                                               }
-                                         },
-                    "A family moment":  {
-                                            "extractionState":  "manual",
-                                            "localizations":  {
-                                                                  "en":  {
-                                                                             "stringUnit":  {
-                                                                                                "state":  "translated",
-                                                                                                "value":  "A family moment"
-                                                                                            }
-                                                                         }
-                                                              }
-                                        },
-                    "A holiday is near":  {
-                                              "extractionState":  "manual",
-                                              "localizations":  {
-                                                                    "en":  {
-                                                                               "stringUnit":  {
-                                                                                                  "state":  "translated",
-                                                                                                  "value":  "A holiday is near"
-                                                                                              }
-                                                                           }
-                                                                }
-                                          },
-                    "A quiet reminder":  {
-                                             "extractionState":  "manual",
-                                             "localizations":  {
-                                                                   "en":  {
-                                                                              "stringUnit":  {
-                                                                                                 "state":  "translated",
-                                                                                                 "value":  "A quiet reminder"
-                                                                                             }
-                                                                          }
-                                                               }
-                                         },
-                    "Anniversaries, the day you met, and the day you\u0027ll see them again. A countdown that stays on your screen.":  {
-                                                                                                                                           "extractionState":  "manual",
-                                                                                                                                           "localizations":  {
-                                                                                                                                                                 "en":  {
-                                                                                                                                                                            "stringUnit":  {
-                                                                                                                                                                                               "state":  "translated",
-                                                                                                                                                                                               "value":  "Anniversaries, the day you met, and the day you\u0027ll see them again. A countdown that stays on your screen."
-                                                                                                                                                                                           }
-                                                                                                                                                                        }
-                                                                                                                                                             }
-                                                                                                                                       },
-                    "Best value":  {
-                                       "extractionState":  "manual",
-                                       "localizations":  {
-                                                             "en":  {
-                                                                        "stringUnit":  {
-                                                                                           "state":  "translated",
-                                                                                           "value":  "Best value"
-                                                                                       }
-                                                                    }
-                                                         }
-                                   },
-                    "Calendar":  {
-                                     "extractionState":  "manual",
-                                     "localizations":  {
-                                                           "en":  {
-                                                                      "stringUnit":  {
-                                                                                         "state":  "translated",
-                                                                                         "value":  "Calendar"
-                                                                                     }
-                                                                  }
-                                                       }
-                                 },
-                    "Cancel":  {
-                                   "extractionState":  "manual",
-                                   "localizations":  {
-                                                         "en":  {
-                                                                    "stringUnit":  {
-                                                                                       "state":  "translated",
-                                                                                       "value":  "Cancel"
-                                                                                   }
-                                                                }
-                                                     }
-                               },
-                    "Coming up":  {
-                                      "extractionState":  "manual",
-                                      "localizations":  {
-                                                            "en":  {
-                                                                       "stringUnit":  {
-                                                                                          "state":  "translated",
-                                                                                          "value":  "Coming up"
-                                                                                      }
-                                                                   }
-                                                        }
-                                  },
-                    "Continue":  {
-                                     "extractionState":  "manual",
-                                     "localizations":  {
-                                                           "en":  {
-                                                                      "stringUnit":  {
-                                                                                         "state":  "translated",
-                                                                                         "value":  "Continue"
-                                                                                     }
-                                                                  }
-                                                       }
-                                 },
-                    "Countdown":  {
-                                      "extractionState":  "manual",
-                                      "localizations":  {
-                                                            "en":  {
-                                                                       "stringUnit":  {
-                                                                                          "state":  "translated",
-                                                                                          "value":  "Countdown"
-                                                                                      }
-                                                                   }
-                                                        }
-                                  },
-                    "Count up":  {
-                                     "extractionState":  "manual",
-                                     "localizations":  {
-                                                           "en":  {
-                                                                      "stringUnit":  {
-                                                                                         "state":  "translated",
-                                                                                         "value":  "Count up"
-                                                                                     }
-                                                                  }
-                                                       }
-                                 },
-                    "Could not make the image. Try again.":  {
-                                                                 "extractionState":  "manual",
-                                                                 "localizations":  {
-                                                                                       "en":  {
-                                                                                                  "stringUnit":  {
-                                                                                                                     "state":  "translated",
-                                                                                                                     "value":  "Could not make the image. Try again."
-                                                                                                                 }
-                                                                                              }
-                                                                                   }
-                                                             },
-                    "Could not save. Try again.":  {
-                                                       "extractionState":  "manual",
-                                                       "localizations":  {
-                                                                             "en":  {
-                                                                                        "stringUnit":  {
-                                                                                                           "state":  "translated",
-                                                                                                           "value":  "Could not save. Try again."
-                                                                                                       }
-                                                                                    }
-                                                                         }
-                                                   },
-                    "Create event":  {
-                                         "extractionState":  "manual",
-                                         "localizations":  {
-                                                               "en":  {
-                                                                          "stringUnit":  {
-                                                                                             "state":  "translated",
-                                                                                             "value":  "Create event"
-                                                                                         }
-                                                                      }
-                                                           }
-                                     },
-                    "Date":  {
-                                 "extractionState":  "manual",
-                                 "localizations":  {
-                                                       "en":  {
-                                                                  "stringUnit":  {
-                                                                                     "state":  "translated",
-                                                                                     "value":  "Date"
-                                                                                 }
-                                                              }
-                                                   }
-                             },
-                    "day":  {
-                                "extractionState":  "manual",
-                                "localizations":  {
-                                                      "en":  {
-                                                                 "stringUnit":  {
-                                                                                    "state":  "translated",
-                                                                                    "value":  "day"
-                                                                                }
-                                                             }
-                                                  }
-                            },
-                    "Days":  {
-                                 "extractionState":  "manual",
-                                 "localizations":  {
-                                                       "en":  {
-                                                                  "stringUnit":  {
-                                                                                     "state":  "translated",
-                                                                                     "value":  "Days"
-                                                                                 }
-                                                              }
-                                                   }
-                             },
-                    "day ago":  {
-                                    "extractionState":  "manual",
-                                    "localizations":  {
-                                                          "en":  {
-                                                                     "stringUnit":  {
-                                                                                        "state":  "translated",
-                                                                                        "value":  "day ago"
-                                                                                    }
-                                                                 }
-                                                      }
-                                },
-                    "days ago":  {
-                                     "extractionState":  "manual",
-                                     "localizations":  {
-                                                           "en":  {
-                                                                      "stringUnit":  {
-                                                                                         "state":  "translated",
-                                                                                         "value":  "days ago"
-                                                                                     }
-                                                                  }
-                                                       }
-                                 },
-                    "day left":  {
-                                     "extractionState":  "manual",
-                                     "localizations":  {
-                                                           "en":  {
-                                                                      "stringUnit":  {
-                                                                                         "state":  "translated",
-                                                                                         "value":  "day left"
-                                                                                     }
-                                                                  }
-                                                       }
-                                 },
-                    "Days Left":  {
-                                      "extractionState":  "manual",
-                                      "localizations":  {
-                                                            "en":  {
-                                                                       "stringUnit":  {
-                                                                                          "state":  "translated",
-                                                                                          "value":  "Days Left"
-                                                                                      }
-                                                                   }
-                                                        }
-                                  },
-                    "day since":  {
-                                      "extractionState":  "manual",
-                                      "localizations":  {
-                                                            "en":  {
-                                                                       "stringUnit":  {
-                                                                                          "state":  "translated",
-                                                                                          "value":  "day since"
-                                                                                      }
-                                                                   }
-                                                        }
-                                  },
-                    "days since":  {
-                                       "extractionState":  "manual",
-                                       "localizations":  {
-                                                             "en":  {
-                                                                        "stringUnit":  {
-                                                                                           "state":  "translated",
-                                                                                           "value":  "days since"
-                                                                                       }
-                                                                    }
-                                                         }
-                                   },
-                    "day together":  {
-                                         "extractionState":  "manual",
-                                         "localizations":  {
-                                                               "en":  {
-                                                                          "stringUnit":  {
-                                                                                             "state":  "translated",
-                                                                                             "value":  "day together"
-                                                                                         }
-                                                                      }
-                                                           }
-                                     },
-                    "days together":  {
-                                          "extractionState":  "manual",
-                                          "localizations":  {
-                                                                "en":  {
-                                                                           "stringUnit":  {
-                                                                                              "state":  "translated",
-                                                                                              "value":  "days together"
-                                                                                          }
-                                                                       }
-                                                            }
-                                      },
-                    "DaysLeft Pro":  {
-                                         "extractionState":  "manual",
-                                         "localizations":  {
-                                                               "en":  {
-                                                                          "stringUnit":  {
-                                                                                             "state":  "translated",
-                                                                                             "value":  "DaysLeft Pro"
-                                                                                         }
-                                                                      }
-                                                           }
-                                     },
-                    "Delete":  {
-                                   "extractionState":  "manual",
-                                   "localizations":  {
-                                                         "en":  {
-                                                                    "stringUnit":  {
-                                                                                       "state":  "translated",
-                                                                                       "value":  "Delete"
-                                                                                   }
-                                                                }
-                                                     }
-                               },
-                    "Delete this event?":  {
-                                               "extractionState":  "manual",
-                                               "localizations":  {
-                                                                     "en":  {
-                                                                                "stringUnit":  {
-                                                                                                   "state":  "translated",
-                                                                                                   "value":  "Delete this event?"
-                                                                                               }
-                                                                            }
-                                                                 }
-                                           },
-                    "Edit":  {
-                                 "extractionState":  "manual",
-                                 "localizations":  {
-                                                       "en":  {
-                                                                  "stringUnit":  {
-                                                                                     "state":  "translated",
-                                                                                     "value":  "Edit"
-                                                                                 }
-                                                              }
-                                                   }
-                             },
-                    "Edit event":  {
-                                       "extractionState":  "manual",
-                                       "localizations":  {
-                                                             "en":  {
-                                                                        "stringUnit":  {
-                                                                                           "state":  "translated",
-                                                                                           "value":  "Edit event"
-                                                                                       }
-                                                                    }
-                                                         }
-                                   },
-                    "Emoji":  {
-                                  "extractionState":  "manual",
-                                  "localizations":  {
-                                                        "en":  {
-                                                                   "stringUnit":  {
-                                                                                      "state":  "translated",
-                                                                                      "value":  "Emoji"
-                                                                                  }
-                                                               }
-                                                    }
-                              },
-                    "Enable Reminders":  {
-                                             "extractionState":  "manual",
-                                             "localizations":  {
-                                                                   "en":  {
-                                                                              "stringUnit":  {
-                                                                                                 "state":  "translated",
-                                                                                                 "value":  "Enable Reminders"
-                                                                                             }
-                                                                          }
-                                                               }
-                                         },
-                    "Event":  {
-                                  "extractionState":  "manual",
-                                  "localizations":  {
-                                                        "en":  {
-                                                                   "stringUnit":  {
-                                                                                      "state":  "translated",
-                                                                                      "value":  "Event"
-                                                                                  }
-                                                               }
-                                                    }
-                              },
-                    "Every month":  {
-                                        "extractionState":  "manual",
-                                        "localizations":  {
-                                                              "en":  {
-                                                                         "stringUnit":  {
-                                                                                            "state":  "translated",
-                                                                                            "value":  "Every month"
-                                                                                        }
-                                                                     }
-                                                          }
-                                    },
-                    "Every year":  {
-                                       "extractionState":  "manual",
-                                       "localizations":  {
-                                                             "en":  {
-                                                                        "stringUnit":  {
-                                                                                           "state":  "translated",
-                                                                                           "value":  "Every year"
-                                                                                       }
-                                                                    }
-                                                         }
-                                   },
-                    "Family":  {
-                                   "extractionState":  "manual",
-                                   "localizations":  {
-                                                         "en":  {
-                                                                    "stringUnit":  {
-                                                                                       "state":  "translated",
-                                                                                       "value":  "Family"
-                                                                                   }
-                                                                }
-                                                     }
-                               },
-                    "free trial":  {
-                                       "extractionState":  "manual",
-                                       "localizations":  {
-                                                             "en":  {
-                                                                        "stringUnit":  {
-                                                                                           "state":  "translated",
-                                                                                           "value":  "free trial"
-                                                                                       }
-                                                                    }
-                                                         }
-                                   },
-                    "Holiday":  {
-                                    "extractionState":  "manual",
-                                    "localizations":  {
-                                                          "en":  {
-                                                                     "stringUnit":  {
-                                                                                        "state":  "translated",
-                                                                                        "value":  "Holiday"
-                                                                                    }
-                                                                 }
-                                                      }
-                                },
-                    "hour":  {
-                                 "extractionState":  "manual",
-                                 "localizations":  {
-                                                       "en":  {
-                                                                  "stringUnit":  {
-                                                                                     "state":  "translated",
-                                                                                     "value":  "hour"
-                                                                                 }
-                                                              }
-                                                   }
-                             },
-                    "Hours":  {
-                                  "extractionState":  "manual",
-                                  "localizations":  {
-                                                        "en":  {
-                                                                   "stringUnit":  {
-                                                                                      "state":  "translated",
-                                                                                      "value":  "Hours"
-                                                                                  }
-                                                               }
-                                                    }
-                              },
-                    "hour ago":  {
-                                     "extractionState":  "manual",
-                                     "localizations":  {
-                                                           "en":  {
-                                                                      "stringUnit":  {
-                                                                                         "state":  "translated",
-                                                                                         "value":  "hour ago"
-                                                                                     }
-                                                                  }
-                                                       }
-                                 },
-                    "hours ago":  {
-                                      "extractionState":  "manual",
-                                      "localizations":  {
-                                                            "en":  {
-                                                                       "stringUnit":  {
-                                                                                          "state":  "translated",
-                                                                                          "value":  "hours ago"
-                                                                                      }
-                                                                   }
-                                                        }
-                                  },
-                    "hour left":  {
-                                      "extractionState":  "manual",
-                                      "localizations":  {
-                                                            "en":  {
-                                                                       "stringUnit":  {
-                                                                                          "state":  "translated",
-                                                                                          "value":  "hour left"
-                                                                                      }
-                                                                   }
-                                                        }
-                                  },
-                    "hours left":  {
-                                       "extractionState":  "manual",
-                                       "localizations":  {
-                                                             "en":  {
-                                                                        "stringUnit":  {
-                                                                                           "state":  "translated",
-                                                                                           "value":  "hours left"
-                                                                                       }
-                                                                    }
-                                                         }
-                                   },
-                    "hour since":  {
-                                       "extractionState":  "manual",
-                                       "localizations":  {
-                                                             "en":  {
-                                                                        "stringUnit":  {
-                                                                                           "state":  "translated",
-                                                                                           "value":  "hour since"
-                                                                                       }
-                                                                    }
-                                                         }
-                                   },
-                    "hours since":  {
-                                        "extractionState":  "manual",
-                                        "localizations":  {
-                                                              "en":  {
-                                                                         "stringUnit":  {
-                                                                                            "state":  "translated",
-                                                                                            "value":  "hours since"
-                                                                                        }
-                                                                     }
-                                                          }
-                                    },
-                    "hour together":  {
-                                          "extractionState":  "manual",
-                                          "localizations":  {
-                                                                "en":  {
-                                                                           "stringUnit":  {
-                                                                                              "state":  "translated",
-                                                                                              "value":  "hour together"
-                                                                                          }
-                                                                       }
-                                                            }
-                                      },
-                    "hours together":  {
-                                           "extractionState":  "manual",
-                                           "localizations":  {
-                                                                 "en":  {
-                                                                            "stringUnit":  {
-                                                                                               "state":  "translated",
-                                                                                               "value":  "hours together"
-                                                                                           }
-                                                                        }
-                                                             }
-                                       },
-                    "iCloud Sync":  {
-                                        "extractionState":  "manual",
-                                        "localizations":  {
-                                                              "en":  {
-                                                                         "stringUnit":  {
-                                                                                            "state":  "translated",
-                                                                                            "value":  "iCloud Sync"
-                                                                                        }
-                                                                     }
-                                                          }
-                                    },
-                    "Include time":  {
-                                         "extractionState":  "manual",
-                                         "localizations":  {
-                                                               "en":  {
-                                                                          "stringUnit":  {
-                                                                                             "state":  "translated",
-                                                                                             "value":  "Include time"
-                                                                                         }
-                                                                      }
-                                                           }
-                                     },
-                    "In":  {
-                               "extractionState":  "manual",
-                               "localizations":  {
-                                                     "en":  {
-                                                                "stringUnit":  {
-                                                                                   "state":  "translated",
-                                                                                   "value":  "In"
-                                                                               }
-                                                            }
-                                                 }
-                           },
-                    "Love":  {
-                                 "extractionState":  "manual",
-                                 "localizations":  {
-                                                       "en":  {
-                                                                  "stringUnit":  {
-                                                                                     "state":  "translated",
-                                                                                     "value":  "Love"
-                                                                                 }
-                                                              }
-                                                   }
-                             },
-                    "Manage in Settings":  {
-                                               "extractionState":  "manual",
-                                               "localizations":  {
-                                                                     "en":  {
-                                                                                "stringUnit":  {
-                                                                                                   "state":  "translated",
-                                                                                                   "value":  "Manage in Settings"
-                                                                                               }
-                                                                            }
-                                                                 }
-                                           },
-                    "Manage Subscription":  {
-                                                "extractionState":  "manual",
-                                                "localizations":  {
-                                                                      "en":  {
-                                                                                 "stringUnit":  {
-                                                                                                    "state":  "translated",
-                                                                                                    "value":  "Manage Subscription"
-                                                                                                }
-                                                                             }
-                                                                  }
-                                            },
-                    "Minimal Dark":  {
-                                         "extractionState":  "manual",
-                                         "localizations":  {
-                                                               "en":  {
-                                                                          "stringUnit":  {
-                                                                                             "state":  "translated",
-                                                                                             "value":  "Minimal Dark"
-                                                                                         }
-                                                                      }
-                                                           }
-                                     },
-                    "Minimal Light":  {
-                                          "extractionState":  "manual",
-                                          "localizations":  {
-                                                                "en":  {
-                                                                           "stringUnit":  {
-                                                                                              "state":  "translated",
-                                                                                              "value":  "Minimal Light"
-                                                                                          }
-                                                                       }
-                                                            }
-                                      },
-                    "minute":  {
-                                   "extractionState":  "manual",
-                                   "localizations":  {
-                                                         "en":  {
-                                                                    "stringUnit":  {
-                                                                                       "state":  "translated",
-                                                                                       "value":  "minute"
-                                                                                   }
-                                                                }
-                                                     }
-                               },
-                    "Minutes":  {
-                                    "extractionState":  "manual",
-                                    "localizations":  {
-                                                          "en":  {
-                                                                     "stringUnit":  {
-                                                                                        "state":  "translated",
-                                                                                        "value":  "Minutes"
-                                                                                    }
-                                                                 }
-                                                      }
-                                },
-                    "minute ago":  {
-                                       "extractionState":  "manual",
-                                       "localizations":  {
-                                                             "en":  {
-                                                                        "stringUnit":  {
-                                                                                           "state":  "translated",
-                                                                                           "value":  "minute ago"
-                                                                                       }
-                                                                    }
-                                                         }
-                                   },
-                    "minutes ago":  {
-                                        "extractionState":  "manual",
-                                        "localizations":  {
-                                                              "en":  {
-                                                                         "stringUnit":  {
-                                                                                            "state":  "translated",
-                                                                                            "value":  "minutes ago"
-                                                                                        }
-                                                                     }
-                                                          }
-                                    },
-                    "minute left":  {
-                                        "extractionState":  "manual",
-                                        "localizations":  {
-                                                              "en":  {
-                                                                         "stringUnit":  {
-                                                                                            "state":  "translated",
-                                                                                            "value":  "minute left"
-                                                                                        }
-                                                                     }
-                                                          }
-                                    },
-                    "minutes left":  {
-                                         "extractionState":  "manual",
-                                         "localizations":  {
-                                                               "en":  {
-                                                                          "stringUnit":  {
-                                                                                             "state":  "translated",
-                                                                                             "value":  "minutes left"
-                                                                                         }
-                                                                      }
-                                                           }
-                                     },
-                    "minute since":  {
-                                         "extractionState":  "manual",
-                                         "localizations":  {
-                                                               "en":  {
-                                                                          "stringUnit":  {
-                                                                                             "state":  "translated",
-                                                                                             "value":  "minute since"
-                                                                                         }
-                                                                      }
-                                                           }
-                                     },
-                    "minutes since":  {
-                                          "extractionState":  "manual",
-                                          "localizations":  {
-                                                                "en":  {
-                                                                           "stringUnit":  {
-                                                                                              "state":  "translated",
-                                                                                              "value":  "minutes since"
-                                                                                          }
-                                                                       }
-                                                            }
-                                      },
-                    "minute together":  {
-                                            "extractionState":  "manual",
-                                            "localizations":  {
-                                                                  "en":  {
-                                                                             "stringUnit":  {
-                                                                                                "state":  "translated",
-                                                                                                "value":  "minute together"
-                                                                                            }
-                                                                         }
-                                                              }
-                                        },
-                    "minutes together":  {
-                                             "extractionState":  "manual",
-                                             "localizations":  {
-                                                                   "en":  {
-                                                                              "stringUnit":  {
-                                                                                                 "state":  "translated",
-                                                                                                 "value":  "minutes together"
-                                                                                             }
-                                                                          }
-                                                               }
-                                         },
-                    "Mode":  {
-                                 "extractionState":  "manual",
-                                 "localizations":  {
-                                                       "en":  {
-                                                                  "stringUnit":  {
-                                                                                     "state":  "translated",
-                                                                                     "value":  "Mode"
-                                                                                 }
-                                                              }
-                                                   }
-                             },
-                    "month":  {
-                                  "extractionState":  "manual",
-                                  "localizations":  {
-                                                        "en":  {
-                                                                   "stringUnit":  {
-                                                                                      "state":  "translated",
-                                                                                      "value":  "month"
-                                                                                  }
-                                                               }
-                                                    }
-                              },
-                    "Months":  {
-                                   "extractionState":  "manual",
-                                   "localizations":  {
-                                                         "en":  {
-                                                                    "stringUnit":  {
-                                                                                       "state":  "translated",
-                                                                                       "value":  "Months"
-                                                                                   }
-                                                                }
-                                                     }
-                               },
-                    "Monthly":  {
-                                    "extractionState":  "manual",
-                                    "localizations":  {
-                                                          "en":  {
-                                                                     "stringUnit":  {
-                                                                                        "state":  "translated",
-                                                                                        "value":  "Monthly"
-                                                                                    }
-                                                                 }
-                                                      }
-                                },
-                    "Name":  {
-                                 "extractionState":  "manual",
-                                 "localizations":  {
-                                                       "en":  {
-                                                                  "stringUnit":  {
-                                                                                     "state":  "translated",
-                                                                                     "value":  "Name"
-                                                                                 }
-                                                              }
-                                                   }
-                             },
-                    "Name is required":  {
-                                             "extractionState":  "manual",
-                                             "localizations":  {
-                                                                   "en":  {
-                                                                              "stringUnit":  {
-                                                                                                 "state":  "translated",
-                                                                                                 "value":  "Name is required"
-                                                                                             }
-                                                                          }
-                                                               }
-                                         },
-                    "Neon":  {
-                                 "extractionState":  "manual",
-                                 "localizations":  {
-                                                       "en":  {
-                                                                  "stringUnit":  {
-                                                                                     "state":  "translated",
-                                                                                     "value":  "Neon"
-                                                                                 }
-                                                              }
-                                                   }
-                             },
-                    "Never":  {
-                                  "extractionState":  "manual",
-                                  "localizations":  {
-                                                        "en":  {
-                                                                   "stringUnit":  {
-                                                                                      "state":  "translated",
-                                                                                      "value":  "Never"
-                                                                                  }
-                                                               }
-                                                    }
-                              },
-                    "New event":  {
-                                      "extractionState":  "manual",
-                                      "localizations":  {
-                                                            "en":  {
-                                                                       "stringUnit":  {
-                                                                                          "state":  "translated",
-                                                                                          "value":  "New event"
-                                                                                      }
-                                                                   }
-                                                        }
-                                  },
-                    "No events yet":  {
-                                          "extractionState":  "manual",
-                                          "localizations":  {
-                                                                "en":  {
-                                                                           "stringUnit":  {
-                                                                                              "state":  "translated",
-                                                                                              "value":  "No events yet"
-                                                                                          }
-                                                                       }
-                                                            }
-                                      },
-                    "Not now":  {
-                                    "extractionState":  "manual",
-                                    "localizations":  {
-                                                          "en":  {
-                                                                     "stringUnit":  {
-                                                                                        "state":  "translated",
-                                                                                        "value":  "Not now"
-                                                                                    }
-                                                                 }
-                                                      }
-                                },
-                    "Nothing here yet":  {
-                                             "extractionState":  "manual",
-                                             "localizations":  {
-                                                                   "en":  {
-                                                                              "stringUnit":  {
-                                                                                                 "state":  "translated",
-                                                                                                 "value":  "Nothing here yet"
-                                                                                             }
-                                                                          }
-                                                               }
-                                         },
-                    "On the day":  {
-                                       "extractionState":  "manual",
-                                       "localizations":  {
-                                                             "en":  {
-                                                                        "stringUnit":  {
-                                                                                           "state":  "translated",
-                                                                                           "value":  "On the day"
-                                                                                       }
-                                                                    }
-                                                         }
-                                   },
-                    "One-time purchase":  {
-                                              "extractionState":  "manual",
-                                              "localizations":  {
-                                                                    "en":  {
-                                                                               "stringUnit":  {
-                                                                                                  "state":  "translated",
-                                                                                                  "value":  "One-time purchase"
-                                                                                              }
-                                                                           }
-                                                                }
-                                          },
-                    "Open DaysLeft to add one.":  {
-                                                      "extractionState":  "manual",
-                                                      "localizations":  {
-                                                                            "en":  {
-                                                                                       "stringUnit":  {
-                                                                                                          "state":  "translated",
-                                                                                                          "value":  "Open DaysLeft to add one."
-                                                                                                      }
-                                                                                   }
-                                                                        }
-                                                  },
-                    "Other":  {
-                                  "extractionState":  "manual",
-                                  "localizations":  {
-                                                        "en":  {
-                                                                   "stringUnit":  {
-                                                                                      "state":  "translated",
-                                                                                      "value":  "Other"
-                                                                                  }
-                                                               }
-                                                    }
-                              },
-                    "Payment is charged to your Apple ID account. A subscription renews automatically unless you cancel at least 24 hours before the end of the current period. You can manage and cancel subscriptions in Settings.":  {
-                                                                                                                                                                                                                                            "extractionState":  "manual",
-                                                                                                                                                                                                                                            "localizations":  {
-                                                                                                                                                                                                                                                                  "en":  {
-                                                                                                                                                                                                                                                                             "stringUnit":  {
-                                                                                                                                                                                                                                                                                                "state":  "translated",
-                                                                                                                                                                                                                                                                                                "value":  "Payment is charged to your Apple ID account. A subscription renews automatically unless you cancel at least 24 hours before the end of the current period. You can manage and cancel subscriptions in Settings."
-                                                                                                                                                                                                                                                                                            }
-                                                                                                                                                                                                                                                                         }
-                                                                                                                                                                                                                                                              }
-                                                                                                                                                                                                                                        },
-                    "per month":  {
-                                      "extractionState":  "manual",
-                                      "localizations":  {
-                                                            "en":  {
-                                                                       "stringUnit":  {
-                                                                                          "state":  "translated",
-                                                                                          "value":  "per month"
-                                                                                      }
-                                                                   }
-                                                        }
-                                  },
-                    "per year":  {
-                                     "extractionState":  "manual",
-                                     "localizations":  {
-                                                           "en":  {
-                                                                      "stringUnit":  {
-                                                                                         "state":  "translated",
-                                                                                         "value":  "per year"
-                                                                                     }
-                                                                  }
-                                                       }
-                                 },
-                    "Personal":  {
-                                     "extractionState":  "manual",
-                                     "localizations":  {
-                                                           "en":  {
-                                                                      "stringUnit":  {
-                                                                                         "state":  "translated",
-                                                                                         "value":  "Personal"
-                                                                                     }
-                                                                  }
-                                                       }
-                                 },
-                    "Photo":  {
-                                  "extractionState":  "manual",
-                                  "localizations":  {
-                                                        "en":  {
-                                                                   "stringUnit":  {
-                                                                                      "state":  "translated",
-                                                                                      "value":  "Photo"
-                                                                                  }
-                                                               }
-                                                    }
-                              },
-                    "Pin":  {
-                                "extractionState":  "manual",
-                                "localizations":  {
-                                                      "en":  {
-                                                                 "stringUnit":  {
-                                                                                    "state":  "translated",
-                                                                                    "value":  "Pin"
-                                                                                }
-                                                             }
-                                                  }
-                            },
-                    "Pinned":  {
-                                   "extractionState":  "manual",
-                                   "localizations":  {
-                                                         "en":  {
-                                                                    "stringUnit":  {
-                                                                                       "state":  "translated",
-                                                                                       "value":  "Pinned"
-                                                                                   }
-                                                                }
-                                                     }
-                               },
-                    "Pinned to top":  {
-                                          "extractionState":  "manual",
-                                          "localizations":  {
-                                                                "en":  {
-                                                                           "stringUnit":  {
-                                                                                              "state":  "translated",
-                                                                                              "value":  "Pinned to top"
-                                                                                          }
-                                                                       }
-                                                            }
-                                      },
-                    "Plans could not be loaded.":  {
-                                                       "extractionState":  "manual",
-                                                       "localizations":  {
-                                                                             "en":  {
-                                                                                        "stringUnit":  {
-                                                                                                           "state":  "translated",
-                                                                                                           "value":  "Plans could not be loaded."
-                                                                                                       }
-                                                                                    }
-                                                                         }
-                                                   },
-                    "Polaroid":  {
-                                     "extractionState":  "manual",
-                                     "localizations":  {
-                                                           "en":  {
-                                                                      "stringUnit":  {
-                                                                                         "state":  "translated",
-                                                                                         "value":  "Polaroid"
-                                                                                     }
-                                                                  }
-                                                       }
-                                 },
-                    "Poster":  {
-                                   "extractionState":  "manual",
-                                   "localizations":  {
-                                                         "en":  {
-                                                                    "stringUnit":  {
-                                                                                       "state":  "translated",
-                                                                                       "value":  "Poster"
-                                                                                   }
-                                                                }
-                                                     }
-                               },
-                    "Privacy":  {
-                                    "extractionState":  "manual",
-                                    "localizations":  {
-                                                          "en":  {
-                                                                     "stringUnit":  {
-                                                                                        "state":  "translated",
-                                                                                        "value":  "Privacy"
-                                                                                    }
-                                                                 }
-                                                      }
-                                },
-                    "Pro theme, locked":  {
-                                              "extractionState":  "manual",
-                                              "localizations":  {
-                                                                    "en":  {
-                                                                               "stringUnit":  {
-                                                                                                  "state":  "translated",
-                                                                                                  "value":  "Pro theme, locked"
-                                                                                              }
-                                                                           }
-                                                                }
-                                          },
-                    "Progress":  {
-                                     "extractionState":  "manual",
-                                     "localizations":  {
-                                                           "en":  {
-                                                                      "stringUnit":  {
-                                                                                         "state":  "translated",
-                                                                                         "value":  "Progress"
-                                                                                     }
-                                                                  }
-                                                       }
-                                 },
-                    "remaining":  {
-                                      "extractionState":  "manual",
-                                      "localizations":  {
-                                                            "en":  {
-                                                                       "stringUnit":  {
-                                                                                          "state":  "translated",
-                                                                                          "value":  "remaining"
-                                                                                      }
-                                                                   }
-                                                        }
-                                  },
-                    "Reminders":  {
-                                      "extractionState":  "manual",
-                                      "localizations":  {
-                                                            "en":  {
-                                                                       "stringUnit":  {
-                                                                                          "state":  "translated",
-                                                                                          "value":  "Reminders"
-                                                                                      }
-                                                                   }
-                                                        }
-                                  },
-                    "Remove photo":  {
-                                         "extractionState":  "manual",
-                                         "localizations":  {
-                                                               "en":  {
-                                                                          "stringUnit":  {
-                                                                                             "state":  "translated",
-                                                                                             "value":  "Remove photo"
-                                                                                         }
-                                                                      }
-                                                           }
-                                     },
-                    "Repeat":  {
-                                   "extractionState":  "manual",
-                                   "localizations":  {
-                                                         "en":  {
-                                                                    "stringUnit":  {
-                                                                                       "state":  "translated",
-                                                                                       "value":  "Repeat"
-                                                                                   }
-                                                                }
-                                                     }
-                               },
-                    "Restore Purchases":  {
-                                              "extractionState":  "manual",
-                                              "localizations":  {
-                                                                    "en":  {
-                                                                               "stringUnit":  {
-                                                                                                  "state":  "translated",
-                                                                                                  "value":  "Restore Purchases"
-                                                                                              }
-                                                                           }
-                                                                }
-                                          },
-                    "Save":  {
-                                 "extractionState":  "manual",
-                                 "localizations":  {
-                                                       "en":  {
-                                                                  "stringUnit":  {
-                                                                                     "state":  "translated",
-                                                                                     "value":  "Save"
-                                                                                 }
-                                                              }
-                                                   }
-                             },
-                    "School":  {
-                                   "extractionState":  "manual",
-                                   "localizations":  {
-                                                         "en":  {
-                                                                    "stringUnit":  {
-                                                                                       "state":  "translated",
-                                                                                       "value":  "School"
-                                                                                   }
-                                                                }
-                                                     }
-                               },
-                    "Settings":  {
-                                     "extractionState":  "manual",
-                                     "localizations":  {
-                                                           "en":  {
-                                                                      "stringUnit":  {
-                                                                                         "state":  "translated",
-                                                                                         "value":  "Settings"
-                                                                                     }
-                                                                  }
-                                                       }
-                                 },
-                    "Share":  {
-                                  "extractionState":  "manual",
-                                  "localizations":  {
-                                                        "en":  {
-                                                                   "stringUnit":  {
-                                                                                      "state":  "translated",
-                                                                                      "value":  "Share"
-                                                                                  }
-                                                               }
-                                                    }
-                              },
-                    "Share as square":  {
-                                            "extractionState":  "manual",
-                                            "localizations":  {
-                                                                  "en":  {
-                                                                             "stringUnit":  {
-                                                                                                "state":  "translated",
-                                                                                                "value":  "Share as square"
-                                                                                            }
-                                                                         }
-                                                              }
-                                        },
-                    "Share as story":  {
-                                           "extractionState":  "manual",
-                                           "localizations":  {
-                                                                 "en":  {
-                                                                            "stringUnit":  {
-                                                                                               "state":  "translated",
-                                                                                               "value":  "Share as story"
-                                                                                           }
-                                                                        }
-                                                             }
-                                       },
-                    "Sunset":  {
-                                   "extractionState":  "manual",
-                                   "localizations":  {
-                                                         "en":  {
-                                                                    "stringUnit":  {
-                                                                                       "state":  "translated",
-                                                                                       "value":  "Sunset"
-                                                                                   }
-                                                                }
-                                                     }
-                               },
-                    "Terms":  {
-                                  "extractionState":  "manual",
-                                  "localizations":  {
-                                                        "en":  {
-                                                                   "stringUnit":  {
-                                                                                      "state":  "translated",
-                                                                                      "value":  "Terms"
-                                                                                  }
-                                                               }
-                                                    }
-                              },
-                    "That plan is unavailable.":  {
-                                                      "extractionState":  "manual",
-                                                      "localizations":  {
-                                                                            "en":  {
-                                                                                       "stringUnit":  {
-                                                                                                          "state":  "translated",
-                                                                                                          "value":  "That plan is unavailable."
-                                                                                                      }
-                                                                                   }
-                                                                        }
-                                                  },
-                    "The days that matter":  {
-                                                 "extractionState":  "manual",
-                                                 "localizations":  {
-                                                                       "en":  {
-                                                                                  "stringUnit":  {
-                                                                                                     "state":  "translated",
-                                                                                                     "value":  "The days that matter"
-                                                                                                 }
-                                                                              }
-                                                                   }
-                                             },
-                    "This event is no longer here.":  {
-                                                          "extractionState":  "manual",
-                                                          "localizations":  {
-                                                                                "en":  {
-                                                                                           "stringUnit":  {
-                                                                                                              "state":  "translated",
-                                                                                                              "value":  "This event is no longer here."
-                                                                                                          }
-                                                                                       }
-                                                                            }
-                                                      },
-                    "This removes the event, its widget, and its reminders.":  {
-                                                                                   "extractionState":  "manual",
-                                                                                   "localizations":  {
-                                                                                                         "en":  {
-                                                                                                                    "stringUnit":  {
-                                                                                                                                       "state":  "translated",
-                                                                                                                                       "value":  "This removes the event, its widget, and its reminders."
-                                                                                                                                   }
-                                                                                                                }
-                                                                                                     }
-                                                                               },
-                    "Time to focus":  {
-                                          "extractionState":  "manual",
-                                          "localizations":  {
-                                                                "en":  {
-                                                                           "stringUnit":  {
-                                                                                              "state":  "translated",
-                                                                                              "value":  "Time to focus"
-                                                                                          }
-                                                                       }
-                                                            }
-                                      },
-                    "Time to head out":  {
-                                             "extractionState":  "manual",
-                                             "localizations":  {
-                                                                   "en":  {
-                                                                              "stringUnit":  {
-                                                                                                 "state":  "translated",
-                                                                                                 "value":  "Time to head out"
-                                                                                             }
-                                                                          }
-                                                               }
-                                         },
-                    "Today":  {
-                                  "extractionState":  "manual",
-                                  "localizations":  {
-                                                        "en":  {
-                                                                   "stringUnit":  {
-                                                                                      "state":  "translated",
-                                                                                      "value":  "Today"
-                                                                                  }
-                                                               }
-                                                    }
-                              },
-                    "Tomorrow":  {
-                                     "extractionState":  "manual",
-                                     "localizations":  {
-                                                           "en":  {
-                                                                      "stringUnit":  {
-                                                                                         "state":  "translated",
-                                                                                         "value":  "Tomorrow"
-                                                                                     }
-                                                                  }
-                                                       }
-                                 },
-                    "Travel":  {
-                                   "extractionState":  "manual",
-                                   "localizations":  {
-                                                         "en":  {
-                                                                    "stringUnit":  {
-                                                                                       "state":  "translated",
-                                                                                       "value":  "Travel"
-                                                                                   }
-                                                                }
-                                                     }
-                               },
-                    "Try again":  {
-                                      "extractionState":  "manual",
-                                      "localizations":  {
-                                                            "en":  {
-                                                                       "stringUnit":  {
-                                                                                          "state":  "translated",
-                                                                                          "value":  "Try again"
-                                                                                      }
-                                                                   }
-                                                        }
-                                  },
-                    "Unlimited events, every theme, the large widget, and iCloud sync.":  {
-                                                                                              "extractionState":  "manual",
-                                                                                              "localizations":  {
-                                                                                                                    "en":  {
-                                                                                                                               "stringUnit":  {
-                                                                                                                                                  "state":  "translated",
-                                                                                                                                                  "value":  "Unlimited events, every theme, the large widget, and iCloud sync."
-                                                                                                                                              }
-                                                                                                                           }
-                                                                                                                }
-                                                                                          },
-                    "Unpin":  {
-                                  "extractionState":  "manual",
-                                  "localizations":  {
-                                                        "en":  {
-                                                                   "stringUnit":  {
-                                                                                      "state":  "translated",
-                                                                                      "value":  "Unpin"
-                                                                                  }
-                                                               }
-                                                    }
-                              },
-                    "Upgrade to Pro":  {
-                                           "extractionState":  "manual",
-                                           "localizations":  {
-                                                                 "en":  {
-                                                                            "stringUnit":  {
-                                                                                               "state":  "translated",
-                                                                                               "value":  "Upgrade to Pro"
-                                                                                           }
-                                                                        }
-                                                             }
-                                       },
-                    "Version":  {
-                                    "extractionState":  "manual",
-                                    "localizations":  {
-                                                          "en":  {
-                                                                     "stringUnit":  {
-                                                                                        "state":  "translated",
-                                                                                        "value":  "Version"
-                                                                                    }
-                                                                 }
-                                                      }
-                                },
-                    "week":  {
-                                 "extractionState":  "manual",
-                                 "localizations":  {
-                                                       "en":  {
-                                                                  "stringUnit":  {
-                                                                                     "state":  "translated",
-                                                                                     "value":  "week"
-                                                                                 }
-                                                              }
-                                                   }
-                             },
-                    "Weeks":  {
-                                  "extractionState":  "manual",
-                                  "localizations":  {
-                                                        "en":  {
-                                                                   "stringUnit":  {
-                                                                                      "state":  "translated",
-                                                                                      "value":  "Weeks"
-                                                                                  }
-                                                               }
-                                                    }
-                              },
-                    "Yearly":  {
-                                   "extractionState":  "manual",
-                                   "localizations":  {
-                                                         "en":  {
-                                                                    "stringUnit":  {
-                                                                                       "state":  "translated",
-                                                                                       "value":  "Yearly"
-                                                                                   }
-                                                                }
-                                                     }
-                               },
-                    "Years":  {
-                                  "extractionState":  "manual",
-                                  "localizations":  {
-                                                        "en":  {
-                                                                   "stringUnit":  {
-                                                                                      "state":  "translated",
-                                                                                      "value":  "Years"
-                                                                                  }
-                                                               }
-                                                    }
-                              },
-                    "Close":  {
-                                  "extractionState":  "manual",
-                                  "localizations":  {
-                                                        "en":  {
-                                                                   "stringUnit":  {
-                                                                                      "state":  "translated",
-                                                                                      "value":  "Close"
-                                                                                  }
-                                                               }
-                                                    }
-                              },
-                    "1 day before":  {
-                                         "extractionState":  "manual",
-                                         "localizations":  {
-                                                               "en":  {
-                                                                          "stringUnit":  {
-                                                                                             "state":  "translated",
-                                                                                             "value":  "1 day before"
-                                                                                         }
-                                                                      }
-                                                           }
-                                     },
-                    "1 week before":  {
-                                          "extractionState":  "manual",
-                                          "localizations":  {
-                                                                "en":  {
-                                                                           "stringUnit":  {
-                                                                                              "state":  "translated",
-                                                                                              "value":  "1 week before"
-                                                                                          }
-                                                                       }
-                                                            }
-                                      },
-                    "30 days before":  {
-                                           "extractionState":  "manual",
-                                           "localizations":  {
-                                                                 "en":  {
-                                                                            "stringUnit":  {
-                                                                                               "state":  "translated",
-                                                                                               "value":  "30 days before"
-                                                                                           }
-                                                                        }
-                                                             }
-                                       },
-                    "On your Home Screen and Lock Screen":  {
-                                                                "extractionState":  "manual",
-                                                                "localizations":  {
-                                                                                      "en":  {
-                                                                                                 "stringUnit":  {
-                                                                                                                    "state":  "translated",
-                                                                                                                    "value":  "On your Home Screen and Lock Screen"
-                                                                                                                }
-                                                                                             }
-                                                                                  }
-                                                            },
-                    "Touch and hold the screen, tap the add button, then choose DaysLeft.":  {
-                                                                                                 "extractionState":  "manual",
-                                                                                                 "localizations":  {
-                                                                                                                       "en":  {
-                                                                                                                                  "stringUnit":  {
-                                                                                                                                                     "state":  "translated",
-                                                                                                                                                     "value":  "Touch and hold the screen, tap the add button, then choose DaysLeft."
-                                                                                                                                                 }
-                                                                                                                              }
-                                                                                                                   }
-                                                                                             },
-                    "We\u0027ll only remind you about events you add. You choose how early.":  {
-                                                                                                   "extractionState":  "manual",
-                                                                                                   "localizations":  {
-                                                                                                                         "en":  {
-                                                                                                                                    "stringUnit":  {
-                                                                                                                                                       "state":  "translated",
-                                                                                                                                                       "value":  "We\u0027ll only remind you about events you add. You choose how early."
-                                                                                                                                                   }
-                                                                                                                                }
-                                                                                                                     }
-                                                                                               },
-                    "Add the day you\u0027re counting down to, or the day you started counting.":  {
-                                                                                                       "extractionState":  "manual",
-                                                                                                       "localizations":  {
-                                                                                                                             "en":  {
-                                                                                                                                        "stringUnit":  {
-                                                                                                                                                           "state":  "translated",
-                                                                                                                                                           "value":  "Add the day you\u0027re counting down to, or the day you started counting."
-                                                                                                                                                       }
-                                                                                                                                    }
-                                                                                                                         }
-                                                                                                   },
-                    "Sync this device\u0027s events through your private iCloud. DaysLeft cannot read them.":  {
-                                                                                                                   "extractionState":  "manual",
-                                                                                                                   "localizations":  {
-                                                                                                                                         "en":  {
-                                                                                                                                                    "stringUnit":  {
-                                                                                                                                                                       "state":  "translated",
-                                                                                                                                                                       "value":  "Sync this device\u0027s events through your private iCloud. DaysLeft cannot read them."
-                                                                                                                                                                   }
-                                                                                                                                                }
-                                                                                                                                     }
-                                                                                                               },
-                    "Restart DaysLeft to apply sync.":  {
-                                                            "extractionState":  "manual",
-                                                            "localizations":  {
-                                                                                  "en":  {
-                                                                                             "stringUnit":  {
-                                                                                                                "state":  "translated",
-                                                                                                                "value":  "Restart DaysLeft to apply sync."
-                                                                                                            }
-                                                                                         }
-                                                                              }
-                                                        },
-                    "DaysLeft Pro is active":  {
-                                                   "extractionState":  "manual",
-                                                   "localizations":  {
-                                                                         "en":  {
-                                                                                    "stringUnit":  {
-                                                                                                       "state":  "translated",
-                                                                                                       "value":  "DaysLeft Pro is active"
-                                                                                                   }
-                                                                                }
-                                                                     }
-                                               },
-                    "Reminders are on":  {
-                                             "extractionState":  "manual",
-                                             "localizations":  {
-                                                                   "en":  {
-                                                                              "stringUnit":  {
-                                                                                                 "state":  "translated",
-                                                                                                 "value":  "Reminders are on"
-                                                                                             }
-                                                                          }
-                                                               }
-                                         },
-                    "Simulate Pro":  {
-                                         "extractionState":  "manual",
-                                         "localizations":  {
-                                                               "en":  {
-                                                                          "stringUnit":  {
-                                                                                             "state":  "translated",
-                                                                                             "value":  "Simulate Pro"
-                                                                                         }
-                                                                      }
-                                                           }
-                                     },
-                    "Debug":  {
-                                  "extractionState":  "manual",
-                                  "localizations":  {
-                                                        "en":  {
-                                                                   "stringUnit":  {
-                                                                                      "state":  "translated",
-                                                                                      "value":  "Debug"
-                                                                                  }
-                                                               }
-                                                    }
-                              },
-                    "Unlock the large widget":  {
-                                                    "extractionState":  "manual",
-                                                    "localizations":  {
-                                                                          "en":  {
-                                                                                     "stringUnit":  {
-                                                                                                        "state":  "translated",
-                                                                                                        "value":  "Unlock the large widget"
-                                                                                                    }
-                                                                                 }
-                                                                      }
-                                                },
-                    "counting down":  {
-                                          "extractionState":  "manual",
-                                          "localizations":  {
-                                                                "en":  {
-                                                                           "stringUnit":  {
-                                                                                              "state":  "translated",
-                                                                                              "value":  "counting down"
-                                                                                          }
-                                                                       }
-                                                            }
-                                      },
-                    "OK":  {
-                               "extractionState":  "manual",
-                               "localizations":  {
-                                                     "en":  {
-                                                                "stringUnit":  {
-                                                                                   "state":  "translated",
-                                                                                   "value":  "OK"
-                                                                               }
-                                                            }
-                                                 }
-                           }
-                },
-    "version":  "1.0"
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$@"
+          }
+        }
+      }
+    },
+    "%lld" : {
+
+    },
+    "%lld %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld %2$@"
+          }
+        }
+      }
+    },
+    "1 day before" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 day before"
+          }
+        }
+      }
+    },
+    "1 week before" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 week before"
+          }
+        }
+      }
+    },
+    "30 days before" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30 days before"
+          }
+        }
+      }
+    },
+    "A day for the two of you" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A day for the two of you"
+          }
+        }
+      }
+    },
+    "A day you marked" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A day you marked"
+          }
+        }
+      }
+    },
+    "A family moment" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A family moment"
+          }
+        }
+      }
+    },
+    "A holiday is near" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A holiday is near"
+          }
+        }
+      }
+    },
+    "A quiet reminder" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A quiet reminder"
+          }
+        }
+      }
+    },
+    "Add event" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add event"
+          }
+        }
+      }
+    },
+    "Add the day you're counting down to, or the day you started counting." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add the day you're counting down to, or the day you started counting."
+          }
+        }
+      }
+    },
+    "Anniversaries, the day you met, and the day you'll see them again. A countdown that stays on your screen." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anniversaries, the day you met, and the day you'll see them again. A countdown that stays on your screen."
+          }
+        }
+      }
+    },
+    "Automatic" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatic"
+          }
+        }
+      }
+    },
+    "Best value" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Best value"
+          }
+        }
+      }
+    },
+    "Calendar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calendar"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        }
+      }
+    },
+    "Category" : {
+
+    },
+    "Choose which event this widget shows." : {
+
+    },
+    "Close" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close"
+          }
+        }
+      }
+    },
+    "Coming up" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coming up"
+          }
+        }
+      }
+    },
+    "Continue" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continue"
+          }
+        }
+      }
+    },
+    "Could not make the image. Try again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not make the image. Try again."
+          }
+        }
+      }
+    },
+    "Could not save. Try again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not save. Try again."
+          }
+        }
+      }
+    },
+    "Count up" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Count up"
+          }
+        }
+      }
+    },
+    "Countdown" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Countdown"
+          }
+        }
+      }
+    },
+    "counting down" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "counting down"
+          }
+        }
+      }
+    },
+    "Create event" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create event"
+          }
+        }
+      }
+    },
+    "Date" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Date"
+          }
+        }
+      }
+    },
+    "Date-only events remind at 9:00. Timed events remind at the event time. Past reminder times are skipped." : {
+
+    },
+    "day" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "day"
+          }
+        }
+      }
+    },
+    "day ago" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "day ago"
+          }
+        }
+      }
+    },
+    "day left" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "day left"
+          }
+        }
+      }
+    },
+    "day since" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "day since"
+          }
+        }
+      }
+    },
+    "day together" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "day together"
+          }
+        }
+      }
+    },
+    "days" : {
+
+    },
+    "Days" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Days"
+          }
+        }
+      }
+    },
+    "days ago" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "days ago"
+          }
+        }
+      }
+    },
+    "days left" : {
+
+    },
+    "Days Left" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Days Left"
+          }
+        }
+      }
+    },
+    "days since" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "days since"
+          }
+        }
+      }
+    },
+    "days together" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "days together"
+          }
+        }
+      }
+    },
+    "Days until the moments you care about." : {
+
+    },
+    "DaysLeft" : {
+
+    },
+    "DaysLeft Pro" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DaysLeft Pro"
+          }
+        }
+      }
+    },
+    "DaysLeft Pro is active" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DaysLeft Pro is active"
+          }
+        }
+      }
+    },
+    "Debug" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Debug"
+          }
+        }
+      }
+    },
+    "Delete" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete"
+          }
+        }
+      }
+    },
+    "Delete this event?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete this event?"
+          }
+        }
+      }
+    },
+    "Edit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit"
+          }
+        }
+      }
+    },
+    "Edit event" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit event"
+          }
+        }
+      }
+    },
+    "Emoji" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Emoji"
+          }
+        }
+      }
+    },
+    "Enable Reminders" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enable Reminders"
+          }
+        }
+      }
+    },
+    "Event" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Event"
+          }
+        }
+      }
+    },
+    "Every month" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Every month"
+          }
+        }
+      }
+    },
+    "Every year" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Every year"
+          }
+        }
+      }
+    },
+    "Family" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Family"
+          }
+        }
+      }
+    },
+    "free trial" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "free trial"
+          }
+        }
+      }
+    },
+    "Holiday" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Holiday"
+          }
+        }
+      }
+    },
+    "hour" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "hour"
+          }
+        }
+      }
+    },
+    "hour ago" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "hour ago"
+          }
+        }
+      }
+    },
+    "hour left" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "hour left"
+          }
+        }
+      }
+    },
+    "hour since" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "hour since"
+          }
+        }
+      }
+    },
+    "hour together" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "hour together"
+          }
+        }
+      }
+    },
+    "hours" : {
+
+    },
+    "Hours" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hours"
+          }
+        }
+      }
+    },
+    "hours ago" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "hours ago"
+          }
+        }
+      }
+    },
+    "hours left" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "hours left"
+          }
+        }
+      }
+    },
+    "hours since" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "hours since"
+          }
+        }
+      }
+    },
+    "hours together" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "hours together"
+          }
+        }
+      }
+    },
+    "iCloud Sync" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud Sync"
+          }
+        }
+      }
+    },
+    "In" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In"
+          }
+        }
+      }
+    },
+    "Include time" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Include time"
+          }
+        }
+      }
+    },
+    "Lifetime" : {
+
+    },
+    "Love" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Love"
+          }
+        }
+      }
+    },
+    "Manage in Settings" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manage in Settings"
+          }
+        }
+      }
+    },
+    "Manage Subscription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manage Subscription"
+          }
+        }
+      }
+    },
+    "Minimal Dark" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minimal Dark"
+          }
+        }
+      }
+    },
+    "Minimal Light" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minimal Light"
+          }
+        }
+      }
+    },
+    "minute" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "minute"
+          }
+        }
+      }
+    },
+    "minute ago" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "minute ago"
+          }
+        }
+      }
+    },
+    "minute left" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "minute left"
+          }
+        }
+      }
+    },
+    "minute since" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "minute since"
+          }
+        }
+      }
+    },
+    "minute together" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "minute together"
+          }
+        }
+      }
+    },
+    "minutes" : {
+
+    },
+    "Minutes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minutes"
+          }
+        }
+      }
+    },
+    "minutes ago" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "minutes ago"
+          }
+        }
+      }
+    },
+    "minutes left" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "minutes left"
+          }
+        }
+      }
+    },
+    "minutes since" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "minutes since"
+          }
+        }
+      }
+    },
+    "minutes together" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "minutes together"
+          }
+        }
+      }
+    },
+    "Mode" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mode"
+          }
+        }
+      }
+    },
+    "month" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "month"
+          }
+        }
+      }
+    },
+    "Monthly" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monthly"
+          }
+        }
+      }
+    },
+    "months" : {
+
+    },
+    "Months" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Months"
+          }
+        }
+      }
+    },
+    "Name" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name"
+          }
+        }
+      }
+    },
+    "Name is required" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name is required"
+          }
+        }
+      }
+    },
+    "Neon" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neon"
+          }
+        }
+      }
+    },
+    "Never" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Never"
+          }
+        }
+      }
+    },
+    "New event" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New event"
+          }
+        }
+      }
+    },
+    "No events yet" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No events yet"
+          }
+        }
+      }
+    },
+    "Not now" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not now"
+          }
+        }
+      }
+    },
+    "Nothing here yet" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing here yet"
+          }
+        }
+      }
+    },
+    "Notifications" : {
+
+    },
+    "OK" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
+    },
+    "On the day" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On the day"
+          }
+        }
+      }
+    },
+    "On your Home Screen and Lock Screen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On your Home Screen and Lock Screen"
+          }
+        }
+      }
+    },
+    "One-time purchase" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One-time purchase"
+          }
+        }
+      }
+    },
+    "Open DaysLeft to add one." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open DaysLeft to add one."
+          }
+        }
+      }
+    },
+    "Other" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other"
+          }
+        }
+      }
+    },
+    "Payment is charged to your Apple ID account. A subscription renews automatically unless you cancel at least 24 hours before the end of the current period. You can manage and cancel subscriptions in Settings." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Payment is charged to your Apple ID account. A subscription renews automatically unless you cancel at least 24 hours before the end of the current period. You can manage and cancel subscriptions in Settings."
+          }
+        }
+      }
+    },
+    "Pending" : {
+
+    },
+    "per month" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "per month"
+          }
+        }
+      }
+    },
+    "per year" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "per year"
+          }
+        }
+      }
+    },
+    "Personal" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personal"
+          }
+        }
+      }
+    },
+    "Photo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photo"
+          }
+        }
+      }
+    },
+    "Pin" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pin"
+          }
+        }
+      }
+    },
+    "Pinned" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pinned"
+          }
+        }
+      }
+    },
+    "Pinned to top" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pinned to top"
+          }
+        }
+      }
+    },
+    "Plans could not be loaded." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plans could not be loaded."
+          }
+        }
+      }
+    },
+    "Polaroid" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Polaroid"
+          }
+        }
+      }
+    },
+    "Poster" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poster"
+          }
+        }
+      }
+    },
+    "Privacy" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy"
+          }
+        }
+      }
+    },
+    "Pro theme, locked" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pro theme, locked"
+          }
+        }
+      }
+    },
+    "Progress" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Progress"
+          }
+        }
+      }
+    },
+    "remaining" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "remaining"
+          }
+        }
+      }
+    },
+    "Reminders" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reminders"
+          }
+        }
+      }
+    },
+    "Reminders are on" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reminders are on"
+          }
+        }
+      }
+    },
+    "Reminders fire at the event time, shifted by the number of days you pick. Times already in the past are skipped." : {
+
+    },
+    "Remove photo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove photo"
+          }
+        }
+      }
+    },
+    "Repeat" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Repeat"
+          }
+        }
+      }
+    },
+    "Restart DaysLeft to apply sync." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restart DaysLeft to apply sync."
+          }
+        }
+      }
+    },
+    "Restore Purchases" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore Purchases"
+          }
+        }
+      }
+    },
+    "Save" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save"
+          }
+        }
+      }
+    },
+    "School" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "School"
+          }
+        }
+      }
+    },
+    "Settings" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings"
+          }
+        }
+      }
+    },
+    "Share" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share"
+          }
+        }
+      }
+    },
+    "Share as square" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share as square"
+          }
+        }
+      }
+    },
+    "Share as story" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share as story"
+          }
+        }
+      }
+    },
+    "Simulate Pro" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simulate Pro"
+          }
+        }
+      }
+    },
+    "Sunset" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sunset"
+          }
+        }
+      }
+    },
+    "Sync this device's events through your private iCloud. DaysLeft cannot read them." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sync this device's events through your private iCloud. DaysLeft cannot read them."
+          }
+        }
+      }
+    },
+    "Terms" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terms"
+          }
+        }
+      }
+    },
+    "That plan is unavailable." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That plan is unavailable."
+          }
+        }
+      }
+    },
+    "The days that matter" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The days that matter"
+          }
+        }
+      }
+    },
+    "Theme" : {
+
+    },
+    "This event is no longer here." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This event is no longer here."
+          }
+        }
+      }
+    },
+    "This removes the event, its widget, and its reminders." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This removes the event, its widget, and its reminders."
+          }
+        }
+      }
+    },
+    "Time to focus" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time to focus"
+          }
+        }
+      }
+    },
+    "Time to head out" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time to head out"
+          }
+        }
+      }
+    },
+    "today" : {
+
+    },
+    "Today" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Today"
+          }
+        }
+      }
+    },
+    "Tomorrow" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tomorrow"
+          }
+        }
+      }
+    },
+    "Touch and hold the screen, tap the add button, then choose DaysLeft." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touch and hold the screen, tap the add button, then choose DaysLeft."
+          }
+        }
+      }
+    },
+    "Travel" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Travel"
+          }
+        }
+      }
+    },
+    "Try again" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try again"
+          }
+        }
+      }
+    },
+    "Unlimited events, every theme, the large widget, and iCloud sync." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlimited events, every theme, the large widget, and iCloud sync."
+          }
+        }
+      }
+    },
+    "Unlock the large widget" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlock the large widget"
+          }
+        }
+      }
+    },
+    "Unpin" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unpin"
+          }
+        }
+      }
+    },
+    "Upgrade to Pro" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Upgrade to Pro"
+          }
+        }
+      }
+    },
+    "Version" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version"
+          }
+        }
+      }
+    },
+    "We'll only remind you about events you add. You choose how early." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We'll only remind you about events you add. You choose how early."
+          }
+        }
+      }
+    },
+    "week" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "week"
+          }
+        }
+      }
+    },
+    "weeks" : {
+
+    },
+    "Weeks" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weeks"
+          }
+        }
+      }
+    },
+    "Without a time, reminders fire at 9:00 on that day. If 9:00 has already passed, that reminder is skipped." : {
+
+    },
+    "year" : {
+
+    },
+    "Yearly" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yearly"
+          }
+        }
+      }
+    },
+    "years" : {
+
+    },
+    "Years" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Years"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
 }
