@@ -70,6 +70,8 @@ struct SettingsView: View {
                         Task { await ads.presentPrivacyOptions() }
                     }
                 }
+            } header: {
+                Text("Help and legal")
             } footer: {
                 Text("Pro removes ads. Rewarded themes stay on this device and are not tied to an account.")
             }

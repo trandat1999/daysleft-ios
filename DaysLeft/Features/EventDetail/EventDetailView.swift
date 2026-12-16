@@ -111,35 +111,10 @@ struct EventDetailView: View {
                     }
                 }
 
-                if !CountCopy.breakdown(result).isEmpty {
-                    Text(CountCopy.breakdown(result))
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                }
-
-                HStack(spacing: 12) {
-                    Button {
-                        router.editor = .edit(event.id)
-                    } label: {
-                        Label("Edit", systemImage: "pencil")
-                            .frame(maxWidth: .infinity)
-                    }
-                    .buttonStyle(.bordered)
-
-                    Button {
-                        showShareChoices = true
-                    } label: {
-                        Label("Share", systemImage: "square.and.arrow.up")
-                            .frame(maxWidth: .infinity)
-                    }
-                    .buttonStyle(.bordered)
-                }
-
                 Button {
-                    event.isPinned.toggle()
-                    saveFailed = !EventActions.commit(modelContext)
+                    showShareChoices = true
                 } label: {
-                    Label(event.isPinned ? "Unpin" : "Pin", systemImage: event.isPinned ? "pin.slash" : "pin")
+                    Label("Share", systemImage: "square.and.arrow.up")
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.bordered)
@@ -150,6 +125,21 @@ struct EventDetailView: View {
                 .frame(maxWidth: .infinity)
             }
             .padding(20)
+        }
+        .toolbar {
+            ToolbarItemGroup(placement: .topBarTrailing) {
+                Button {
+                    event.isPinned.toggle()
+                    saveFailed = !EventActions.commit(modelContext)
+                } label: {
+                    Label(event.isPinned ? "Unpin" : "Pin", systemImage: event.isPinned ? "pin.fill" : "pin")
+                }
+                Button {
+                    router.editor = .edit(event.id)
+                } label: {
+                    Label("Edit", systemImage: "pencil")
+                }
+            }
         }
     }
 
