@@ -16,7 +16,7 @@ struct ThemeGalleryView: View {
             let items = templates.filter { $0.collectionId == collection.id }
             guard !items.isEmpty else { return nil }
             items.forEach { used.insert($0.id) }
-            return ThemeSection(id: collection.id, title: collection.name, subtitle: collection.description, templates: items)
+            return ThemeSection(id: collection.id, title: collection.displayName, subtitle: collection.displayDescription, templates: items)
         }
         let extras = templates.filter { !used.contains($0.id) }
         if !extras.isEmpty {
@@ -92,7 +92,7 @@ struct ThemeGalleryView: View {
                         TierBadge(tier: template.access.tier, expiry: expiry, adOffered: adOffered)
                             .padding(8)
                     }
-                Text(template.name)
+                Text(template.displayName)
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.primary)
                     .lineLimit(1)
@@ -105,7 +105,7 @@ struct ThemeGalleryView: View {
             }
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(template.name)
+        .accessibilityLabel(template.displayName)
         .accessibilityAddTraits(selected ? .isSelected : [])
         .accessibilityHint(hint(template, expiry: expiry, adOffered: adOffered))
     }

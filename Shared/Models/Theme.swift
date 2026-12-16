@@ -18,7 +18,7 @@ struct Theme: Identifiable, Equatable, Sendable {
 
     init(template: CatalogTemplate) {
         id = template.id
-        name = template.name
+        name = template.displayName
         tier = template.access.tier
         unlockDays = template.unlockDays
         definition = template.definition

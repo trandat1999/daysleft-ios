@@ -51,10 +51,17 @@ struct CatalogTemplate: Codable, Equatable, Sendable, Identifiable {
     var sortOrder: Int
     var updatedAt: Date?
     var definition: TemplateDefinition
+    /// Translations from the catalog, keyed by language code; nil when the template is English only.
+    var nameLocalized: [String: String]? = nil
+    var descriptionLocalized: [String: String]? = nil
 
     enum CodingKeys: String, CodingKey {
         case id, name, description, tags, collectionId, access, platforms, minAppVersion, revision, sortOrder, updatedAt, definition
+        case nameLocalized, descriptionLocalized
     }
+
+    var displayName: String { ContentLanguage.pick(nameLocalized, fallback: name) }
+    var displayDescription: String? { ContentLanguage.pick(descriptionLocalized, fallback: description) }
 
     var unlockDays: Int { access.unlockDays ?? 3 }
 
@@ -100,6 +107,8 @@ struct CatalogTemplate: Codable, Equatable, Sendable, Identifiable {
         sortOrder = try container.decodeIfPresent(Int.self, forKey: .sortOrder) ?? 0
         updatedAt = try container.decodeIfPresent(Date.self, forKey: .updatedAt)
         definition = try container.decodeIfPresent(TemplateDefinition.self, forKey: .definition) ?? .fallback
+        nameLocalized = try container.decodeIfPresent([String: String].self, forKey: .nameLocalized)
+        descriptionLocalized = try container.decodeIfPresent([String: String].self, forKey: .descriptionLocalized)
     }
 }
 
@@ -109,6 +118,11 @@ struct CatalogCollection: Codable, Equatable, Sendable, Identifiable {
     var description: String?
     var sortOrder: Int
     var updatedAt: Date?
+    var nameLocalized: [String: String]? = nil
+    var descriptionLocalized: [String: String]? = nil
+
+    var displayName: String { ContentLanguage.pick(nameLocalized, fallback: name) }
+    var displayDescription: String? { ContentLanguage.pick(descriptionLocalized, fallback: description) }
 }
 
 struct CatalogCampaign: Codable, Equatable, Sendable, Identifiable {
@@ -124,6 +138,14 @@ struct CatalogCampaign: Codable, Equatable, Sendable, Identifiable {
     var actionUrl: String? = nil
     var actionLabel: String? = nil
     var updatedAt: Date?
+    var nameLocalized: [String: String]? = nil
+    var descriptionLocalized: [String: String]? = nil
+    var bannerTextLocalized: [String: String]? = nil
+    var actionLabelLocalized: [String: String]? = nil
+
+    var displayName: String { ContentLanguage.pick(nameLocalized, fallback: name) }
+    var displayBannerText: String? { ContentLanguage.pick(bannerTextLocalized, fallback: bannerText) }
+    var displayActionLabel: String? { ContentLanguage.pick(actionLabelLocalized, fallback: actionLabel) }
 
     func contains(_ instant: Date) -> Bool {
         if let startsAt, instant < startsAt { return false }
@@ -163,6 +185,11 @@ struct CatalogPack: Codable, Equatable, Sendable, Identifiable {
     var items: [PackAsset]
     var sortOrder: Int
     var updatedAt: Date?
+    var nameLocalized: [String: String]? = nil
+    var descriptionLocalized: [String: String]? = nil
+
+    var displayName: String { ContentLanguage.pick(nameLocalized, fallback: name) }
+    var displayDescription: String? { ContentLanguage.pick(descriptionLocalized, fallback: description) }
 
     var unlockDays: Int { access.unlockDays ?? 3 }
 }
@@ -197,6 +224,9 @@ struct CatalogPreset: Codable, Equatable, Sendable, Identifiable {
     var defaultTemplateId: String?
     var sortOrder: Int
     var updatedAt: Date?
+    var titleLocalized: [String: String]? = nil
+
+    var displayTitle: String { ContentLanguage.pick(titleLocalized, fallback: title) }
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
@@ -216,12 +246,14 @@ struct CatalogPreset: Codable, Equatable, Sendable, Identifiable {
         defaultTemplateId = try container.decodeIfPresent(String.self, forKey: .defaultTemplateId)
         sortOrder = try container.decodeIfPresent(Int.self, forKey: .sortOrder) ?? 0
         updatedAt = try container.decodeIfPresent(Date.self, forKey: .updatedAt)
+        titleLocalized = try container.decodeIfPresent([String: String].self, forKey: .titleLocalized)
     }
 
     func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(id, forKey: .id)
         try container.encode(title, forKey: .title)
+        try container.encodeIfPresent(titleLocalized, forKey: .titleLocalized)
         try container.encode(country, forKey: .country)
         try container.encode(categoryId, forKey: .categoryId)
         try container.encode(mode, forKey: .mode)
@@ -240,6 +272,7 @@ struct CatalogPreset: Codable, Equatable, Sendable, Identifiable {
 
     private enum CodingKeys: String, CodingKey {
         case id, title, country, categoryId, mode, dateRule, month, day, nth, weekday, date, emoji, defaultTemplateId, sortOrder, updatedAt
+        case titleLocalized
         case `repeat` = "repeat"
     }
 }
@@ -252,6 +285,9 @@ struct CatalogCategory: Codable, Equatable, Sendable, Identifiable {
     var materialIcon: String? = nil
     var sortOrder: Int
     var updatedAt: Date?
+    var nameLocalized: [String: String]? = nil
+
+    var displayName: String { ContentLanguage.pick(nameLocalized, fallback: name) }
 }
 
 struct RemovedIDs: Decodable, Equatable, Sendable {
@@ -358,6 +394,13 @@ struct PaywallCopy: Codable, Equatable, Sendable {
     var showOnLargeWidget: Bool?
     var showOnShareExport: Bool?
     var features: [String]?
+    var headlineLocalized: [String: String]? = nil
+    var subheadLocalized: [String: String]? = nil
+    var featuresLocalized: [String: [String]]? = nil
+
+    var displayHeadline: String? { ContentLanguage.pick(headlineLocalized, fallback: headline) }
+    var displaySubhead: String? { ContentLanguage.pick(subheadLocalized, fallback: subhead) }
+    var displayFeatures: [String]? { ContentLanguage.pick(featuresLocalized, fallback: features) }
 }
 
 struct FreeTierConfig: Codable, Equatable, Sendable {
@@ -538,6 +581,13 @@ struct AnnouncementItem: Codable, Equatable, Sendable, Identifiable {
     var actionUrl: String? = nil
     var actionLabel: String? = nil
     var updatedAt: Date?
+    var titleLocalized: [String: String]? = nil
+    var bodyLocalized: [String: String]? = nil
+    var actionLabelLocalized: [String: String]? = nil
+
+    var displayTitle: String { ContentLanguage.pick(titleLocalized, fallback: title) }
+    var displayBody: String { ContentLanguage.pick(bodyLocalized, fallback: body) }
+    var displayActionLabel: String? { ContentLanguage.pick(actionLabelLocalized, fallback: actionLabel) }
 
     func contains(_ instant: Date) -> Bool {
         if let startsAt, instant < startsAt { return false }
@@ -553,9 +603,12 @@ struct UpdatePolicy: Codable, Equatable, Sendable {
     var storeUrl: String?
     var updateRequired: Bool
     var updateSuggested: Bool
+    var messageLocalized: [String: String]? = nil
+
+    var displayMessage: String? { ContentLanguage.pick(messageLocalized, fallback: message) }
 
     enum CodingKeys: String, CodingKey {
-        case minVersion, softMinVersion, message, storeUrl, updateRequired, updateSuggested
+        case minVersion, softMinVersion, message, storeUrl, updateRequired, updateSuggested, messageLocalized
     }
 
     init(
@@ -582,6 +635,7 @@ struct UpdatePolicy: Codable, Equatable, Sendable {
         storeUrl = try container.decodeIfPresent(String.self, forKey: .storeUrl)
         updateRequired = try container.decodeIfPresent(Bool.self, forKey: .updateRequired) ?? false
         updateSuggested = try container.decodeIfPresent(Bool.self, forKey: .updateSuggested) ?? false
+        messageLocalized = try container.decodeIfPresent([String: String].self, forKey: .messageLocalized)
     }
 }
 
@@ -695,6 +749,8 @@ extension CatalogTemplate {
         try container.encode(sortOrder, forKey: .sortOrder)
         try container.encodeIfPresent(updatedAt, forKey: .updatedAt)
         try container.encode(definition, forKey: .definition)
+        try container.encodeIfPresent(nameLocalized, forKey: .nameLocalized)
+        try container.encodeIfPresent(descriptionLocalized, forKey: .descriptionLocalized)
     }
 }
 
@@ -860,6 +916,7 @@ extension UpdatePolicy {
         try container.encodeIfPresent(storeUrl, forKey: .storeUrl)
         try container.encode(updateRequired, forKey: .updateRequired)
         try container.encode(updateSuggested, forKey: .updateSuggested)
+        try container.encodeIfPresent(messageLocalized, forKey: .messageLocalized)
     }
 }
 
@@ -868,6 +925,13 @@ struct SyncMeta: Codable, Equatable, Sendable {
     var catalogServerTime: Date?
     var configETag: String?
     var configServerTime: Date?
+    /// Bumped when the app starts reading new catalog fields; an older value forces one full download.
+    var contentVersion: Int? = nil
+
+    /// 2: translated text (`nameLocalized` and similar maps).
+    static let currentContentVersion = 2
+
+    var needsFullSync: Bool { contentVersion != Self.currentContentVersion }
 
     static let empty = SyncMeta(
         catalogETag: nil,
