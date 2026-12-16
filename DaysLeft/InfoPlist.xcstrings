@@ -1,0 +1,54 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSUserTrackingUsageDescription" : {
+      "comment" : "App Tracking Transparency prompt.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DaysLeft uses this to show more relevant ads. Pro removes ads. Your events stay on this device."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DaysLeft usa esto para mostrar anuncios más relevantes. Pro quita los anuncios. Tus eventos se quedan en este dispositivo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O DaysLeft usa isso para mostrar anúncios mais relevantes. O Pro remove os anúncios. Seus eventos ficam neste dispositivo."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DaysLeft nutzt das, um passendere Werbung zu zeigen. Pro entfernt Werbung. Deine Ereignisse bleiben auf diesem Gerät."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DaysLeft s'en sert pour afficher des publicités plus pertinentes. Pro supprime les publicités. Vos événements restent sur cet appareil."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "より関連性の高い広告を表示するために使用します。Proなら広告は表示されません。イベントはこのデバイスに保存されます。"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DaysLeft dùng quyền này để hiện quảng cáo phù hợp hơn. Bản Pro không có quảng cáo. Sự kiện của bạn chỉ lưu trên thiết bị này."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
