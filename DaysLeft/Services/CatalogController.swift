@@ -186,10 +186,14 @@ final class CatalogController {
         AccessPolicy.visibleTemplates(catalog, appVersion: AppVersion.current)
     }
 
-    func presetsForDevice() -> [CatalogPreset] {
-        let country = APIEndpoint.deviceCountry?.uppercased()
+    /// Presets offered in the device's region that still have a date to count down to.
+    func presetsForDevice(now: Date = .now) -> [CatalogPreset] {
+        let country = APIEndpoint.deviceCountry
         return CatalogOrder.presets(
-            catalog.presets.filter { country == nil || $0.country.uppercased() == country }
+            catalog.presets.filter { preset in
+                (country.map { preset.isOffered(in: $0) } ?? true)
+                    && PresetSchedule.nextDate(preset: preset, now: now, calendar: .current) != nil
+            }
         )
     }
 

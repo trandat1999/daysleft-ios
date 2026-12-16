@@ -2,7 +2,12 @@ import Foundation
 
 enum PresetSchedule {
     /// Next occurrence of a catalog preset. February 29 lands on February 28 in a non-leap year.
+    /// A preset with a date list uses the first listed date not yet past, or none once the list has run out.
     static func nextDate(preset: CatalogPreset, now: Date, calendar: Calendar) -> Date? {
+        if !preset.dates.isEmpty {
+            let today = calendar.startOfDay(for: now)
+            return preset.dates.lazy.compactMap { parseDay($0, calendar: calendar) }.first { $0 >= today }
+        }
         switch preset.dateRule {
         case .fixedAnnual:
             guard let month = preset.month, let day = preset.day else { return nil }

@@ -225,8 +225,17 @@ struct CatalogPreset: Codable, Equatable, Sendable, Identifiable {
     var sortOrder: Int
     var updatedAt: Date?
     var titleLocalized: [String: String]? = nil
+    /// Every country the preset is offered in. Older servers send only `country`.
+    var countries: [String] = []
+    /// Dates of a holiday that moves every year (lunar or church calendar), ascending, `yyyy-MM-dd`.
+    var dates: [String] = []
 
     var displayTitle: String { ContentLanguage.pick(titleLocalized, fallback: title) }
+
+    func isOffered(in region: String) -> Bool {
+        let code = region.uppercased()
+        return country.uppercased() == code || countries.contains { $0.uppercased() == code }
+    }
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
@@ -247,6 +256,8 @@ struct CatalogPreset: Codable, Equatable, Sendable, Identifiable {
         sortOrder = try container.decodeIfPresent(Int.self, forKey: .sortOrder) ?? 0
         updatedAt = try container.decodeIfPresent(Date.self, forKey: .updatedAt)
         titleLocalized = try container.decodeIfPresent([String: String].self, forKey: .titleLocalized)
+        countries = try container.decodeIfPresent([String].self, forKey: .countries) ?? []
+        dates = try container.decodeIfPresent([String].self, forKey: .dates) ?? []
     }
 
     func encode(to encoder: Encoder) throws {
@@ -268,11 +279,13 @@ struct CatalogPreset: Codable, Equatable, Sendable, Identifiable {
         try container.encodeIfPresent(defaultTemplateId, forKey: .defaultTemplateId)
         try container.encode(sortOrder, forKey: .sortOrder)
         try container.encodeIfPresent(updatedAt, forKey: .updatedAt)
+        if !countries.isEmpty { try container.encode(countries, forKey: .countries) }
+        if !dates.isEmpty { try container.encode(dates, forKey: .dates) }
     }
 
     private enum CodingKeys: String, CodingKey {
         case id, title, country, categoryId, mode, dateRule, month, day, nth, weekday, date, emoji, defaultTemplateId, sortOrder, updatedAt
-        case titleLocalized
+        case titleLocalized, countries, dates
         case `repeat` = "repeat"
     }
 }
@@ -886,7 +899,9 @@ extension CatalogPreset {
         emoji: String? = nil,
         defaultTemplateId: String? = nil,
         sortOrder: Int,
-        updatedAt: Date?
+        updatedAt: Date?,
+        countries: [String] = [],
+        dates: [String] = []
     ) {
         self.id = id
         self.title = title
@@ -904,6 +919,8 @@ extension CatalogPreset {
         self.defaultTemplateId = defaultTemplateId
         self.sortOrder = sortOrder
         self.updatedAt = updatedAt
+        self.countries = countries
+        self.dates = dates
     }
 }
 
