@@ -9,7 +9,7 @@ struct UpdatePromptView: View {
         VStack(alignment: .leading, spacing: 16) {
             Text(forced ? String(localized: "Update required") : String(localized: "Update available"))
                 .font(.largeTitle.weight(.semibold))
-            Text(policy.message?.isEmpty == false ? policy.message! : String(localized: "A new version of DaysLeft is available."))
+            Text(policy.displayMessage?.isEmpty == false ? policy.displayMessage! : String(localized: "A new version of DaysLeft is available."))
                 .font(.body)
                 .foregroundStyle(.secondary)
             if let url = policy.storeURL {

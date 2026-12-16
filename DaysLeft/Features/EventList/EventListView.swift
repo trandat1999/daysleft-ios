@@ -170,15 +170,15 @@ struct EventListView: View {
 
     private func campaignBanner(_ campaign: CatalogCampaign) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(campaign.name)
+            Text(campaign.displayName)
                 .font(.headline)
-            if let text = campaign.bannerText, !text.isEmpty {
+            if let text = campaign.displayBannerText, !text.isEmpty {
                 Text(text)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
             if let action = CatalogAction.parse(campaign.actionUrl) {
-                Button(campaign.actionLabel ?? String(localized: "Open")) {
+                Button(campaign.displayActionLabel ?? String(localized: "Open")) {
                     open(action)
                 }
                 .font(.subheadline.weight(.semibold))
@@ -194,13 +194,13 @@ struct EventListView: View {
 
     private func announcement(_ item: AnnouncementItem) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(item.title)
+            Text(item.displayTitle)
                 .font(.headline)
-            Text(item.body)
+            Text(item.displayBody)
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
             if let action = CatalogAction.parse(item.actionUrl) {
-                Button(item.actionLabel ?? String(localized: "Open")) {
+                Button(item.displayActionLabel ?? String(localized: "Open")) {
                     open(action)
                 }
                 .font(.subheadline.weight(.semibold))
@@ -302,7 +302,7 @@ struct EventListView: View {
         guard let date = PresetSchedule.nextDate(preset: preset, now: .now, calendar: .current) else { return }
         let stored = CategoryDisplay.stored(slug: preset.categoryId)
         let event = Event(
-            title: preset.title,
+            title: preset.displayTitle,
             targetDate: date,
             mode: PresetSchedule.countMode(preset.mode),
             category: stored.0,

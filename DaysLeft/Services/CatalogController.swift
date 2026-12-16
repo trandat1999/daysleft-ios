@@ -25,13 +25,17 @@ final class CatalogController {
         let api = CatalogAPI(baseURL: baseURL)
         let meta = CatalogDisk.loadMeta()
         var nextMeta = meta
+        // A cache written before this build lacks fields it reads (such as translations), so fetch everything once.
+        let full = meta.needsFullSync
+        var catalogDone = false
         do {
             let catalogResult = try await api.get(
                 path: "api/v1/catalog",
-                query: APIEndpoint.query(since: meta.catalogServerTime, country: APIEndpoint.deviceCountry),
-                etag: meta.catalogETag
+                query: APIEndpoint.query(since: full ? nil : meta.catalogServerTime, country: APIEndpoint.deviceCountry),
+                etag: full ? nil : meta.catalogETag
             )
             if catalogResult.statusCode == 200 {
+                catalogDone = true
                 let response = try APIDates.makeDecoder().decode(CatalogResponse.self, from: catalogResult.data)
                 let merged = CatalogMerge.apply(current: catalog, response: response)
                 catalog = merged
@@ -49,10 +53,13 @@ final class CatalogController {
         do {
             let configResult = try await api.get(
                 path: "api/v1/config",
-                query: APIEndpoint.query(since: meta.configServerTime, country: nil),
-                etag: meta.configETag
+                query: APIEndpoint.query(since: full ? nil : meta.configServerTime, country: nil),
+                etag: full ? nil : meta.configETag
             )
             if configResult.statusCode == 200 {
+                if full && catalogDone {
+                    nextMeta.contentVersion = SyncMeta.currentContentVersion
+                }
                 let response = try APIDates.makeDecoder().decode(RemoteConfigResponse.self, from: configResult.data)
                 let merged = CatalogMerge.apply(current: config, response: response)
                 config = merged
@@ -133,7 +140,7 @@ final class CatalogController {
             kind: .template(template.id),
             unlockable: .template,
             placementID: "rewarded_template",
-            title: template.name,
+            title: template.displayName,
             message: String(localized: "reward.theme", defaultValue: "Watch a short ad to use this theme for \(template.unlockDays) days."),
             days: template.unlockDays
         )

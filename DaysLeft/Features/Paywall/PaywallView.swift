@@ -11,12 +11,12 @@ struct PaywallView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
-                    Text(catalog.config.paywall.headline ?? String(localized: "DaysLeft Pro"))
+                    Text(catalog.config.paywall.displayHeadline ?? String(localized: "DaysLeft Pro"))
                         .font(.largeTitle.weight(.semibold))
-                    Text(catalog.config.paywall.subhead ?? String(localized: "Unlimited events, every theme, the large widget, and iCloud sync."))
+                    Text(catalog.config.paywall.displaySubhead ?? String(localized: "Unlimited events, every theme, the large widget, and iCloud sync."))
                         .font(.body)
                         .foregroundStyle(.secondary)
-                    if let features = catalog.config.paywall.features, !features.isEmpty {
+                    if let features = catalog.config.paywall.displayFeatures, !features.isEmpty {
                         VStack(alignment: .leading, spacing: 8) {
                             ForEach(features, id: \.self) { feature in
                                 Label(feature, systemImage: "checkmark")

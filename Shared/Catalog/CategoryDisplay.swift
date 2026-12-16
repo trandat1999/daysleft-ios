@@ -3,7 +3,7 @@ import Foundation
 enum CategoryDisplay {
     static func title(id: String, catalog: CatalogSnapshot) -> String {
         if let match = catalog.categories.first(where: { $0.id == id }) {
-            return match.name
+            return match.displayName
         }
         if let known = EventCategory(rawValue: id) {
             return known.title
@@ -24,16 +24,16 @@ enum CategoryDisplay {
 
     static func title(for category: CatalogCategory) -> String {
         if let emoji = category.emoji, !emoji.isEmpty {
-            return "\(emoji)  \(category.name)"
+            return "\(emoji)  \(category.displayName)"
         }
-        return category.name
+        return category.displayName
     }
 
     static func presetTitle(_ preset: CatalogPreset) -> String {
         if let emoji = preset.emoji, !emoji.isEmpty {
-            return "\(emoji)  \(preset.title)"
+            return "\(emoji)  \(preset.displayTitle)"
         }
-        return preset.title
+        return preset.displayTitle
     }
 
     static func stored(slug: String) -> (EventCategory, String) {
