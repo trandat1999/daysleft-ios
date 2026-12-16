@@ -108,6 +108,10 @@ struct EventEditorView: View {
                         selection: $targetDate,
                         displayedComponents: includesTime ? [.date, .hourAndMinute] : [.date]
                     )
+                } footer: {
+                    if repeatRule.isLunar {
+                        Text("\(LunarCalendar.label(for: targetDate)). It repeats on this lunar date.")
+                    }
                 }
 
                 Section {
