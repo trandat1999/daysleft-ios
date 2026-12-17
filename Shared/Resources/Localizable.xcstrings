@@ -577,6 +577,53 @@
         }
       }
     },
+    "Events sync through your iCloud." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Events sync through your iCloud."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los eventos se sincronizan con tu iCloud."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os eventos são sincronizados com seu iCloud."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ereignisse werden über dein iCloud synchronisiert."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les événements se synchronisent avec votre iCloud."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "イベントはiCloudで同期されています。"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sự kiện đang được đồng bộ qua iCloud của bạn."
+          }
+        }
+      }
+    },
     "Flight home" : {
       "localizations" : {
         "es" : {
@@ -613,6 +660,147 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chuyến bay về nhà"
+          }
+        }
+      }
+    },
+    "iCloud sync could not start. Events are saved on this device for now." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud sync could not start. Events are saved on this device for now."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo iniciar la sincronización con iCloud. Por ahora, los eventos se guardan en este dispositivo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível iniciar a sincronização com o iCloud. Por enquanto, os eventos ficam salvos neste dispositivo."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die iCloud-Synchronisierung konnte nicht starten. Bis dahin werden Ereignisse auf diesem Gerät gespeichert."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La synchronisation iCloud n’a pas pu démarrer. Pour l’instant, les événements sont enregistrés sur cet appareil."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iCloud同期を開始できませんでした。それまでイベントはこのデバイスに保存されます。"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không thể bắt đầu đồng bộ iCloud. Hiện sự kiện được lưu trên thiết bị này."
+          }
+        }
+      }
+    },
+    "Sign in to iCloud in iOS Settings to sync. Events are saved on this device for now." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign in to iCloud in iOS Settings to sync. Events are saved on this device for now."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inicia sesión en iCloud en Ajustes de iOS para sincronizar. Por ahora, los eventos se guardan en este dispositivo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entre no iCloud nos Ajustes do iOS para sincronizar. Por enquanto, os eventos ficam salvos neste dispositivo."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Melde dich in den iOS-Einstellungen bei iCloud an, um zu synchronisieren. Bis dahin werden Ereignisse auf diesem Gerät gespeichert."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connectez-vous à iCloud dans les Réglages d’iOS pour synchroniser. Pour l’instant, les événements sont enregistrés sur cet appareil."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同期するには、iOSの設定でiCloudにサインインしてください。それまでイベントはこのデバイスに保存されます。"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đăng nhập iCloud trong Cài đặt iOS để đồng bộ. Hiện sự kiện được lưu trên thiết bị này."
+          }
+        }
+      }
+    },
+    "Sync is paused because Pro is not active. Events are saved on this device." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sync is paused because Pro is not active. Events are saved on this device."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La sincronización está en pausa porque Pro no está activo. Los eventos se guardan en este dispositivo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A sincronização está pausada porque o Pro não está ativo. Os eventos ficam salvos neste dispositivo."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Synchronisierung ist pausiert, weil Pro nicht aktiv ist. Ereignisse werden auf diesem Gerät gespeichert."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La synchronisation est en pause car Pro n’est pas actif. Les événements sont enregistrés sur cet appareil."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proが有効でないため、同期は一時停止しています。イベントはこのデバイスに保存されます。"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đồng bộ đang tạm dừng vì Pro chưa được kích hoạt. Sự kiện được lưu trên thiết bị này."
           }
         }
       }

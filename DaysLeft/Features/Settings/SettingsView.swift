@@ -44,6 +44,10 @@ struct SettingsView: View {
                     Text("Restart DaysLeft to apply sync.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
+                } else if syncEnabled, let syncStatus {
+                    Text(syncStatus)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
                 }
             } header: {
                 Text("iCloud Sync")
@@ -129,6 +133,22 @@ struct SettingsView: View {
         }
         .task {
             await refreshNotificationState()
+        }
+    }
+
+    /// What sync is doing right now, decided when the store opened at launch.
+    private var syncStatus: LocalizedStringKey? {
+        switch Persistence.syncState {
+        case .active:
+            return "Events sync through your iCloud."
+        case .noAccount:
+            return "Sign in to iCloud in iOS Settings to sync. Events are saved on this device for now."
+        case .failed:
+            return "iCloud sync could not start. Events are saved on this device for now."
+        case .needsPro:
+            return "Sync is paused because Pro is not active. Events are saved on this device."
+        case .off:
+            return nil
         }
     }
 

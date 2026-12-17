@@ -77,6 +77,13 @@ targets:
       properties:
         com.apple.security.application-groups:
           - group.com.datnuclear.daysleft
+        # iCloud sync for Pro. The container must exist on the Developer Portal.
+        com.apple.developer.icloud-container-identifiers:
+          - iCloud.com.datnuclear.daysleft
+        com.apple.developer.icloud-services:
+          - CloudKit
+        # CloudKit pushes changes from other devices. Archives switch this to production.
+        aps-environment: development
 
   DaysLeftWidget:
     type: app-extension
@@ -93,6 +100,8 @@ targets:
         PRODUCT_NAME: DaysLeftWidget
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_FILE: DaysLeftWidget/Info.plist
+        # The widget only reads the local App Group store and never opens CloudKit.
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) WIDGET_EXTENSION"
         CODE_SIGN_ENTITLEMENTS: DaysLeftWidget/DaysLeftWidget.entitlements
         INFOPLIST_KEY_CFBundleDisplayName: DaysLeft
         SKIP_INSTALL: YES
