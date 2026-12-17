@@ -50,6 +50,19 @@ targets:
           - DaysLeft.entitlements
           - StoreKit/**
       - path: Shared
+    preBuildScripts:
+      # Shipping Google's sample AdMob app id earns nothing and breaks AdMob policy.
+      - name: Check AdMob app id
+        basedOnDependencyAnalysis: false
+        script: |
+          if [ "$CONFIGURATION" = "Release" ]; then
+            case "$GAD_APPLICATION_ID" in
+              ""|ca-app-pub-3940256099942544~*)
+                echo "error: Set GAD_APPLICATION_ID to your AdMob app id (in Secrets.xcconfig or Config/Shared.xcconfig) before a Release build."
+                exit 1
+                ;;
+            esac
+          fi
     dependencies:
       - target: DaysLeftWidget
         embed: true

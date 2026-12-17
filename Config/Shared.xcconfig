@@ -1,7 +1,8 @@
 // xcconfig treats // as a comment, so the scheme is split.
 DAYSLEFT_API_BASE_URL = https:/$()/api.daysleft.datnuclear.com
 
-// Google's sample application id. Replace it before release.
+// Google's sample application id. Release builds fail until it is replaced,
+// best in the gitignored Secrets.xcconfig.
 GAD_APPLICATION_ID = ca-app-pub-3940256099942544~1458002511
 
 // Optional local override. Secrets.xcconfig is gitignored.
